@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from generated_header import with_header
+
 ROOT = Path(__file__).resolve().parents[1]
 ENUM = ROOT / "kTFRUAddon" / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon" / "api" / "item" / "ItemList.java"
 ITEM_SRC = ROOT / "kTFRUAddon" / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon" / "item"
@@ -136,7 +138,7 @@ def upsert_lang(path: Path, pairs: list[tuple[str, str]]) -> None:
 
 def write_java(extra: list[str]) -> None:
     rows = ",\n".join(f'            "{path}"' for path in extra)
-    JAVA.write_text(f"""package com.lombinaxmasson.gt6ktfruaddon;
+    JAVA.write_text(with_header("tools/gen_card22_items.py", f"""package com.lombinaxmasson.gt6ktfruaddon;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -201,7 +203,7 @@ public final class Gt6KtfruItems {{
         return ITEMS.register(path, () -> new Item(new Item.Properties()));
     }}
 }}
-""", encoding="utf-8")
+"""), encoding="utf-8", newline="\n")
 
 
 def main() -> None:

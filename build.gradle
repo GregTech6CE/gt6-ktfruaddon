@@ -125,6 +125,16 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+tasks.register('checkStructure', Exec) {
+    group = 'verification'
+    description = 'Checks file size, package placement and generated-source headers.'
+    commandLine 'python', 'tools/check_structure.py'
+}
+
+tasks.named('check') {
+    dependsOn 'checkStructure'
+}
+
 idea {
     module {
         downloadSources = true

@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+from generated_header import with_header
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "kTFRUAddon/src/main/java/cn/kuzuanpa/ktfruaddon/api/material/materialPreInit.java"
 GT = Path(r"D:\Baobao\projects\dev\java\GregTech6CommunityEdition\GregTech6\core\src\main\java")
@@ -210,7 +212,9 @@ def main():
         "}",
         "",
     ]
-    OUT_JAVA.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    OUT_JAVA.write_text(
+        with_header("tools/gen_materials.py", "\n".join(lines)), encoding="utf-8", newline="\n"
+    )
     en = {f"material.gt6ce.{row['name'].lower()}": row["display"] for row in kept}
     zh_src = chinese_names()
     folded = {key.lower(): value for key, value in zh_src.items()}

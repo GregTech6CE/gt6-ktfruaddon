@@ -13,6 +13,8 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from generated_header import with_header
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "kTFRUAddon" / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon" / "recipe" / "recipe"
 GT = Path(r"D:\Baobao\projects\dev\java\GregTech6CommunityEdition\GregTech6")
@@ -2055,7 +2057,9 @@ def main():
     graphene = [row for row in rows if row["file"] == "Chemistry.java" and any(stack[2] == "Graphene" for stack in row["items_in"] if stack[0] == "item")]
     if not graphene:
         raise SystemExit("graphene row missing")
-    OUT_JAVA.write_text(emit(rows), encoding="utf-8")
+    OUT_JAVA.write_text(
+        with_header("tools/extract_machine_recipes.py", emit(rows)), encoding="utf-8", newline="\n"
+    )
     print(f"wrote {OUT_JAVA}")
 
 

@@ -4,6 +4,8 @@
 import re
 from pathlib import Path
 
+from generated_header import with_header
+
 ROOT = Path(r"D:\Baobao\projects\dev\java\gt6-ktfruaddon")
 SRC = ROOT / "kTFRUAddon" / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon"
 OUT = ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "Gt6KtfruGeneratedLayouts.java"
@@ -447,7 +449,9 @@ def main():
         a("")
     a("}")
     a("")
-    OUT.write_text("\n".join(lines), encoding="utf-8")
+    OUT.write_text(
+        with_header("tools/gen_card20_layouts.py", "\n".join(lines)), encoding="utf-8", newline="\n"
+    )
     print(f"wrote {OUT} parts={len(parts)}")
     (ROOT / "tools" / "card20-parts.txt").write_text(
         "\n".join(f"{name}\t{title}" for name, (_, _, title) in sorted(parts.items())),
