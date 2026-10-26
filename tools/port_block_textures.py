@@ -9,11 +9,13 @@ import json
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "kTFRUAddon" / "src" / "main" / "resources" / "assets" / "gregtech" / "textures" / "blocks" / "machines"
-GT_SRC = ROOT.parent / "GregTech6CommunityEdition" / "GregTech6" / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "textures" / "block" / "machines"
-GUI_SRC = ROOT / "kTFRUAddon" / "src" / "main" / "resources" / "assets" / "gregtech" / "textures" / "gui" / "machines"
-GT_GUI_SRC = ROOT.parent / "GregTech6CommunityEdition" / "GregTech6" / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "textures" / "gui" / "recipes"
+import paths
+
+ROOT = paths.ROOT
+SRC = paths.UPSTREAM / "src" / "main" / "resources" / "assets" / "gregtech" / "textures" / "blocks" / "machines"
+GT_SRC = paths.GT6_ROOT / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "textures" / "block" / "machines"
+GUI_SRC = paths.UPSTREAM / "src" / "main" / "resources" / "assets" / "gregtech" / "textures" / "gui" / "machines"
+GT_GUI_SRC = paths.GT6_ROOT / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "textures" / "gui" / "recipes"
 ASSETS = ROOT / "src" / "main" / "resources" / "assets" / "gt6ktfruaddon"
 DEST = ASSETS / "textures" / "block" / "machines"
 MODELS = ASSETS / "models" / "block" / "machine" / "basic"
@@ -26,6 +28,7 @@ FACES = ("down", "up", "north", "south", "west", "east")
 SIX = {"down": "bottom", "up": "top", "north": "front", "south": "back", "west": "right", "east": "left"}
 COPIED: dict[str, str] = {}
 MISSING: list[str] = []
+PROBE = False
 
 
 def use(rel: str) -> str | None:
@@ -36,13 +39,15 @@ def use(rel: str) -> str | None:
     if not src.is_file():
         MISSING.append(rel)
         return None
+    if PROBE:
+        return f"gt6ktfruaddon:block/machines/{rel}"
     if rel not in COPIED:
         dest = DEST / f"{rel}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
         meta = src.with_name(src.name + ".mcmeta")
         if meta.is_file():
-            shutil.copyfile(meta, dest.with_name(dest.name + ".mcmeta"))
+            dest.with_name(dest.name + ".mcmeta").write_text(meta.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         COPIED[rel] = f"gt6ktfruaddon:block/machines/{rel}"
     return COPIED[rel]
 
@@ -456,7 +461,7 @@ def blockstate(stem: str) -> dict:
 
 def write_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def retarget_item(stem: str, parent: str) -> None:
@@ -490,6 +495,19 @@ def copy_gui() -> None:
     shutil.copyfile(ASSETS / "textures" / "gui" / "machines" / "gascompressor.png", RECIPES / "gascompressor.png")
 
 
+def owns(stem: str) -> bool:
+    """Resolve ownership without copying textures or changing the missing ledger."""
+    global PROBE
+    before = len(MISSING)
+    PROBE = True
+    try:
+        states = spec_for(stem)
+        return states is not None and not any(state is None for state in states) and len(MISSING) == before
+    finally:
+        PROBE = False
+        del MISSING[before:]
+
+
 def main() -> None:
     placeholder_file = MODELS / "sun_heater_placeholder.json"
     if placeholder_file.is_file():
@@ -517,10 +535,11 @@ def main() -> None:
     lines = [f"mapped {len(mapped)}", *("  " + stem for stem in mapped), f"left {len(skipped)}", *("  " + stem for stem in skipped)]
     lines.append(f"textures {len(COPIED)}")
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lines[:40]))
     print(f"... report {REPORT}")
 
 
 if __name__ == "__main__":
+    paths.require_inputs(upstream=True, gt6=True)
     main()

@@ -13,6 +13,17 @@ jobs:
         fetch-depth: 0
         fetch-tags: true
 
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Test generation checks
+      run: python -m unittest discover -s tools -p 'test_*.py'
+
+    - name: Check generated sources
+      run: python tools/regenerate.py --check
+
     - name: Read pinned GT6CE commit
       run: echo "GT6CE_COMMIT=$(tr -d '[:space:]' < libs/gt6ce/build-commit.txt)" >> "$GITHUB_ENV"
 
@@ -27,7 +38,7 @@ jobs:
       if: steps.gt6ce-cache.outputs.cache-hit != 'true'
       uses: actions/checkout@v4
       with:
-        repository: SaltNya/GregTech6
+        repository: GregTech6CE/GregTech6
         ref: ${{ env.GT6CE_COMMIT }}
         path: gt6ce-src
 
@@ -105,8 +116,13 @@ jobs:
       working-directory: libs/gt6ce
       run: |
         if ! sha256sum --check --status gt6ce-1.21.1-neoforge.jar.sha256; then
-          echo "::warning::GT6CE jar built from $GT6CE_COMMIT differs from the recorded checksum."
+          echo "::warning::GT6CE jar built from $GT6CE_COMMIT differs from the recorded checksum. This checksum records one local build; byte-identical jar archives are not guaranteed across build environments. The source commit remains pinned."
         fi
 
     - name: Build with Gradle
       run: chmod +x gradlew && ./gradlew build
+
+    - name: Check documentation inventories
+      run: |
+        ./gradlew documentationInventory
+        python tools/documentation_reports.py --check

@@ -1,6 +1,6 @@
 """Classify kTFRUAddon 6404ab69 rows for the ten single-block recipe maps.
 
-Writes Gt6KtfruSourceRecipes.java for rows whose inputs and outputs resolve
+Writes SourceRecipes.java for rows whose inputs and outputs resolve
 through AddonItems and AddonFluids. Prints the skip ledger used by card 06.
 """
 
@@ -13,14 +13,15 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from generated_header import with_header
+import paths
+import generated
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "kTFRUAddon" / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon" / "recipe" / "recipe"
-GT = Path(r"D:\Baobao\projects\dev\java\GregTech6CommunityEdition\GregTech6")
-OUT_JAVA = ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "Gt6KtfruSourceRecipes.java"
+ROOT = paths.ROOT
+SOURCE = paths.UPSTREAM / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruaddon" / "recipe" / "recipe"
+GT = paths.GT6_ROOT
+OUT_JAVA = ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "generated" / "SourceRecipes.java"
 REPORT = ROOT / "build" / "source-recipe-report.txt"
-RUNTIME_JAR = ROOT / "libs" / "gt6ce" / "gt6ce-1.21.1-neoforge.jar"
+RUNTIME_JAR = paths.RUNTIME_JAR
 
 MAPS = (
     "FluidHeating",
@@ -54,35 +55,35 @@ MAPS = (
     "ResearchReactor",
 )
 MAP_FIELD = {
-    "FluidHeating": "Gt6KtfruMachines.FLUID_HEATING",
-    "LightMixer": "Gt6KtfruMachines.LIGHT_MIXER",
-    "Assembler": "Gt6KtfruMachines.CIRCUIT_ASSEMBLER",
-    "LaserCutter": "Gt6KtfruMachines.LASER_CUTTER",
-    "HeatMixer": "Gt6KtfruMachines.HEAT_MIXER",
-    "EDA": "Gt6KtfruMachines.ELECTRONICS_DESIGNER",
-    "FlawDetector": "Gt6KtfruMachines.FLAW_DETECTOR",
-    "WaferTester": "Gt6KtfruMachines.WAFER_TESTER",
-    "WaferCoater": "Gt6KtfruMachines.WAFER_COATER",
-    "UltrasonicMixer": "Gt6KtfruMachines.ULTRASONIC_MIXER",
-    "TinyDistillTower": "Gt6KtfruMachines.TINY_DISTILL",
-    "SmallDistillTower": "Gt6KtfruMachines.SMALL_DISTILL",
-    "DistillTower": "Gt6KtfruMachines.DISTILL",
-    "MaskAligner": "Gt6KtfruMachines.MASK_ALIGNER",
-    "CNC": "Gt6KtfruMachines.CNC",
-    "FusionTokamak": "Gt6KtfruMachines.FUSION_TOKAMAK",
-    "FusionTokamakExperimental": "Gt6KtfruMachines.FUSION_TOKAMAK_EXP",
-    "LaserFusion": "Gt6KtfruLateMachines.LASER",
-    "LaserFusionExperimental": "Gt6KtfruLateMachines.LASER_EXP_MAP",
-    "CatalyticReactor": "Gt6KtfruLateMachines.CATALYTIC",
-    "MirrorGoldSynthesis": "Gt6KtfruLateMachines.MIRROR",
-    "MirrorGoldQuantumization": "Gt6KtfruLateMachines.MIRROR_QUANTUM",
-    "CosmicRadiationResearch": "Gt6KtfruLateMachines.COSMIC",
-    "MicrogravityCrystalGrowth": "Gt6KtfruLateMachines.CRYSTAL",
-    "QuantumGoldSynthesis": "Gt6KtfruLateMachines.QUANTUM_GOLD",
-    "QuantumObservation": "Gt6KtfruLateMachines.OBSERVATION",
-    "QuantumCommunication": "Gt6KtfruLateMachines.RELAY_MAP",
-    "ResearchAssembler": "Gt6KtfruResearchMachines.ASSEMBLER_MAP",
-    "ResearchReactor": "Gt6KtfruResearchMachines.REACTOR_MAP",
+    "FluidHeating": "RecipeMaps.FLUID_HEATING",
+    "LightMixer": "RecipeMaps.LIGHT_MIXER",
+    "Assembler": "RecipeMaps.CIRCUIT_ASSEMBLER",
+    "LaserCutter": "RecipeMaps.LASER_CUTTER",
+    "HeatMixer": "RecipeMaps.HEAT_MIXER",
+    "EDA": "RecipeMaps.ELECTRONICS_DESIGNER",
+    "FlawDetector": "RecipeMaps.FLAW_DETECTOR",
+    "WaferTester": "RecipeMaps.WAFER_TESTER",
+    "WaferCoater": "RecipeMaps.WAFER_COATER",
+    "UltrasonicMixer": "RecipeMaps.ULTRASONIC_MIXER",
+    "TinyDistillTower": "RecipeMaps.TINY_DISTILL",
+    "SmallDistillTower": "RecipeMaps.SMALL_DISTILL",
+    "DistillTower": "RecipeMaps.DISTILL",
+    "MaskAligner": "RecipeMaps.MASK_ALIGNER",
+    "CNC": "RecipeMaps.CNC",
+    "FusionTokamak": "RecipeMaps.FUSION_TOKAMAK",
+    "FusionTokamakExperimental": "RecipeMaps.FUSION_TOKAMAK_EXPERIMENTAL",
+    "LaserFusion": "RecipeMaps.LASER_FUSION",
+    "LaserFusionExperimental": "RecipeMaps.LASER_FUSION_EXPERIMENTAL",
+    "CatalyticReactor": "RecipeMaps.CATALYTIC_REACTOR",
+    "MirrorGoldSynthesis": "RecipeMaps.MIRROR_GOLD_SYNTHESIS",
+    "MirrorGoldQuantumization": "RecipeMaps.MIRROR_GOLD_QUANTUMIZATION",
+    "CosmicRadiationResearch": "RecipeMaps.COSMIC_RADIATION",
+    "MicrogravityCrystalGrowth": "RecipeMaps.MICROGRAVITY_CRYSTAL",
+    "QuantumGoldSynthesis": "RecipeMaps.QUANTUM_GOLD",
+    "QuantumObservation": "RecipeMaps.QUANTUM_OBSERVATION",
+    "QuantumCommunication": "RecipeMaps.QUANTUM_COMMUNICATION",
+    "ResearchAssembler": "RecipeMaps.RESEARCH_ASSEMBLER",
+    "ResearchReactor": "RecipeMaps.RESEARCH_REACTOR",
 }
 # input items, output items, min items, input fluids, output fluids, min fluids, min inputs
 SLOTS = {
@@ -678,7 +679,7 @@ def load_runtime_items() -> set[str]:
 def load_gt_electric_ids(symbols: dict[str, str]) -> dict[int, str]:
     """GT6 numeric wire/cable ids from ``MultiTileEntityWireElectric.addElectricWires``."""
     text = (
-        GT / "work" / "gt6-ref" / "gregtech6" / "src" / "main" / "java" / "gregtech"
+        paths.GT6_REF / "gregtech6" / "src" / "main" / "java" / "gregtech"
         / "loaders" / "b" / "Loader_MultiTileEntities.java"
     ).read_text(encoding="utf-8")
     table: dict[int, str] = {}
@@ -776,7 +777,7 @@ def load_prefixes():
 
 
 def load_addon():
-    text = (ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "Gt6KtfruMaterials.java").read_text(encoding="utf-8")
+    text = (ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "content" / "Materials.java").read_text(encoding="utf-8")
     addon = {}
     for match in re.finditer(r'builder\("([^"]+)"\)(.*?)\.build\(\)', text):
         name, body = match.groups()
@@ -1744,7 +1745,7 @@ def emit(rows: list[dict]) -> str:
                     kept_fluids=java_ints(row.get("kept_fluids")),
                 )
             body.append(
-                "        add(\"{file}:{line}\", {field}, {eu}L, {duration}L,\n"
+                "        add(\"{file}:{line}\", {field}, RecipeTiming.ticks({duration}L).euPerTick({eu}L),\n"
                 "                {items_in},\n"
                 "                {items_out},\n"
                 "                {fluids_in},\n"
@@ -1763,7 +1764,8 @@ def emit(rows: list[dict]) -> str:
             )
         body.append("    }")
         methods.append("\n".join(body))
-    return """package com.lombinaxmasson.gt6ktfruaddon;
+    mappings = generated.load_mappings()
+    return generated.header("extract_machine_recipes.py", mappings) + """package com.lombinaxmasson.gt6ktfruaddon.generated;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -1771,6 +1773,10 @@ import java.util.Set;
 import com.gregtech.gregtech.api.addon.platform.AddonFluids;
 import com.gregtech.gregtech.api.addon.platform.AddonItems;
 import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
+import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
+import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
+import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
+import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeTiming;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -1787,14 +1793,14 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * one unit of molten metal is 144 mB, and {{@code FL.make}} stays millibuckets.
  * A leftover that does not fill one millibucket rounds up only when the source
  * call asks for it. Rows with the source optimize flag are divided the way
- * GregTech divides them. The light mixer row stays in {{@link Gt6KtfruRecipes}}.
+ * GregTech divides them. The light mixer row stays in {{@code Recipes}}.
  */
-public final class Gt6KtfruSourceRecipes {{
+public final class SourceRecipes {{
     private static final ItemStack[] NO_ITEMS = new ItemStack[0];
     private static final FluidStack[] NO_FLUIDS = new FluidStack[0];
     private static final Set<String> PROBLEMS = new LinkedHashSet<>();
 
-    private Gt6KtfruSourceRecipes() {{}}
+    private SourceRecipes() {{}}
 
     public static void register() {{
         PROBLEMS.clear();
@@ -1807,20 +1813,20 @@ public final class Gt6KtfruSourceRecipes {{
 
 {methods}
 
-    private static void add(String where, String map, long euPerTick, long duration,
+    private static void add(String where, String map, RecipeTiming timing,
             ItemStack[] itemsIn, ItemStack[] itemsOut, FluidStack[] fluidsIn, FluidStack[] fluidsOut) {{
-        add(where, map, euPerTick, duration, itemsIn, itemsOut, fluidsIn, fluidsOut, 0L, null, null, null);
+        add(where, map, timing, itemsIn, itemsOut, fluidsIn, fluidsOut, 0L, null, null, null);
     }}
 
-    private static void add(String where, String map, long euPerTick, long duration,
+    private static void add(String where, String map, RecipeTiming timing,
             ItemStack[] itemsIn, ItemStack[] itemsOut, FluidStack[] fluidsIn, FluidStack[] fluidsOut,
             long special, int[] chances, int[] kept, int[] keptFluids) {{
         if (broken(itemsIn) || brokenFluidInputs(fluidsIn) || broken(itemsOut) || broken(fluidsOut)) {{
             return;
         }}
         AddonRecipes.Line line = chances == null && kept == null && keptFluids == null
-                ? new AddonRecipes.Line(itemsIn, itemsOut, fluidsIn, fluidsOut, duration, euPerTick, special)
-                : new AddonRecipes.Line(itemsIn, itemsOut, fluidsIn, fluidsOut, duration, euPerTick, special,
+                ? new AddonRecipes.Line(itemsIn, itemsOut, fluidsIn, fluidsOut, timing.duration(), timing.euPerTick(), special)
+                : new AddonRecipes.Line(itemsIn, itemsOut, fluidsIn, fluidsOut, timing.duration(), timing.euPerTick(), special,
                         chances, kept, keptFluids);
         if (AddonRecipes.map(map).add(line) == null) {{
             PROBLEMS.add(where + " was rejected");
@@ -1850,11 +1856,7 @@ public final class Gt6KtfruSourceRecipes {{
     }}
 
     private static ItemStack form(String prefix, String material, int count) {{
-        // GT6CE does not generate these source forms; the vanilla item keeps the row usable.
-        if ("plate".equals(prefix) && "Paper".equals(material)) return new ItemStack(Items.PAPER, count);
-        if ("plate".equals(prefix) && "Glass".equals(material)) return new ItemStack(Items.GLASS, count);
-        if ("paneGlass".equals(prefix) && "Black".equals(material))
-            return new ItemStack(Items.BLACK_STAINED_GLASS_PANE, count);
+{form_substitutions}
         ItemStack stack = AddonItems.stack(prefix, material, count);
         if (stack == null || stack.isEmpty()) {{
             PROBLEMS.add(prefix + " " + material);
@@ -1868,7 +1870,7 @@ public final class Gt6KtfruSourceRecipes {{
     }}
 
     private static ItemStack own(String path, int count) {{
-        ItemStack stack = Gt6KtfruItems.stack(path, count);
+        ItemStack stack = KtfruItems.stack(path, count);
         if (stack == null || stack.isEmpty()) {{
             PROBLEMS.add("item " + path);
             return ItemStack.EMPTY;
@@ -1878,23 +1880,10 @@ public final class Gt6KtfruSourceRecipes {{
 
     private static ItemStack block(String path, int count) {{
         String id = switch (path) {{
-            case "laser_focusing_array" -> "laser_fusion_focusing_array";
-            case "laser_target_injector" -> "laser_fusion_target_injector";
-            case "laser_pulse_storage" -> "laser_fusion_pulse_storage_module";
-            case "laser_product_collector" -> "laser_fusion_neutron_product_collector";
-            case "sun_heater_top_layer" -> "heat_pipe_top";
-            case "ai_memory_bank" -> "ai_high_bandwidth_memory_bank";
-            case "room_energy_port" -> "room_energy_and_status_port";
-            case "quantum_coherence_casing" -> "quantum_coherence_chamber_wall";
-            case "quantum_coherence_casing_iridium" -> "quantum_coherence_chamber_wall_31111";
-            case "stainless_turbine_shell" -> "turbine_shell_stainless";
-            case "titanium_turbine_shell" -> "turbine_shell_titanium";
-            case "tungstensteel_turbine_shell" -> "turbine_shell_tungstensteel";
-            case "adamantium_turbine_shell" -> "turbine_shell_adamantium";
-            case "trinaquadalloy_turbine_shell" -> "turbine_shell_trinaquadalloy";
+{block_aliases}
             default -> path;
         }};
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Gt6KtfruAddon.MODID, id));
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Ktfru.MODID, id));
         if (item == Items.AIR) {{
             PROBLEMS.add("block " + path);
             return ItemStack.EMPTY;
@@ -1903,13 +1892,11 @@ public final class Gt6KtfruSourceRecipes {{
     }}
 
     private static ItemStack gt(String path, int count) {{
-        // GT6CE gives Naquadria no casing form; use the alloy that carries the same chain.
         String id = switch (path) {{
-            case "casing_machine_naquadria" -> "casing_machine_trinaquadalloy";
-            case "casing_machine_double_naquadria" -> "casing_machine_double_tungstensteel";
+{gt_substitutions}
             default -> path;
         }};
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("gt6ce", id));
+        Item item = BuiltInRegistries.ITEM.get(Gt6ce.id(id));
         if (item == null || item == Items.AIR) {{
             PROBLEMS.add("gt6ce " + path);
             return ItemStack.EMPTY;
@@ -1943,7 +1930,7 @@ public final class Gt6KtfruSourceRecipes {{
         return stack;
     }}
 }}
-""".format(calls="\n".join(calls), methods="\n\n".join(methods))
+""".format(calls="\n".join(calls), methods="\n\n".join(methods), **generated.java_mappings(mappings))
 
 
 def recipe_text(row: dict) -> str:
@@ -2040,7 +2027,7 @@ def main():
     for map_name, file_name, line, reason, raw in skips:
         lines.append(f"  {file_name}:{line} {map_name} {reason} :: {raw}")
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text("\n".join(lines), encoding="utf-8")
+    REPORT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print("\n".join(lines[:80]))
     print(f"... report {REPORT}")
     sulfur = [row for row in rows if row["file"] == "HeatMixer.java" and row["line"] == 28]
@@ -2057,11 +2044,10 @@ def main():
     graphene = [row for row in rows if row["file"] == "Chemistry.java" and any(stack[2] == "Graphene" for stack in row["items_in"] if stack[0] == "item")]
     if not graphene:
         raise SystemExit("graphene row missing")
-    OUT_JAVA.write_text(
-        with_header("tools/extract_machine_recipes.py", emit(rows)), encoding="utf-8", newline="\n"
-    )
+    OUT_JAVA.write_text(emit(rows), encoding="utf-8", newline="\n")
     print(f"wrote {OUT_JAVA}")
 
 
 if __name__ == "__main__":
+    paths.require_inputs(upstream=True, gt6=True, gt6_ref=True, runtime_jar=True)
     main()

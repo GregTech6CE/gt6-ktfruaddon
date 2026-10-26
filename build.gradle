@@ -1,6 +1,5 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
 }
@@ -11,12 +10,6 @@ tasks.named('wrapper', Wrapper).configure {
 
 version = mod_version
 group = mod_group_id
-
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
-    exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
-}
 
 repositories {
     mavenCentral()
@@ -54,6 +47,14 @@ neoForge {
             programArgument '--nogui'
         }
 
+        // Boots the whole mod stack in a GameTestServer, which needs no EULA, and stops by itself.
+        // GT6CE dispatches onRecipesReady to the addon during common setup, so tools/smoke-boot.ps1
+        // uses this run to see whether GT6CE accepts the addon.
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
@@ -71,12 +72,34 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-// Recipe machines, behavior machines, fuel generators, functional layout parts,
-// auxiliary energy and the remaining addon API gaps are on the API 0 SDK built
-// from addon/remaining-api-gaps at 1d1f69fbb. The 0.8.0 SDK cannot register
-// the current declarations.
-def gtSdk = files('libs/gt6ce/gt6ce-addon-sdk-1.21.1-neoforge-0.0.0.jar')
-def gtMod = files('libs/gt6ce/gt6ce-1.21.1-neoforge.jar')
+// The declarations here need the API 0 SDK and the matching mod jar built from the commit pinned in
+// libs/gt6ce/build-commit.txt. The 0.8.0 release cannot register them. Neither jar is committed:
+// tools/build-gt6ce.ps1 builds both into libs/gt6ce/.
+def gtSdk = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-addon-sdk-1.21.1-neoforge-*.jar',
+        exclude: ['*-sources.jar', '*-javadoc.jar'])
+def gtMod = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-1.21.1-neoforge.jar')
+
+def checkGt6ceJars = tasks.register('checkGt6ceJars') {
+    group = 'verification'
+    description = 'Stops with build instructions when the GT6CE SDK or runtime jar is missing.'
+    def sdk = gtSdk
+    def mod = gtMod
+    doLast {
+        def missing = []
+        if (sdk.files.size() != 1) {
+            missing << "exactly one libs/gt6ce/gt6ce-addon-sdk-1.21.1-neoforge-*.jar (found ${sdk.files.size()})"
+        }
+        if (mod.files.isEmpty()) {
+            missing << 'libs/gt6ce/gt6ce-1.21.1-neoforge.jar'
+        }
+        if (!missing.isEmpty()) {
+            throw new GradleException("The GT6CE jars are missing: ${missing.join(', ')}.\n" +
+                    'Run tools\\build-gt6ce.ps1 to build them from libs/gt6ce/build-commit.txt (see README.md).')
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn checkGt6ceJars }
+tasks.named('compileTestJava') { dependsOn checkGt6ceJars }
 
 dependencies {
     localRuntime "maven.modrinth:emi:${emi_version}"
@@ -86,6 +109,24 @@ dependencies {
     // Neither jar is packaged into this one.
     compileOnly gtSdk
     localRuntime gtMod
+
+    // The contract tests run on the plain JVM. The SDK declarations have no Minecraft dependency;
+    // the behavior classes do, so the tests share the compile classpath of main.
+    testImplementation files(sourceSets.main.compileClasspath)
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // MachineContractTest reads GT6CE's built-in part names from this jar.
+    inputs.files(gtMod).withPropertyName('gt6ceModJar').withPathSensitivity(PathSensitivity.NONE)
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -108,26 +149,13 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
 tasks.register('checkStructure', Exec) {
     group = 'verification'
-    description = 'Checks file size, package placement and generated-source headers.'
+    description = 'Checks file size and package placement.'
     commandLine 'python', 'tools/check_structure.py'
 }
 
@@ -140,4 +168,14 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+// Use the registry itself, including GT6CE-derived blocks, for WP7 documentation.
+tasks.register('documentationInventory', JavaExec) {
+    group = 'documentation'
+    description = 'Exports declared block ids for tools/documentation_reports.py.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.lombinaxmasson.gt6ktfruaddon.DocumentationInventory'
+    args layout.buildDirectory.file('reports/documentation-block-ids.txt').get().asFile.absolutePath
 }
