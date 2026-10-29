@@ -39,8 +39,8 @@ public final class WaterMill extends BehaviorBase {
         if (time % 20 == 0) state.setInt("rot", rot + context.level().getRandom().nextInt(2));
         long amount = Math.abs(torque) > 2 ? 2 : 1;
         long need = PACKET * amount;
-        if (context.energy() < need) context.generate(need - context.energy());
-        if (context.energy() >= need) context.emit(PACKET, amount);
+        if (context.mainInputStored() < need) context.generate(need - context.mainInputStored());
+        if (context.mainInputStored() >= need) context.emitPacketsFromFaces(PACKET, amount);
         context.working(true);
     }
 

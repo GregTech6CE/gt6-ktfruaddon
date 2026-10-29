@@ -31,7 +31,7 @@ public final class VoidHopper extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         long input = input(context);
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         if (stored < input / 2) {
             context.working(false);
             return;
@@ -39,7 +39,7 @@ public final class VoidHopper extends BehaviorBase {
         context.consume(Math.min(stored, input * 2));
         boolean absorbed = absorb(context, RANGE[index(context)]);
         context.working(absorbed);
-        context.progress(absorbed ? 1 : 0);
+        context.setProgress(absorbed ? 1 : 0);
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class VoidHopper extends BehaviorBase {
     @Override
     public void onToggle(MachineBehaviorContext context, int toggle) {
         if (toggle != CLEAR || !context.toggle(CLEAR)) return;
-        ItemStack filter = context.item(FILTER);
+        ItemStack filter = context.liveItem(FILTER);
         context.setItem(FILTER, ItemStack.EMPTY);
         if (!filter.isEmpty()) context.insertOutput(filter);
         context.setToggle(BLACKLIST, false);
@@ -61,7 +61,7 @@ public final class VoidHopper extends BehaviorBase {
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (AddonTools.isMagnifyingGlass(held)) {
-            ItemStack filter = context.item(FILTER);
+            ItemStack filter = context.liveItem(FILTER);
             String name = filter.isEmpty() ? "-" : filter.getHoverName().getString();
             player.displayClientMessage(Component.translatable(
                     context.toggle(BLACKLIST)
@@ -71,12 +71,12 @@ public final class VoidHopper extends BehaviorBase {
             return true;
         }
         if (held.isEmpty()) return false;
-        ItemStack previous = context.item(FILTER);
+        ItemStack previous = context.liveItem(FILTER);
         context.setItem(FILTER, held.copyWithCount(1));
         if (!player.getAbilities().instabuild) held.shrink(1);
         if (!previous.isEmpty()) player.getInventory().placeItemBackInInventory(previous);
         player.displayClientMessage(Component.translatable(
-                "gt6ktfruaddon.void_hopper.filter", context.item(FILTER).getHoverName()), false);
+                "gt6ktfruaddon.void_hopper.filter", context.liveItem(FILTER).getHoverName()), false);
         return true;
     }
 
@@ -84,7 +84,7 @@ public final class VoidHopper extends BehaviorBase {
         var pos = context.pos();
         var box = new AABB(pos.getX() - range, pos.getY() - range, pos.getZ() - range,
                 pos.getX() + range + 1.0, pos.getY() + range + 1.0, pos.getZ() + range + 1.0);
-        ItemStack filter = context.item(FILTER);
+        ItemStack filter = context.liveItem(FILTER);
         boolean blacklist = context.toggle(BLACKLIST);
         int examined = 0;
         int taken = 0;

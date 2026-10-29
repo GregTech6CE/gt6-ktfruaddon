@@ -27,7 +27,7 @@ public final class Crucible extends BehaviorBase {
         var state = context.state();
         long temp = state.getLong("temp");
         long old = state.getBoolean("seen") ? state.getLong("old") : temp;
-        long energy = context.energy();
+        long energy = context.mainInputStored();
         boolean stopped = context.toggle(0);
         if (!stopped && context.structureFormed() && energy > BASE && !state.getBoolean("iron") && !state.getBoolean("spent")) {
             state.setBoolean("iron", true);

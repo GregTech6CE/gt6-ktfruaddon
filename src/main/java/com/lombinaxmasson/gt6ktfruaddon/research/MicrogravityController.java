@@ -34,13 +34,13 @@ public final class MicrogravityController extends BehaviorBase {
         if (!context.structureFormed() || !context.consume(2048)) {
             StateChanges.setInt(context.state(), "spin", 0);
             context.working(false);
-            context.progress(0);
+            context.setProgress(0);
             MicrogravityRooms.updateRoom(context.level(), context.pos(), false);
             return;
         }
         int spin = Math.min(600, context.state().getInt("spin") + 1);
         StateChanges.setInt(context.state(), "spin", spin);
-        context.progress(spin / 600.0F);
+        context.setProgress(spin / 600.0F);
         boolean active = spin >= 600;
         context.working(active);
         MicrogravityRooms.updateRoom(context.level(), context.pos(), active);

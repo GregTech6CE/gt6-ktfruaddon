@@ -35,13 +35,13 @@ public final class Microscope extends BehaviorBase {
             return;
         }
         BlockPos monitor = resolveMonitor(context);
-        ItemStack stack = context.item(0);
-        if (stack.isEmpty() || context.energy() < perItem) {
+        ItemStack stack = context.liveItem(0);
+        if (stack.isEmpty() || context.mainInputStored() < perItem) {
             context.working(false);
             return;
         }
         int remaining = stack.getCount() - 1;
-        if (remaining > 0 && !context.item(1).isEmpty()) {
+        if (remaining > 0 && !context.liveItem(1).isEmpty()) {
             context.working(false);
             return;
         }

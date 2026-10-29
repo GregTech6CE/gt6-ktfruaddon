@@ -65,7 +65,7 @@ public final class WirelessTower extends BehaviorBase {
             if (!quantum && !inRange(context.pos(), link.pos())) continue;
             var key = new DimPos(link.dim(), link.pos().immutable());
             long each = quantum ? packet : lossy(packet, context.pos(), link.pos());
-            long affordable = Math.min(amps, context.energy() / each);
+            long affordable = Math.min(amps, context.mainInputStored() / each);
             WirelessInbox.send(key, packet, affordable, world.getGameTime(), sent -> context.consume(each * sent));
         }
     }

@@ -35,16 +35,16 @@ public final class LiquidBattery extends BehaviorBase {
     public void tick(MachineBehaviorContext context) {
         voidUnsafe(context);
         long computed = context.structureFormed() ? capacity(context) : 0;
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         context.setCapacity(computed > 0 ? computed : Math.max(stored, 1));
         EnergyBridge.pull(context, "RU");
-        stored = context.energy();
+        stored = context.mainInputStored();
         long midpoint = (outputMin + outputMax) / 2;
         boolean active = stored > midpoint;
         if (active && computed > 0) emit(context, computed);
         if (active) LossTimer.lose(context, lossPercent);
-        long cap = context.capacity();
-        context.progress(cap <= 0 ? 0 : Math.min(1.0F, context.energy() / (float) cap));
+        long cap = context.energyCapacity();
+        context.setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.mainInputStored() / (float) cap));
         context.working(active && computed > 0);
     }
 
@@ -85,7 +85,7 @@ public final class LiquidBattery extends BehaviorBase {
     }
 
     private void emit(MachineBehaviorContext context, long cap) {
-        long stored = Math.min(context.energy(), cap);
+        long stored = Math.min(context.mainInputStored(), cap);
         if (stored < 1) return;
         long fill = ampere * stored / cap;
         long bound = cap / ampere;
@@ -101,7 +101,7 @@ public final class LiquidBattery extends BehaviorBase {
         if (size > outputMax) size = outputMax;
         long packets = fill + (stored == cap ? 0 : 1);
         if (packets > ampere) packets = ampere;
-        if (packets >= 1) context.emit(size, packets);
+        if (packets >= 1) context.emitPacketsFromFaces(size, packets);
     }
 
     private static int temperature(FluidStack stack) {

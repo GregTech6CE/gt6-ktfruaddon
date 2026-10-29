@@ -28,13 +28,13 @@ public final class OilMiner extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (!context.structureFormed() || context.energy() <= 16) {
+        if (!context.structureFormed() || context.mainInputStored() <= 16) {
             context.working(false);
             return;
         }
         if (!context.fluid(IN).isEmpty()) pump(context);
         pushUp(context);
-        context.consume(context.energy());
+        context.consume(context.mainInputStored());
         context.working(true);
     }
 
@@ -44,7 +44,7 @@ public final class OilMiner extends BehaviorBase {
     }
 
     private static void pump(MachineBehaviorContext context) {
-        int budget = (int) Math.min(Integer.MAX_VALUE, context.energy() / 16);
+        int budget = (int) Math.min(Integer.MAX_VALUE, context.mainInputStored() / 16);
         if (budget < 1) return;
         for (int[] drill : DRILLS) {
             FluidStack input = context.fluid(IN);

@@ -49,13 +49,13 @@ public final class QuantumRelay extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (context.capacity() != ENERGY_CAPACITY) {
+        if (context.energyCapacity() != ENERGY_CAPACITY) {
             context.setCapacity(ENERGY_CAPACITY);
         }
         String dim = context.level().dimension().location().toString();
         DimPos self = new DimPos(dim, context.pos().immutable());
-        if (context.energy() >= QU_PER_TICK) {
-            context.emit(QU_PER_TICK, 1);
+        if (context.mainInputStored() >= QU_PER_TICK) {
+            context.emitPacketsFromFaces(QU_PER_TICK, 1);
         }
         long now = context.level().getGameTime();
         PAIRING.update(self, new Endpoint(context.state()), now, key -> context.level().hasChunkAt(key.pos()));
@@ -103,7 +103,7 @@ public final class QuantumRelay extends BehaviorBase {
                 key -> context.level().hasChunkAt(key.pos()));
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.quantum_relay.linked",
                 pending.key().pos().getX(), pending.key().pos().getY(), pending.key().pos().getZ(),
-                context.energy(), ENERGY_CAPACITY), false);
+                context.mainInputStored(), ENERGY_CAPACITY), false);
         return true;
 
     }

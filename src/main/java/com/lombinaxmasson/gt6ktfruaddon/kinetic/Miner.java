@@ -38,8 +38,8 @@ public final class Miner extends BehaviorBase {
             return;
         }
         long input = input(context);
-        long stored = context.energy();
-        if (stored < input / 2 || context.item(0).isEmpty()) {
+        long stored = context.mainInputStored();
+        if (stored < input / 2 || context.liveItem(0).isEmpty()) {
             state.setInt("phase", IDLE);
             context.working(false);
             return;
@@ -83,7 +83,7 @@ public final class Miner extends BehaviorBase {
         int x = state.getInt("x");
         int y = state.getInt("y");
         int z = state.getInt("z");
-        ItemStack tool = context.item(0);
+        ItemStack tool = context.liveItem(0);
         var level = context.level();
         BlockPos origin = context.pos();
         for (int i = 0; i < speed; i++) {

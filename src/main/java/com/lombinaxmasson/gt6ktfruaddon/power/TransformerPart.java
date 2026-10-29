@@ -29,11 +29,11 @@ public final class TransformerPart extends BehaviorBase {
             return;
         }
         long size = packet(context.tier());
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         if (size >= 1 && stored >= size) {
             long packets = Math.min(ampere, stored / size);
-            if (packets >= 1) context.emit(size, packets);
+            if (packets >= 1) context.emitPacketsFromFaces(size, packets);
         }
-        context.working(context.energy() > 0);
+        context.working(context.mainInputStored() > 0);
     }
 }

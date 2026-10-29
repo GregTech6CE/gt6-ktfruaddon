@@ -25,7 +25,7 @@ public final class RecipeRunner {
     public RecipeRunner(Slots slots, List<String> maps) {
         this(slots, context -> {
             var items = java.util.stream.Stream.concat(slots.itemsIn().stream(), slots.itemsOut().stream())
-                    .map(context::item).toList();
+                    .map(context::liveItem).toList();
             var fluids = slots.fluidsIn().stream().map(context::fluid).toList();
             for (String map : maps) {
                 var line = AddonRecipes.map(map).find(items, fluids, true, slots.itemsIn().size(), slots.itemsOut().size());
@@ -47,7 +47,7 @@ public final class RecipeRunner {
     public AddonRecipes.Line find(MachineBehaviorContext context) {
         // Output items participate because the SDK supports rows requiring empty output slots.
         var items = java.util.stream.Stream.concat(slots.itemsIn().stream(), slots.itemsOut().stream())
-                .map(context::item).toList();
+                .map(context::liveItem).toList();
         var fluids = slots.fluidsIn().stream().map(context::fluid).toList();
         boolean same = searched && items.size() == previousItems.size() && fluids.size() == previousFluids.size();
         for (int i = 0; same && i < items.size(); i++) same = ItemStack.matches(items.get(i), previousItems.get(i));
@@ -72,7 +72,7 @@ public final class RecipeRunner {
         AddonRecipes.Line line = find(context);
         if (line == null || !allowed.test(context, line)) { idle(context); return; }
         if (!canComplete(context, line)) {
-            context.progress(Math.min(1.0F, context.state().getLong("progress") / (float) Math.max(1L, line.duration())));
+            context.setProgress(Math.min(1.0F, context.state().getLong("progress") / (float) Math.max(1L, line.duration())));
             return;
         }
         long duration = Math.max(1L, line.duration());
@@ -90,7 +90,7 @@ public final class RecipeRunner {
             }
         }
         StateChanges.setLong(context.state(), "progress", progress);
-        context.progress(Math.min(1.0F, progress / (float) duration));
+        context.setProgress(Math.min(1.0F, progress / (float) duration));
     }
 
     public boolean canComplete(MachineBehaviorContext context, AddonRecipes.Line line) {
@@ -116,6 +116,6 @@ public final class RecipeRunner {
     public void idle(MachineBehaviorContext context) {
         context.working(false);
         StateChanges.setLong(context.state(), "progress", 0L);
-        context.progress(0);
+        context.setProgress(0);
     }
 }

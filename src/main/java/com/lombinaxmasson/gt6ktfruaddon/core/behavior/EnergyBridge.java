@@ -17,7 +17,7 @@ public final class EnergyBridge {
      * @return how much moved
      */
     public static long pull(MachineBehaviorContext context, String type) {
-        long available = context.energy(type);
+        long available = context.auxiliaryStored(type);
         if (available <= 0) return 0;
         long moved = context.generate(available);
         if (moved > 0) context.consume(type, moved);

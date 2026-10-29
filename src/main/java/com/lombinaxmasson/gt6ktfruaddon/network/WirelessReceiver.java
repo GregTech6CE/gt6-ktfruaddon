@@ -32,9 +32,9 @@ public final class WirelessReceiver extends BehaviorBase {
             return;
         }
         WirelessInbox.receive(key, context::generate);
-        long packets = Math.min(amps, context.energy() / packet);
-        if (packets > 0) context.emit(packet, packets);
-        WirelessInbox.setRoom(key, Math.max(0L, context.capacity() - context.energy()), now);
+        long packets = Math.min(amps, context.mainInputStored() / packet);
+        if (packets > 0) context.emitPacketsFromFaces(packet, packets);
+        WirelessInbox.setRoom(key, Math.max(0L, context.energyCapacity() - context.mainInputStored()), now);
         context.working(packets > 0);
     }
 

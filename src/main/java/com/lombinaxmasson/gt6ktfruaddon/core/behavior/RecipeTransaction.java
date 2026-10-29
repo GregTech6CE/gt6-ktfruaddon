@@ -31,14 +31,14 @@ final class RecipeTransaction {
     static RecipeTransaction plan(MachineBehaviorContext context, Slots slots, AddonRecipes.Line line, ItemStack[] outputs) {
         var items = new Ledger<>(RecipeStacks.ITEMS);
         var fluids = new Ledger<>(RecipeStacks.FLUIDS);
-        var itemsIn = items.consume(slots.itemsIn().stream().map(context::item).toList(),
+        var itemsIn = items.consume(slots.itemsIn().stream().map(context::liveItem).toList(),
                 needs(line.itemInputs(), line.keptInputs()), RecipeStacks.ITEMS::same);
         var fluidsIn = fluids.consume(slots.fluidsIn().stream().map(context::fluid).toList(),
                 needs(line.fluidInputs(), line.keptFluidInputs()), RecipeStacks.FLUIDS::same);
-        var itemsOut = items.produce(slots.itemsOut().stream().map(context::item).toList(),
+        var itemsOut = items.produce(slots.itemsOut().stream().map(context::liveItem).toList(),
                 Arrays.asList(outputs), (slot, stack) -> stack.getMaxStackSize());
         var fluidsOut = fluids.produce(slots.fluidsOut().stream().map(context::fluid).toList(),
-                Arrays.asList(line.fluidOutputs()), (slot, stack) -> context.capacity(slots.fluidsOut().get(slot)));
+                Arrays.asList(line.fluidOutputs()), (slot, stack) -> context.tankCapacity(slots.fluidsOut().get(slot)));
         if (itemsIn == null || fluidsIn == null || itemsOut == null || fluidsOut == null) return null;
         return new RecipeTransaction(slots, itemsIn, itemsOut, fluidsIn, fluidsOut);
     }
@@ -55,11 +55,11 @@ final class RecipeTransaction {
     void apply(MachineBehaviorContext context) {
         for (int i = 0; i < itemsIn.size(); i++) {
             int slot = slots.itemsIn().get(i);
-            if (!ItemStack.matches(context.item(slot), itemsIn.get(i))) context.setItem(slot, itemsIn.get(i));
+            if (!ItemStack.matches(context.liveItem(slot), itemsIn.get(i))) context.setItem(slot, itemsIn.get(i));
         }
         for (int i = 0; i < itemsOut.size(); i++) {
             int slot = slots.itemsOut().get(i);
-            if (!ItemStack.matches(context.item(slot), itemsOut.get(i))) context.setItem(slot, itemsOut.get(i));
+            if (!ItemStack.matches(context.liveItem(slot), itemsOut.get(i))) context.setItem(slot, itemsOut.get(i));
         }
         for (int i = 0; i < fluidsIn.size(); i++) {
             int tank = slots.fluidsIn().get(i);

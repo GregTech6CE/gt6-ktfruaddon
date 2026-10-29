@@ -28,7 +28,7 @@ public final class Dynamo extends BehaviorBase {
             context.working(false);
             return;
         }
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         long usable = stored * efficiency / 10_000L;
         if (usable < 1) {
             context.working(false);
@@ -40,20 +40,20 @@ public final class Dynamo extends BehaviorBase {
             context.working(false);
             return;
         }
-        long sent = context.emit(voltage, packets);
+        long sent = context.emitPacketsFromFaces(voltage, packets);
         if (sent < 1) {
             context.working(false);
             return;
         }
         long spent = voltage * sent * 10_000L / efficiency;
         long extra = spent - voltage * sent;
-        if (extra > 0) context.consume(Math.min(extra, context.energy()));
+        if (extra > 0) context.consume(Math.min(extra, context.mainInputStored()));
         context.working(true);
     }
 
     private boolean excited(MachineBehaviorContext context) {
         if (excite < 1) return true;
-        long have = context.energy("EU");
+        long have = context.auxiliaryStored("EU");
         if (have < excite) {
             if (have > 0) context.consume("EU", have);
             return false;

@@ -46,7 +46,7 @@ public final class FluidBoiler extends BehaviorBase {
         if (heat >= cap) return;
         FluidStack fuel = context.fluid(FUEL);
         if (fuel.isEmpty()) return;
-        if (context.fluid(EXHAUST).getAmount() * 2L >= context.capacity(EXHAUST)) return;
+        if (context.fluid(EXHAUST).getAmount() * 2L >= context.tankCapacity(EXHAUST)) return;
         AddonRecipes.Line line = AddonRecipes.map(HOT).find(List.of(), List.of(fuel), false, 0, 0);
         if (line == null || line.euPerTick() >= 0 || line.duration() <= 0) return;
         FluidStack[] inputs = line.fluidInputs();
@@ -65,7 +65,7 @@ public final class FluidBoiler extends BehaviorBase {
     private static void boil(MachineBehaviorContext context) {
         long heat = context.state().getLong("heat");
         int water = context.fluid(WATER).getAmount();
-        long conversions = Math.min(context.capacity(STEAM) / 2560L, Math.min(Math.min(RATE, heat) / 80, water));
+        long conversions = Math.min(context.tankCapacity(STEAM) / 2560L, Math.min(Math.min(RATE, heat) / 80, water));
         if (conversions < 1) return;
         FluidStack steam = AddonFluids.still("Steam", 1);
         if (steam == null) return;

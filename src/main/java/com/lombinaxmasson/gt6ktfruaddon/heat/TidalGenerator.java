@@ -26,8 +26,8 @@ public final class TidalGenerator extends BehaviorBase {
             context.working(false);
             return;
         }
-        if (context.energy() < rate) context.generate(rate - context.energy());
-        if (context.energy() >= rate) context.emit(rate, 1);
+        if (context.mainInputStored() < rate) context.generate(rate - context.mainInputStored());
+        if (context.mainInputStored() >= rate) context.emitPacketsFromFaces(rate, 1);
         context.working(true);
     }
 

@@ -46,7 +46,7 @@ public final class FuelBattery extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         long rate = rate(context);
-        if (context.energy() >= rate) context.emit(rate, 1);
+        if (context.mainInputStored() >= rate) context.emitPacketsFromFaces(rate, 1);
         pushDown(context);
         boolean crafted = false;
         if (ready(context, rate)) crafted = craft(context, rate);
@@ -56,7 +56,7 @@ public final class FuelBattery extends BehaviorBase {
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
         return (slot == 0 || slot == 1) && !stack.isEmpty()
-                && context.item(slot).isEmpty() && pole(stack) != null;
+                && context.liveItem(slot).isEmpty() && pole(stack) != null;
     }
 
     @Override
@@ -70,7 +70,7 @@ public final class FuelBattery extends BehaviorBase {
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.composition",
-                name(context.fluid(ELECTROLYTE)), name(context.item(0)), name(context.item(1))), false);
+                name(context.fluid(ELECTROLYTE)), name(context.liveItem(0)), name(context.liveItem(1))), false);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.input",
                 name(context.fluid(FUEL_A)), name(context.fluid(FUEL_B))), false);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.output",
@@ -81,16 +81,16 @@ public final class FuelBattery extends BehaviorBase {
     private static boolean ready(MachineBehaviorContext context, long rate) {
         return !context.toggle(STOPPED)
                 && !context.toggle(EDITING)
-                && context.energy() < rate * 2
-                && !context.item(0).isEmpty()
-                && !context.item(1).isEmpty()
+                && context.mainInputStored() < rate * 2
+                && !context.liveItem(0).isEmpty()
+                && !context.liveItem(1).isEmpty()
                 && context.fluid(ELECTROLYTE).getAmount() >= electrolyte(context)
                 && electrolyteMatches(context);
     }
 
     /** Either order of the same registered electrode pair uses the same electrolyte. */
     private static boolean electrolyteMatches(MachineBehaviorContext context) {
-        String field = Electrode.electrolyte(pole(context.item(0)), pole(context.item(1)));
+        String field = Electrode.electrolyte(pole(context.liveItem(0)), pole(context.liveItem(1)));
         return !field.isEmpty() && sameFluid(context.fluid(ELECTROLYTE), field);
     }
 
@@ -109,7 +109,7 @@ public final class FuelBattery extends BehaviorBase {
         if (line == null || !runner.canComplete(context, line)) return false;
         alignFuels(context, line);
         boolean crafted = false;
-        for (int pass = 0; pass < 16 && context.energy() < rate * 2; pass++) {
+        for (int pass = 0; pass < 16 && context.mainInputStored() < rate * 2; pass++) {
             if (!runner.complete(context, line)) break;
             long gain = Math.abs(line.euPerTick()) * Math.max(1, line.duration());
             context.generate(gain);

@@ -32,12 +32,12 @@ public final class ManualMotor extends BehaviorBase {
             context.state().setLong("time", time);
         }
         long after = rate(time, tier[2], tier[0], tier[1]);
-        if (after >= 1 && context.energy() >= after) {
-            context.emit(after, 1);
-            if (context.energy() >= after) context.consume(after);
+        if (after >= 1 && context.mainInputStored() >= after) {
+            context.emitPacketsFromFaces(after, 1);
+            if (context.mainInputStored() >= after) context.consume(after);
         }
         context.working(time > 0);
-        context.progress(tier[2] <= 0 ? 0 : time / (float) tier[2]);
+        context.setProgress(tier[2] <= 0 ? 0 : time / (float) tier[2]);
     }
 
     @Override

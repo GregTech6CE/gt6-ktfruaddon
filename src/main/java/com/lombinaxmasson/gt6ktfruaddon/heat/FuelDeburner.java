@@ -46,7 +46,7 @@ public final class FuelDeburner extends BehaviorBase {
 
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
-        return slot == 0 && context.item(0).isEmpty() && circuit(stack) >= 0;
+        return slot == 0 && context.liveItem(0).isEmpty() && circuit(stack) >= 0;
     }
 
     @Override
@@ -66,7 +66,7 @@ public final class FuelDeburner extends BehaviorBase {
         var state = context.state();
         long temp = state.getLong("temp");
         if (temp == 0) temp = AMBIENT_MILLI;
-        long hu = context.energy("HU");
+        long hu = context.auxiliaryStored("HU");
         if (hu > 0 && context.consume("HU", hu)) temp += hu * 64L * 1000L / MASS;
         long delta = Math.abs(temp - AMBIENT_MILLI);
         long cool = Math.min(10L * delta / MASS, delta);

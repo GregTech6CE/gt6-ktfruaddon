@@ -20,7 +20,7 @@ public final class MantleHeater extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         var state = context.state();
-        long arrived = context.energy("RU");
+        long arrived = context.auxiliaryStored("RU");
         if (arrived > 0) context.consume("RU", arrived);
         if (!context.structureFormed()) {
             context.working(false);

@@ -27,7 +27,7 @@ final class FakeMachine {
     final Map<String, Long> longs = new HashMap<>();
     /** Every {@code consume} call, as "type:amount", the main buffer as "main:amount". */
     final List<String> consumed = new ArrayList<>();
-    /** The last value given to {@code progress(float)}, or -1 before any. */
+    /** The last value given to {@code setProgress(float)}, or -1 before any. */
     float progress = -1;
     /** The last value given to {@code working(boolean)}, or null before any. */
     Boolean working;
@@ -51,14 +51,15 @@ final class FakeMachine {
             default -> throw new UnsupportedOperationException("state." + method.getName());
         });
         context = proxy(MachineBehaviorContext.class, (self, method, args) -> {
-            boolean none = args == null || args.length == 0;
             switch (method.getName()) {
-                case "energy":
-                    return none ? energy : auxiliary.getOrDefault((String) args[0], 0L);
+                case "mainInputStored":
+                    return energy;
+                case "auxiliaryStored":
+                    return auxiliary.getOrDefault((String) args[0], 0L);
                 case "setCapacity":
                     capacity = (Long) args[0];
                     return null;
-                case "capacity":
+                case "energyCapacity":
                     return capacity;
                 case "generate": {
                     long stored = Math.max(0, Math.min((Long) args[0], capacity - energy));
@@ -81,9 +82,11 @@ final class FakeMachine {
                     auxiliary.put(type, have - amount);
                     return true;
                 }
+                case "setProgress":
+                    progress = (Float) args[0];
+                    return null;
                 case "progress":
-                    if (!none) progress = (Float) args[0];
-                    return none ? progress : null;
+                    return progress;
                 case "working":
                     working = (Boolean) args[0];
                     return null;

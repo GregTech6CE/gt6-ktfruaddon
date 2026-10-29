@@ -43,16 +43,16 @@ public final class TransformBattery extends BehaviorBase {
         long computed = capacity(context);
         FlywheelStorage.resize(context, computed);
         if (computed <= 0) {
-            context.progress(0);
+            context.setProgress(0);
             context.working(false);
             return;
         }
         EnergyBridge.pull(context, energy);
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         if (stored > 0) LossTimer.lose(context, lossPercent);
-        long cap = context.capacity();
-        context.progress(cap <= 0 ? 0 : Math.min(1.0F, context.energy() / (float) cap));
-        context.working(context.structureFormed() && context.energy() > 0);
+        long cap = context.energyCapacity();
+        context.setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.mainInputStored() / (float) cap));
+        context.working(context.structureFormed() && context.mainInputStored() > 0);
     }
 
     @Override
@@ -65,7 +65,7 @@ public final class TransformBattery extends BehaviorBase {
         if (alwaysSealed) return LIGHT_CAPACITY;
         long cap = 0;
         for (int slot = 0; slot < context.itemSlots(); slot++) {
-            ItemStack stack = context.item(slot);
+            ItemStack stack = context.liveItem(slot);
             if (stack.isEmpty()) continue;
             if ("EU".equals(energy)) cap += cell(stack) * stack.getCount();
             if ("RU".equals(energy)) cap = FlywheelStorage.addWheels(cap, FlywheelStorage.wheel(stack), stack.getCount());

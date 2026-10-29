@@ -78,7 +78,7 @@ public final class FlywheelStorage {
     /** Shrinking or emptying the inventory cannot retain energy above the new physical capacity. */
     public static void resize(MachineBehaviorContext context, long capacity) {
         if (capacity < 0) throw new IllegalArgumentException("negative flywheel capacity");
-        if (context.energy() > capacity) context.consume(context.energy() - capacity);
-        if (context.capacity() != capacity) context.setCapacity(capacity);
+        if (context.mainInputStored() > capacity) context.consume(context.mainInputStored() - capacity);
+        if (context.energyCapacity() != capacity) context.setCapacity(capacity);
     }
 }

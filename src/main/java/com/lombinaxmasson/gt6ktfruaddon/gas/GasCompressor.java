@@ -15,11 +15,11 @@ public final class GasCompressor extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         voidNonGas(context);
-        long ku = context.energy();
+        long ku = context.mainInputStored();
         int accepted = ku > 0 ? pushBack(context, ku) : 0;
         if (ku > 0) context.consume(ku);
         context.working(accepted > 0);
-        context.progress(fillFraction(context));
+        context.setProgress(fillFraction(context));
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class GasCompressor extends BehaviorBase {
     }
 
     private static float fillFraction(MachineBehaviorContext context) {
-        int capacity = context.capacity(0);
+        int capacity = context.tankCapacity(0);
         if (capacity <= 0) return 0;
         return context.fluid(0).getAmount() / (float) capacity;
     }

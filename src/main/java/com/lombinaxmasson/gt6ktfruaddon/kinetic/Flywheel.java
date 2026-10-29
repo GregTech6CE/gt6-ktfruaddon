@@ -37,12 +37,12 @@ public final class Flywheel extends BehaviorBase {
         }
         LossTimer.lose(context, lossPercent);
         long size = Math.min(vmax(context), (long) Math.floor(box.rpm()));
-        long stored = context.energy();
+        long stored = context.mainInputStored();
         if (size >= 1 && stored >= size) {
             long packets = Math.min(ampere, stored / size);
-            if (packets >= 1) context.emit(size, packets);
+            if (packets >= 1) context.emitPacketsFromFaces(size, packets);
         }
-        context.working(context.energy() > 0);
+        context.working(context.mainInputStored() > 0);
     }
 
     @Override
@@ -56,7 +56,7 @@ public final class Flywheel extends BehaviorBase {
         if (held.isEmpty()) return takeOne(context, player);
         if (!flywheel(held)) return false;
         for (int slot = 0; slot < context.itemSlots(); slot++) {
-            if (!context.item(slot).isEmpty()) continue;
+            if (!context.liveItem(slot).isEmpty()) continue;
             context.setItem(slot, held.copyWithCount(1));
             if (!player.getAbilities().instabuild) held.shrink(1);
             return true;
@@ -66,7 +66,7 @@ public final class Flywheel extends BehaviorBase {
 
     private static boolean takeOne(MachineBehaviorContext context, Player player) {
         for (int slot = context.itemSlots() - 1; slot >= 0; slot--) {
-            ItemStack stack = context.item(slot);
+            ItemStack stack = context.liveItem(slot);
             if (stack.isEmpty()) continue;
             context.setItem(slot, ItemStack.EMPTY);
             player.getInventory().placeItemBackInInventory(stack);
@@ -78,7 +78,7 @@ public final class Flywheel extends BehaviorBase {
     private static String contents(MachineBehaviorContext context) {
         StringBuilder text = new StringBuilder();
         for (int slot = 0; slot < context.itemSlots(); slot++) {
-            ItemStack stack = context.item(slot);
+            ItemStack stack = context.liveItem(slot);
             if (stack.isEmpty()) continue;
             if (!text.isEmpty()) text.append(", ");
             text.append(stack.getHoverName().getString());
@@ -97,7 +97,7 @@ public final class Flywheel extends BehaviorBase {
 
     private FlywheelStorage.Box storage(MachineBehaviorContext context) {
         var wheels = new ArrayList<FlywheelStorage.Wheel>();
-        for (int slot = 0; slot < context.itemSlots(); slot++) wheels.add(FlywheelStorage.wheel(context.item(slot)));
+        for (int slot = 0; slot < context.itemSlots(); slot++) wheels.add(FlywheelStorage.wheel(context.liveItem(slot)));
         return FlywheelStorage.box(wheels, vmax(context), ampere);
     }
 

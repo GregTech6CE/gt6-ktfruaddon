@@ -20,8 +20,8 @@ public final class SunHeater extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         boolean formed = context.structureFormed();
-        long stored = context.energy();
-        long rate = formed ? emitRate(stored, context.capacity()) : 0;
+        long stored = context.mainInputStored();
+        long rate = formed ? emitRate(stored, context.energyCapacity()) : 0;
         context.state().setLong("rate", rate);
         context.working(formed && rate > 0 && stored > rate * 9);
     }
@@ -30,7 +30,7 @@ public final class SunHeater extends BehaviorBase {
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.sun_heater.heat",
-                context.energy(), context.state().getLong("rate")), false);
+                context.mainInputStored(), context.state().getLong("rate")), false);
         return true;
     }
 

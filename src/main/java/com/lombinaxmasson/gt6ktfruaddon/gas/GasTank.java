@@ -19,13 +19,13 @@ public final class GasTank extends BehaviorBase {
     public void tick(MachineBehaviorContext context) {
         if (!context.structureFormed()) {
             context.working(false);
-            context.progress(0);
+            context.setProgress(0);
             return;
         }
         voidNonGas(context);
         boolean pushed = pushFront(context);
         context.working(pushed);
-        context.progress(fillFraction(context));
+        context.setProgress(fillFraction(context));
     }
 
     @Override
@@ -64,7 +64,7 @@ public final class GasTank extends BehaviorBase {
         long capacity = 0;
         for (int tank = 0; tank < context.tanks(); tank++) {
             stored += context.fluid(tank).getAmount();
-            capacity += context.capacity(tank);
+            capacity += context.tankCapacity(tank);
         }
         if (capacity <= 0) return 0;
         return stored / (float) capacity;
