@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.network;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 
 import net.minecraft.world.item.ItemStack;
 

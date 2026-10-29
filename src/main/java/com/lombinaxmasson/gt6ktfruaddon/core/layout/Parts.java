@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.core.layout;
 
-import com.gregtech.gregtech.api.addon.LayoutPart;
+import gregtech.api.addon.machine.LayoutPart;
 
 /** Structure parts that several features declare the same way. */
 public final class Parts {

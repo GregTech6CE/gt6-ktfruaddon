@@ -1,8 +1,8 @@
 package com.lombinaxmasson.gt6ktfruaddon.research;
 
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 
 /**
  * Research assembler. Axis Y, offset 0,0,0. Spaces are not cells.

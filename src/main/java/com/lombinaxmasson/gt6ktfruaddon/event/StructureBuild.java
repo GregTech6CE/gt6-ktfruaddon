@@ -3,10 +3,10 @@ package com.lombinaxmasson.gt6ktfruaddon.event;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.LayoutCell;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.multiblock.LayoutCell;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Features;

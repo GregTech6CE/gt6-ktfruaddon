@@ -3,10 +3,11 @@ package com.lombinaxmasson.gt6ktfruaddon.power;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.FuelGenerator;
-import com.gregtech.gregtech.api.addon.FuelOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.FuelGenerator;
+import gregtech.api.addon.machine.FuelOutput;
+import gregtech.api.machine.MachineCasing;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
 
@@ -63,7 +64,7 @@ public final class FuelGenerators implements Feature {
         return FuelGenerator.builder(MachineCasing.builder(id, material).machineType(type).build())
                 .fuelMap(fuelMap)
                 .efficiency(efficiency)
-                .output(FuelOutput.builder("RU", perTick).front().build())
+                .output(FuelOutput.builder(EnergyType.RU, perTick).front().build())
                 // Vanilla MotorLiquid sizes both tanks at rate * 10. The TFRU fork uses 16 and 128;
                 // this template has one capacity for the fuel tank and every exhaust tank.
                 .tank(Math.toIntExact(perTick * 10))

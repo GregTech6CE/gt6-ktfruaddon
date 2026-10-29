@@ -5,8 +5,9 @@ import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.ToLongBiFunction;
 
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -25,8 +26,8 @@ public final class RecipeRunner {
     public RecipeRunner(Slots slots, List<String> maps) {
         this(slots, context -> {
             var items = java.util.stream.Stream.concat(slots.itemsIn().stream(), slots.itemsOut().stream())
-                    .map(context::liveItem).toList();
-            var fluids = slots.fluidsIn().stream().map(context::fluid).toList();
+                    .map(context.inventory()::snapshot).toList();
+            var fluids = slots.fluidsIn().stream().map(context.fluids()::snapshot).toList();
             for (String map : maps) {
                 var line = AddonRecipes.map(map).find(items, fluids, true, slots.itemsIn().size(), slots.itemsOut().size());
                 if (line != null) return line;
@@ -47,8 +48,8 @@ public final class RecipeRunner {
     public AddonRecipes.Line find(MachineBehaviorContext context) {
         // Output items participate because the SDK supports rows requiring empty output slots.
         var items = java.util.stream.Stream.concat(slots.itemsIn().stream(), slots.itemsOut().stream())
-                .map(context::liveItem).toList();
-        var fluids = slots.fluidsIn().stream().map(context::fluid).toList();
+                .map(context.inventory()::snapshot).toList();
+        var fluids = slots.fluidsIn().stream().map(context.fluids()::snapshot).toList();
         boolean same = searched && items.size() == previousItems.size() && fluids.size() == previousFluids.size();
         for (int i = 0; same && i < items.size(); i++) same = ItemStack.matches(items.get(i), previousItems.get(i));
         for (int i = 0; same && i < fluids.size(); i++) {
@@ -68,11 +69,11 @@ public final class RecipeRunner {
     public Slots slots() { return slots; }
 
     public void tick(MachineBehaviorContext context) {
-        context.working(false);
+        context.panel().working(false);
         AddonRecipes.Line line = find(context);
         if (line == null || !allowed.test(context, line)) { idle(context); return; }
         if (!canComplete(context, line)) {
-            context.setProgress(Math.min(1.0F, context.state().getLong("progress") / (float) Math.max(1L, line.duration())));
+            context.panel().setProgress(Math.min(1.0F, context.state().getLong("progress") / (float) Math.max(1L, line.duration())));
             return;
         }
         long duration = Math.max(1L, line.duration());
@@ -80,17 +81,17 @@ public final class RecipeRunner {
         if (progress >= duration) {
             if (complete(context, line)) progress = 0;
         } else {
-            long eu = Math.max(1L, line.euPerTick());
-            boolean paid = energy == null ? context.consume(eu) : context.consume(energy, eu);
+            long eu = Math.max(1L, line.energyPerTick());
+            boolean paid = energy == null ? context.energy().consumeMain(eu) : context.energy().consumeAuxiliary(EnergyType.of(energy), eu);
             if (paid) {
                 long advance = step.applyAsLong(context, line);
                 progress = advance > 0 && progress > Long.MAX_VALUE - advance ? Long.MAX_VALUE : Math.max(0, progress + advance);
                 if (progress >= duration && complete(context, line)) progress = 0;
-                context.working(true);
+                context.panel().working(true);
             }
         }
         StateChanges.setLong(context.state(), "progress", progress);
-        context.setProgress(Math.min(1.0F, progress / (float) duration));
+        context.panel().setProgress(Math.min(1.0F, progress / (float) duration));
     }
 
     public boolean canComplete(MachineBehaviorContext context, AddonRecipes.Line line) {
@@ -114,8 +115,8 @@ public final class RecipeRunner {
         return true;
     }
     public void idle(MachineBehaviorContext context) {
-        context.working(false);
+        context.panel().working(false);
         StateChanges.setLong(context.state(), "progress", 0L);
-        context.setProgress(0);
+        context.panel().setProgress(0);
     }
 }

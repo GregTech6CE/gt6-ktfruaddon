@@ -1,22 +1,23 @@
 package com.lombinaxmasson.gt6ktfruaddon.processing;
 
-import static com.gregtech.gregtech.api.addon.MachineFace.BACK;
-import static com.gregtech.gregtech.api.addon.MachineFace.BOTTOM;
-import static com.gregtech.gregtech.api.addon.MachineFace.FRONT;
-import static com.gregtech.gregtech.api.addon.MachineFace.LEFT;
-import static com.gregtech.gregtech.api.addon.MachineFace.RIGHT;
-import static com.gregtech.gregtech.api.addon.MachineFace.TOP;
+import static gregtech.api.machine.MachineFace.BACK;
+import static gregtech.api.machine.MachineFace.BOTTOM;
+import static gregtech.api.machine.MachineFace.FRONT;
+import static gregtech.api.machine.MachineFace.LEFT;
+import static gregtech.api.machine.MachineFace.RIGHT;
+import static gregtech.api.machine.MachineFace.TOP;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.MachineIo;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.machine.MachineIo;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
 
@@ -120,7 +121,7 @@ public final class SingleBlockMachines implements Feature {
     }
 
     private static RecipeMachine basic(Family family, Tier tier) {
-        var energyInput = EnergyInput.builder(family.energy(), voltage(tier.number()));
+        var energyInput = EnergyInput.builder(EnergyType.of(family.energy()), voltage(tier.number()));
         var io = MachineIo.builder();
         var recipe = RecipeMachine.builder(MachineCasing.builder(family.prefix() + "_" + tier.suffix(), tier.material())
                         .machineType(family.type()).tier(tier.number()).build())

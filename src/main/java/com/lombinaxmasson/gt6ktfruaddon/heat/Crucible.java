@@ -1,8 +1,8 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.GregTechMaterials;
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -27,9 +27,9 @@ public final class Crucible extends BehaviorBase {
         var state = context.state();
         long temp = state.getLong("temp");
         long old = state.getBoolean("seen") ? state.getLong("old") : temp;
-        long energy = context.mainInputStored();
-        boolean stopped = context.toggle(0);
-        if (!stopped && context.structureFormed() && energy > BASE && !state.getBoolean("iron") && !state.getBoolean("spent")) {
+        long energy = context.energy().mainStored();
+        boolean stopped = context.panel().toggle(0);
+        if (!stopped && context.structure().formed() && energy > BASE && !state.getBoolean("iron") && !state.getBoolean("spent")) {
             state.setBoolean("iron", true);
         }
         boolean iron = state.getBoolean("iron");
@@ -42,7 +42,7 @@ public final class Crucible extends BehaviorBase {
             double added = (energy - BASE) / (1 + MASS * 1.66 / KG_PER_ENERGY);
             temp += Math.round(added * 1000);
         }
-        if (energy > 0) context.consume(energy);
+        if (energy > 0) context.energy().consumeMain(energy);
         int melting = melting();
         if (iron && melting < temp / 1000 && melting > old / 1000) state.setBoolean("molten", true);
         if (iron && melting > temp / 1000 && melting < old / 1000) state.setBoolean("molten", false);
@@ -50,7 +50,7 @@ public final class Crucible extends BehaviorBase {
         state.setBoolean("seen", true);
         temp = Math.max(AMBIENT, temp - COOL);
         state.setLong("temp", temp);
-        context.working(iron && state.getBoolean("molten"));
+        context.panel().working(iron && state.getBoolean("molten"));
     }
 
     @Override

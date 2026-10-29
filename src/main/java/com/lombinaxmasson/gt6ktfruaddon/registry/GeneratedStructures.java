@@ -3,8 +3,8 @@ package com.lombinaxmasson.gt6ktfruaddon.registry;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.StructureLayout;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.multiblock.StructureLayout;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.generated.GeneratedLayouts;
 

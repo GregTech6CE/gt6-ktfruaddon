@@ -2,10 +2,11 @@ package com.lombinaxmasson.gt6ktfruaddon.heat;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonItems;
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Slots;
@@ -32,12 +33,12 @@ public final class FuelDeburner extends BehaviorBase {
     static final int OUT = 3;
     static final Slots SLOTS = new Slots(List.of(0), List.of(), Slots.range(0, OUT), List.of(OUT));
     private final RecipeRunner runner = new RecipeRunner(SLOTS, List.of(RecipeMaps.FUEL_DEBURN))
-            .step((context, line) -> Math.round(Math.max(1, line.euPerTick()) * factor(context.state().getLong("temp"), line)));
+            .step((context, line) -> Math.round(Math.max(1, line.energyPerTick()) * factor(context.state().getLong("temp"), line)));
 
     @Override
     public void tick(MachineBehaviorContext context) {
         heat(context);
-        if (!context.structureFormed() || context.state().getLong("temp") > MAX_MILLI) {
+        if (!context.structure().formed() || context.state().getLong("temp") > MAX_MILLI) {
             runner.idle(context);
             return;
         }
@@ -46,7 +47,7 @@ public final class FuelDeburner extends BehaviorBase {
 
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
-        return slot == 0 && context.liveItem(0).isEmpty() && circuit(stack) >= 0;
+        return slot == 0 && context.inventory().snapshot(0).isEmpty() && circuit(stack) >= 0;
     }
 
     @Override
@@ -66,8 +67,8 @@ public final class FuelDeburner extends BehaviorBase {
         var state = context.state();
         long temp = state.getLong("temp");
         if (temp == 0) temp = AMBIENT_MILLI;
-        long hu = context.auxiliaryStored("HU");
-        if (hu > 0 && context.consume("HU", hu)) temp += hu * 64L * 1000L / MASS;
+        long hu = context.energy().auxiliaryStored(EnergyType.HU);
+        if (hu > 0 && context.energy().consumeAuxiliary(EnergyType.HU, hu)) temp += hu * 64L * 1000L / MASS;
         long delta = Math.abs(temp - AMBIENT_MILLI);
         long cool = Math.min(10L * delta / MASS, delta);
         if (temp > AMBIENT_MILLI) temp -= cool;
@@ -77,7 +78,7 @@ public final class FuelDeburner extends BehaviorBase {
 
     /** Source {@code getTempFactor}. A zero difference is the cap, 128. */
     static double factor(long tempMilli, AddonRecipes.Line line) {
-        double recipeFactor = 20.1 - 20.0 * Math.min(1.0, line.euPerTick() / 1024.0);
+        double recipeFactor = 20.1 - 20.0 * Math.min(1.0, line.energyPerTick() / 1024.0);
         if (recipeFactor <= 0) return 0;
         double delta = Math.abs(tempMilli / 1000.0 - line.special());
         if (delta < 1.0e-6) return 128;

@@ -9,10 +9,10 @@ import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.recipe.RecipeMachine;
 
 /**
  * Adding a machine used to mean remembering a blockstate, an item model and two lang entries.

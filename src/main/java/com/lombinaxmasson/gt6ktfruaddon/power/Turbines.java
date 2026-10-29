@@ -5,17 +5,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.FuelGenerator;
-import com.gregtech.gregtech.api.addon.FuelOutput;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.addon.machine.FuelGenerator;
+import gregtech.api.addon.machine.FuelOutput;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -141,8 +142,8 @@ public final class Turbines implements Feature {
      */
     private static FuelGenerator fuel(String id, String material, String fuelMap, long rate, boolean gas) {
         FuelOutput output = gas
-                ? FuelOutput.builder("RU", rate).behind(4).build()
-                : FuelOutput.builder("RU", rate).front().build();
+                ? FuelOutput.builder(EnergyType.RU, rate).behind(4).build()
+                : FuelOutput.builder(EnergyType.RU, rate).front().build();
         return FuelGenerator.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .fuelMap(fuelMap)
                 .efficiency(10_000)
@@ -159,11 +160,11 @@ public final class Turbines implements Feature {
     private static void dynamo(List<AddonMachine> machines, String id, String material,
             long inputMin, long inputMax, long outputMax) {
         machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("RU", inputMin * 2)
+                .energy(EnergyInput.builder(EnergyType.RU, inputMin * 2)
                         .faces(MachineFace.FRONT)
                         .capacity(inputMax * AMPERE * 2)
                         .build())
-                .energyOutput(EnergyOutput.builder("EU", outputMax, AMPERE).faces(MachineFace.BACK).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.EU, outputMax, AMPERE).faces(MachineFace.BACK).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build());
     }
@@ -174,10 +175,10 @@ public final class Turbines implements Feature {
      */
     private static BehaviorMachine excite() {
         return BehaviorMachine.builder(MachineCasing.builder(EXCITE, "Steel").machineType(EXCITE).build())
-                .energy(EnergyInput.builder("RU", 512).faces(MachineFace.FRONT).capacity(1024 * AMPERE * 2).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 5).anyPacket()
+                .energy(EnergyInput.builder(EnergyType.RU, 512).faces(MachineFace.FRONT).capacity(1024 * AMPERE * 2).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 5).anyPacket()
                         .faces(MachineFace.TOP).capacity(1024).build())
-                .energyOutput(EnergyOutput.builder("EU", 870, AMPERE).faces(MachineFace.BACK).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.EU, 870, AMPERE).faces(MachineFace.BACK).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }
@@ -187,8 +188,8 @@ public final class Turbines implements Feature {
         int steamTank = Math.toIntExact(Math.min(1_024_000_000L, rate * 200));
         int waterTank = Math.toIntExact(Math.min(1_024_000_000L, rate * 4));
         machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("RU", 1).faces(MachineFace.BOTTOM).capacity(rate).build())
-                .energyOutput(EnergyOutput.builder("RU", rate, 1).faces(MachineFace.FRONT).build())
+                .energy(EnergyInput.builder(EnergyType.RU, 1).faces(MachineFace.BOTTOM).capacity(rate).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, rate, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .fluid(steamTank, 32, 8, BehaviorMachine.SlotRole.INPUT)
                 .fluid(waterTank, 56, 8, BehaviorMachine.SlotRole.OUTPUT)
@@ -202,7 +203,7 @@ public final class Turbines implements Feature {
     private static BehaviorMachine boiler() {
         long rate = FluidBoiler.RATE;
         return BehaviorMachine.builder(MachineCasing.builder(BOILER, "Invar").machineType(BOILER).build())
-                .energy(EnergyInput.builder("HU", 1).faces(MachineFace.BOTTOM).capacity(1).build())
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(78, 8)
                 .fluid(Math.toIntExact(rate * 4), 28, 8, BehaviorMachine.SlotRole.INPUT)

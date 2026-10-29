@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.research;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
@@ -30,23 +30,23 @@ public final class Microscope extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         EnergyBridge.pull(context, "EU");
-        if (!context.structureFormed()) {
-            context.working(false);
+        if (!context.structure().formed()) {
+            context.panel().working(false);
             return;
         }
         BlockPos monitor = resolveMonitor(context);
-        ItemStack stack = context.liveItem(0);
-        if (stack.isEmpty() || context.mainInputStored() < perItem) {
-            context.working(false);
+        ItemStack stack = context.inventory().snapshot(0);
+        if (stack.isEmpty() || context.energy().mainStored() < perItem) {
+            context.panel().working(false);
             return;
         }
         int remaining = stack.getCount() - 1;
-        if (remaining > 0 && !context.liveItem(1).isEmpty()) {
-            context.working(false);
+        if (remaining > 0 && !context.inventory().snapshot(1).isEmpty()) {
+            context.panel().working(false);
             return;
         }
-        if (!context.consume(perItem)) {
-            context.working(false);
+        if (!context.energy().consumeMain(perItem)) {
+            context.panel().working(false);
             return;
         }
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
@@ -54,14 +54,14 @@ public final class Microscope extends BehaviorBase {
             ResearchNetwork.unlockItem(context.level(), monitor, id.toString());
         }
         if (remaining <= 0) {
-            context.setItem(0, ItemStack.EMPTY);
+            context.inventory().set(0, ItemStack.EMPTY);
         } else {
             ItemStack remainder = stack.copy();
             remainder.setCount(remaining);
-            context.setItem(1, remainder);
-            context.setItem(0, ItemStack.EMPTY);
+            context.inventory().set(1, remainder);
+            context.inventory().set(0, ItemStack.EMPTY);
         }
-        context.working(true);
+        context.panel().working(true);
     }
 
     @Override
@@ -80,7 +80,7 @@ public final class Microscope extends BehaviorBase {
         BlockPos monitor = resolveMonitor(context);
         String label = monitor == null ? "none" : PosCodec.format(monitor);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.microscope.status",
-                context.structureFormed() ? 1 : 0, label, perItem), false);
+                context.structure().formed() ? 1 : 0, label, perItem), false);
         return true;
     }
 

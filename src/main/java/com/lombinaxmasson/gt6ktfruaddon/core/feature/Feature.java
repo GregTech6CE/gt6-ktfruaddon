@@ -4,14 +4,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.FluidPipeDeclaration;
-import com.gregtech.gregtech.api.addon.ItemPipeDeclaration;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.addon.pipe.FluidPipeDeclaration;
+import gregtech.api.addon.pipe.ItemPipeDeclaration;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 
 /**
  * What one part of the addon declares to GT6CE: its recipe tables, machines, structure layouts and

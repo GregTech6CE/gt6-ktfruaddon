@@ -5,15 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -89,8 +90,8 @@ public final class ResearchMachines implements Feature {
     /** Bottom EU satisfies the required behavior input; front emits one 512 EU packet. */
     private static void table(List<AddonMachine> machines, String id) {
         machines.add(BehaviorMachine.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
-                .energy(EnergyInput.builder("EU", 512).faces(MachineFace.BOTTOM).capacity(512).build())
-                .energyOutput(EnergyOutput.builder("EU", 512, 1).faces(MachineFace.FRONT).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build());
     }
@@ -98,8 +99,8 @@ public final class ResearchMachines implements Feature {
     /** EU 131072, accepted packets 64–524288 on auxiliary faces. Checks the research monitor two blocks behind. */
     private static BehaviorMachine researchMachine(String id, String material, String... maps) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("EU", 131072).faces(MachineFace.BOTTOM).capacity(524288).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 131072)
+                .energy(EnergyInput.builder(EnergyType.EU, 131072).faces(MachineFace.BOTTOM).capacity(524288).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 131072)
                         .range(64, 524288)
                         .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
                         .capacity(524288)
@@ -124,8 +125,8 @@ public final class ResearchMachines implements Feature {
 
     private static BehaviorMachine microscope(String id, String material, long eu, long min, long max, long capacity) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("EU", eu).faces(MachineFace.BOTTOM).capacity(capacity).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", eu)
+                .energy(EnergyInput.builder(EnergyType.EU, eu).faces(MachineFace.BOTTOM).capacity(capacity).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, eu)
                         .range(min, max)
                         .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
                         .capacity(capacity)

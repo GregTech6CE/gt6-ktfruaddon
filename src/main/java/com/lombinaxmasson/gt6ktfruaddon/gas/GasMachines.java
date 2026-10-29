@@ -5,18 +5,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.FluidPipeDeclaration;
-import com.gregtech.gregtech.api.addon.ItemPipeDeclaration;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.addon.platform.BehaviorMachineGui;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.addon.pipe.FluidPipeDeclaration;
+import gregtech.api.addon.pipe.ItemPipeDeclaration;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -156,12 +158,12 @@ public final class GasMachines implements Feature {
                 1_024_000_000, 1_024_000_000, 768_000_000
         };
         var builder = BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).tier(1).build())
-                .energy(EnergyInput.builder("EU", GAS_VALVE_INPUT).faces(MachineFace.BOTTOM).build())
+                .energy(EnergyInput.builder(EnergyType.EU, GAS_VALVE_INPUT).faces(MachineFace.BOTTOM).build())
                 .gui("gt6ktfruaddon:textures/gui/machines/gastank.png")
                 .energyGauge(8, 8)
                 .progress(148, 64);
         for (int tank = 0; tank < capacity.length; tank++) {
-            builder.fluid(capacity[tank], 20 + tank * BehaviorMachine.TANK_WIDTH, 8, BehaviorMachine.SlotRole.ANY);
+            builder.fluid(capacity[tank], 20 + tank * BehaviorMachineGui.TANK_WIDTH, 8, BehaviorMachine.SlotRole.ANY);
         }
         return builder.build();
     }
@@ -174,7 +176,7 @@ public final class GasMachines implements Feature {
     private static BehaviorMachine compressor(String id, String material, int tier, long ku, int tank) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType(GAS_COMPRESSOR).tier(tier).build())
-                .energy(EnergyInput.builder("KU", ku).faces(MachineFace.BOTTOM).build())
+                .energy(EnergyInput.builder(EnergyType.KU, ku).faces(MachineFace.BOTTOM).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .fluid(tank, 152, 8, BehaviorMachine.SlotRole.INPUT)
                 .build();

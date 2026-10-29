@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -19,18 +19,18 @@ public final class SunHeater extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        boolean formed = context.structureFormed();
-        long stored = context.mainInputStored();
-        long rate = formed ? emitRate(stored, context.energyCapacity()) : 0;
+        boolean formed = context.structure().formed();
+        long stored = context.energy().mainStored();
+        long rate = formed ? emitRate(stored, context.energy().mainCapacity()) : 0;
         context.state().setLong("rate", rate);
-        context.working(formed && rate > 0 && stored > rate * 9);
+        context.panel().working(formed && rate > 0 && stored > rate * 9);
     }
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.sun_heater.heat",
-                context.mainInputStored(), context.state().getLong("rate")), false);
+                context.energy().mainStored(), context.state().getLong("rate")), false);
         return true;
     }
 

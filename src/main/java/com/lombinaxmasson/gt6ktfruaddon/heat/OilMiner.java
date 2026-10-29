@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
@@ -28,14 +28,14 @@ public final class OilMiner extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (!context.structureFormed() || context.mainInputStored() <= 16) {
-            context.working(false);
+        if (!context.structure().formed() || context.energy().mainStored() <= 16) {
+            context.panel().working(false);
             return;
         }
-        if (!context.fluid(IN).isEmpty()) pump(context);
+        if (!context.fluids().snapshot(IN).isEmpty()) pump(context);
         pushUp(context);
-        context.consume(context.mainInputStored());
-        context.working(true);
+        context.energy().consumeMain(context.energy().mainStored());
+        context.panel().working(true);
     }
 
     @Override
@@ -44,20 +44,20 @@ public final class OilMiner extends BehaviorBase {
     }
 
     private static void pump(MachineBehaviorContext context) {
-        int budget = (int) Math.min(Integer.MAX_VALUE, context.mainInputStored() / 16);
+        int budget = (int) Math.min(Integer.MAX_VALUE, context.energy().mainStored() / 16);
         if (budget < 1) return;
         for (int[] drill : DRILLS) {
-            FluidStack input = context.fluid(IN);
+            FluidStack input = context.fluids().snapshot(IN);
             if (input.isEmpty() || budget < 1) return;
             BlockPos under = at(context, drill[0], -1, drill[1]);
             FluidStack produced = produced(input, springPath(context, under));
             if (produced.isEmpty()) continue;
             int amount = Math.min(budget, input.getAmount());
-            int room = context.fill(OUT, produced.copyWithAmount(amount), true);
+            int room = context.fluids().fill(OUT, produced.copyWithAmount(amount), true);
             if (room < 1) continue;
-            FluidStack drained = context.drain(IN, room, false);
+            FluidStack drained = context.fluids().drain(IN, room, false);
             if (drained.isEmpty()) continue;
-            context.fill(OUT, produced.copyWithAmount(drained.getAmount()), false);
+            context.fluids().fill(OUT, produced.copyWithAmount(drained.getAmount()), false);
         }
     }
 
@@ -65,10 +65,10 @@ public final class OilMiner extends BehaviorBase {
         IFluidHandler handler = context.level().getCapability(
                 Capabilities.FluidHandler.BLOCK, context.pos().above(2), Direction.DOWN);
         if (handler == null) return;
-        FluidStack fluid = context.fluid(OUT);
+        FluidStack fluid = context.fluids().snapshot(OUT);
         if (fluid.isEmpty()) return;
         int moved = handler.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
-        if (moved > 0) context.drain(OUT, moved, false);
+        if (moved > 0) context.fluids().drain(OUT, moved, false);
     }
 
     private static String springPath(MachineBehaviorContext context, BlockPos pos) {

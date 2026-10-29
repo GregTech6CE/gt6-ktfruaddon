@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.power;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -22,28 +22,28 @@ public final class SteamTurbine extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (!context.structureFormed()) {
-            context.working(false);
+        if (!context.structure().formed()) {
+            context.panel().working(false);
             return;
         }
-        int available = context.fluid(0).getAmount();
+        int available = context.fluids().snapshot(0).getAmount();
         int gulp = (int) Math.min(available, rate * 2L);
         gulp -= gulp % 2;
         if (gulp < 2) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
-        FluidStack drained = context.drain(0, gulp, false);
+        FluidStack drained = context.fluids().drain(0, gulp, false);
         if (drained.isEmpty()) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         condense(context, drained.getAmount());
         long ru = Math.min(rate, drained.getAmount() / 2L);
-        if (context.mainInputStored() < ru) context.generate(ru - context.mainInputStored());
-        long sent = context.mainInputStored() >= ru ? context.emitPacketsFromFaces(ru, 1) : 0;
-        if (sent == 0 && context.mainInputStored() > 0) context.consume(context.mainInputStored());
-        context.working(sent > 0);
+        if (context.energy().mainStored() < ru) context.energy().generateMain(ru - context.energy().mainStored());
+        long sent = context.energy().mainStored() >= ru ? context.energy().emitFromFaces(ru, 1).transferredUnits() : 0;
+        if (sent == 0 && context.energy().mainStored() > 0) context.energy().consumeMain(context.energy().mainStored());
+        context.panel().working(sent > 0);
     }
 
     @Override
@@ -57,7 +57,7 @@ public final class SteamTurbine extends BehaviorBase {
         context.state().setLong("steam", counter % STEAM_PER_WATER);
         if (water < 1) return;
         FluidStack distilled = AddonFluids.still("DistW", (int) Math.min(water, Integer.MAX_VALUE));
-        if (distilled != null) context.fill(1, distilled, false);
+        if (distilled != null) context.fluids().fill(1, distilled, false);
     }
 
     private static boolean steam(FluidStack stack) {

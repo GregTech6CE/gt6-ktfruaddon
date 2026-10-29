@@ -1,7 +1,8 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -20,10 +21,10 @@ public final class MantleHeater extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         var state = context.state();
-        long arrived = context.auxiliaryStored("RU");
-        if (arrived > 0) context.consume("RU", arrived);
-        if (!context.structureFormed()) {
-            context.working(false);
+        long arrived = context.energy().auxiliaryStored(EnergyType.RU);
+        if (arrived > 0) context.energy().consumeAuxiliary(EnergyType.RU, arrived);
+        if (!context.structure().formed()) {
+            context.panel().working(false);
             return;
         }
         int progress = state.getInt("progress");
@@ -36,7 +37,7 @@ public final class MantleHeater extends BehaviorBase {
             long add = (long) (((progress - 16384) / 16.0) * (1.1 - heat / (double) HEAT_CAPACITY));
             if (add > 0) state.setLong("heat", Math.min(HEAT_CAPACITY, heat + add));
         }
-        context.working(progress > 16384);
+        context.panel().working(progress > 16384);
     }
 
     @Override

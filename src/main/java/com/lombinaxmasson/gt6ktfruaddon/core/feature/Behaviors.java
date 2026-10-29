@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.addon.platform.MachineBehavior;
 
 /**
  * The behavior of each machine type a feature declares, collected one type at a time so that a

@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.power;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 /**
@@ -24,16 +24,16 @@ public final class TransformerPart extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (context.toggle(0)) {
-            context.working(false);
+        if (context.panel().toggle(0)) {
+            context.panel().working(false);
             return;
         }
         long size = packet(context.tier());
-        long stored = context.mainInputStored();
+        long stored = context.energy().mainStored();
         if (size >= 1 && stored >= size) {
             long packets = Math.min(ampere, stored / size);
-            if (packets >= 1) context.emitPacketsFromFaces(size, packets);
+            if (packets >= 1) context.energy().emitFromFaces(size, packets);
         }
-        context.working(context.mainInputStored() > 0);
+        context.panel().working(context.energy().mainStored() > 0);
     }
 }

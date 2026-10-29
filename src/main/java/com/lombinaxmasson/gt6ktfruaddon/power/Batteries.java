@@ -5,15 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.GuiGrid;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
@@ -86,12 +87,12 @@ public final class Batteries implements Feature {
     private static void liquid(List<AddonMachine> machines, String id, String material,
             long inputMax, long outputMin, long outputMax, long ampere) {
         machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("HU", 1).faces(MachineFace.BOTTOM).capacity(1).build())
-                .auxiliaryEnergy(EnergyInput.builder("RU", 64).range(64, inputMax)
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.RU, 64).range(64, inputMax)
                         .faces(MachineFace.LEFT, MachineFace.RIGHT, MachineFace.BACK, MachineFace.TOP)
                         .capacity(inputMax * ampere)
                         .build())
-                .energyOutput(EnergyOutput.builder("RU", outputMax, ampere).faces(MachineFace.FRONT).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, outputMax, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .fluid(LiquidBattery.TANK, 28, 8, BehaviorMachine.SlotRole.ANY)
                 .build());
@@ -100,8 +101,8 @@ public final class Batteries implements Feature {
     private static BehaviorMachine transform(String id, String material, String energy,
             long inputMax, long ampere, boolean light) {
         var builder = BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("HU", 1).faces(MachineFace.BOTTOM).capacity(1).build())
-                .auxiliaryEnergy(EnergyInput.builder(energy, 64).range(64, inputMax)
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.of(energy), 64).range(64, inputMax)
                         .faces(MachineFace.LEFT, MachineFace.RIGHT, MachineFace.BACK, MachineFace.TOP)
                         .capacity(inputMax * ampere)
                         .build())

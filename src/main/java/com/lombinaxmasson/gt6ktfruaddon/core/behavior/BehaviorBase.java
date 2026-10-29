@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.core.behavior;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;

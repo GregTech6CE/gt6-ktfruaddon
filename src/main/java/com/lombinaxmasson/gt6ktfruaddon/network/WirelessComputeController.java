@@ -3,8 +3,8 @@ package com.lombinaxmasson.gt6ktfruaddon.network;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
@@ -24,10 +24,10 @@ public final class WirelessComputeController extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        boolean formed = context.structureFormed();
+        boolean formed = context.structure().formed();
         long total = ComputeNetwork.wirelessOutput(context, formed ? links(context) : List.of());
         StateChanges.setLong(context.state(), "available", total);
-        context.working(formed && total > 0);
+        context.panel().working(formed && total > 0);
     }
 
     @Override

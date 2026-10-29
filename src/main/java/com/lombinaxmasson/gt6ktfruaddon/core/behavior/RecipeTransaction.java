@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -31,14 +31,14 @@ final class RecipeTransaction {
     static RecipeTransaction plan(MachineBehaviorContext context, Slots slots, AddonRecipes.Line line, ItemStack[] outputs) {
         var items = new Ledger<>(RecipeStacks.ITEMS);
         var fluids = new Ledger<>(RecipeStacks.FLUIDS);
-        var itemsIn = items.consume(slots.itemsIn().stream().map(context::liveItem).toList(),
+        var itemsIn = items.consume(slots.itemsIn().stream().map(context.inventory()::snapshot).toList(),
                 needs(line.itemInputs(), line.keptInputs()), RecipeStacks.ITEMS::same);
-        var fluidsIn = fluids.consume(slots.fluidsIn().stream().map(context::fluid).toList(),
+        var fluidsIn = fluids.consume(slots.fluidsIn().stream().map(context.fluids()::snapshot).toList(),
                 needs(line.fluidInputs(), line.keptFluidInputs()), RecipeStacks.FLUIDS::same);
-        var itemsOut = items.produce(slots.itemsOut().stream().map(context::liveItem).toList(),
+        var itemsOut = items.produce(slots.itemsOut().stream().map(context.inventory()::snapshot).toList(),
                 Arrays.asList(outputs), (slot, stack) -> stack.getMaxStackSize());
-        var fluidsOut = fluids.produce(slots.fluidsOut().stream().map(context::fluid).toList(),
-                Arrays.asList(line.fluidOutputs()), (slot, stack) -> context.tankCapacity(slots.fluidsOut().get(slot)));
+        var fluidsOut = fluids.produce(slots.fluidsOut().stream().map(context.fluids()::snapshot).toList(),
+                Arrays.asList(line.fluidOutputs()), (slot, stack) -> context.fluids().capacity(slots.fluidsOut().get(slot)));
         if (itemsIn == null || fluidsIn == null || itemsOut == null || fluidsOut == null) return null;
         return new RecipeTransaction(slots, itemsIn, itemsOut, fluidsIn, fluidsOut);
     }
@@ -55,21 +55,21 @@ final class RecipeTransaction {
     void apply(MachineBehaviorContext context) {
         for (int i = 0; i < itemsIn.size(); i++) {
             int slot = slots.itemsIn().get(i);
-            if (!ItemStack.matches(context.liveItem(slot), itemsIn.get(i))) context.setItem(slot, itemsIn.get(i));
+            if (!ItemStack.matches(context.inventory().snapshot(slot), itemsIn.get(i))) context.inventory().set(slot, itemsIn.get(i));
         }
         for (int i = 0; i < itemsOut.size(); i++) {
             int slot = slots.itemsOut().get(i);
-            if (!ItemStack.matches(context.liveItem(slot), itemsOut.get(i))) context.setItem(slot, itemsOut.get(i));
+            if (!ItemStack.matches(context.inventory().snapshot(slot), itemsOut.get(i))) context.inventory().set(slot, itemsOut.get(i));
         }
         for (int i = 0; i < fluidsIn.size(); i++) {
             int tank = slots.fluidsIn().get(i);
-            int drain = context.fluid(tank).getAmount() - fluidsIn.get(i).getAmount();
-            if (drain > 0) context.drain(tank, drain, false);
+            int drain = context.fluids().snapshot(tank).getAmount() - fluidsIn.get(i).getAmount();
+            if (drain > 0) context.fluids().drain(tank, drain, false);
         }
         for (int i = 0; i < fluidsOut.size(); i++) {
             int tank = slots.fluidsOut().get(i);
-            int fill = fluidsOut.get(i).getAmount() - context.fluid(tank).getAmount();
-            if (fill > 0) context.fill(tank, fluidsOut.get(i).copyWithAmount(fill), false);
+            int fill = fluidsOut.get(i).getAmount() - context.fluids().snapshot(tank).getAmount();
+            if (fill > 0) context.fluids().fill(tank, fluidsOut.get(i).copyWithAmount(fill), false);
         }
     }
 }

@@ -3,8 +3,8 @@ package com.lombinaxmasson.gt6ktfruaddon.network;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
@@ -54,9 +54,9 @@ public final class WirelessTower extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         EnergyBridge.pull(context, "EU");
-        boolean sealed = context.toggle(0);
-        context.working(sealed && context.structureFormed());
-        if (!sealed || !context.structureFormed()) return;
+        boolean sealed = context.panel().toggle(0);
+        context.panel().working(sealed && context.structure().formed());
+        if (!sealed || !context.structure().formed()) return;
         long packet = quantum ? 32768 : 8192;
         long amps = quantum ? 64 : 16;
         for (Mark link : links(context)) {
@@ -65,8 +65,8 @@ public final class WirelessTower extends BehaviorBase {
             if (!quantum && !inRange(context.pos(), link.pos())) continue;
             var key = new DimPos(link.dim(), link.pos().immutable());
             long each = quantum ? packet : lossy(packet, context.pos(), link.pos());
-            long affordable = Math.min(amps, context.mainInputStored() / each);
-            WirelessInbox.send(key, packet, affordable, world.getGameTime(), sent -> context.consume(each * sent));
+            long affordable = Math.min(amps, context.energy().mainStored() / each);
+            WirelessInbox.send(key, packet, affordable, world.getGameTime(), sent -> context.energy().consumeMain(each * sent));
         }
     }
 

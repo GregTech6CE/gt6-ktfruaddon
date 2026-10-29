@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.research;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
@@ -49,41 +49,41 @@ public final class AiCenter extends BehaviorBase {
         String status = context.state().getString("status");
         if (status.isEmpty()) status = STATUS_IDLE;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.ai.points",
-                points, context.structureFormed() ? 1 : 0, status, AI_COMPUTE_PER_TICK), false);
+                points, context.structure().formed() ? 1 : 0, status, AI_COMPUTE_PER_TICK), false);
         return true;
     }
 
     private void tickAi(MachineBehaviorContext context) {
-        if (!context.structureFormed()) {
+        if (!context.structure().formed()) {
             StateChanges.setString(context.state(), "status", STATUS_OFFLINE);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         BlockPos monitor = resolveMonitor(context);
         if (monitor == null || !ResearchNetwork.isMonitorOnline(context.level(), monitor)) {
             StateChanges.setString(context.state(), "status", STATUS_NO_MONITOR);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         BlockPos controller = PosCodec.parse(context.state().getString("controller"));
         if (controller == null) {
             StateChanges.setString(context.state(), "status", STATUS_UNBOUND);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         if (!ComputeNetwork.isControllerOnline(context.level(), controller)) {
             StateChanges.setString(context.state(), "status", STATUS_OFFLINE);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         if (!ComputeNetwork.allocate(context.level(), controller, "Normal", AI_COMPUTE_PER_TICK)) {
             StateChanges.setString(context.state(), "status", STATUS_INSUFFICIENT);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         ResearchNetwork.addPoints(context.level(), monitor, points);
         StateChanges.setString(context.state(), "status", STATUS_RUNNING);
-        context.working(true);
+        context.panel().working(true);
     }
 
     private static BlockPos resolveMonitor(MachineBehaviorContext context) {

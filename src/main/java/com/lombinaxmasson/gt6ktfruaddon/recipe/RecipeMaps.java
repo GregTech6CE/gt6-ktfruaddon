@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.recipe;
 
-import com.gregtech.gregtech.api.addon.RecipeTable;
+import gregtech.api.addon.recipe.RecipeTable;
 
 /**
  * The names of the recipe maps this addon declares, and the two GT fuel maps its generators burn
@@ -54,7 +54,7 @@ public final class RecipeMaps {
             int inputFluids, int outputFluids, int minimalInputFluids, int minimalInputs) {
         return RecipeTable.machine(name)
                 .title(title)
-                .gui("gt6ktfruaddon:textures/gui/machines/" + gui)
+                .gui("gt6ktfruaddon:textures/gui/machines/" + gui + ".png")
                 .inputItems(inputItems)
                 .outputItems(outputItems)
                 .minimalInputItems(minimalInputItems)

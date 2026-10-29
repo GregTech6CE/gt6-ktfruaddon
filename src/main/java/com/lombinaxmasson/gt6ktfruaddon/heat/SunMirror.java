@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 public final class SunMirror extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
-        context.working(context.structureFormed());
+        context.panel().working(context.structure().formed());
     }
 
     @Override

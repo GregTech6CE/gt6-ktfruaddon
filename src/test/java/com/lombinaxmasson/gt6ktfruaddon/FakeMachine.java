@@ -8,8 +8,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.gregtech.gregtech.api.addon.platform.BehaviorState;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.BehaviorState;
+import gregtech.api.addon.platform.EnergyAccess;
+import gregtech.api.addon.platform.FluidAccess;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineInventoryAccess;
+import gregtech.api.addon.platform.MachinePanel;
+import gregtech.api.energy.EnergyType;
 
 /**
  * The part of a machine that energy, progress and state code touches, for tests on the plain JVM. A
@@ -21,7 +26,7 @@ final class FakeMachine {
     long energy;
     /** Capacity of the main buffer. */
     long capacity = 1_000_000;
-    /** Auxiliary buffers by energy type. */
+    /** Auxiliary buffers by energy type name. */
     final Map<String, Long> auxiliary = new HashMap<>();
     /** What {@code state()} holds. */
     final Map<String, Long> longs = new HashMap<>();
@@ -50,52 +55,71 @@ final class FakeMachine {
             case "setString" -> { stateWrites++; strings.put((String) args[0], (String)args[1]); yield null; }
             default -> throw new UnsupportedOperationException("state." + method.getName());
         });
+        EnergyAccess energyAccess = proxy(EnergyAccess.class, (self, method, args) -> switch (method.getName()) {
+            case "mainStored" -> energy;
+            case "mainCapacity" -> capacity;
+            case "setMainCapacity" -> {
+                capacity = (Long) args[0];
+                yield null;
+            }
+            case "generateMain" -> {
+                long stored = Math.max(0, Math.min((Long) args[0], capacity - energy));
+                energy += stored;
+                yield stored;
+            }
+            case "consumeMain" -> {
+                long amount = (Long) args[0];
+                consumed.add("main:" + amount);
+                if (amount > energy) yield false;
+                energy -= amount;
+                yield true;
+            }
+            case "auxiliaryStored" -> auxiliary.getOrDefault(((EnergyType) args[0]).name(), 0L);
+            case "consumeAuxiliary" -> {
+                String type = ((EnergyType) args[0]).name();
+                long amount = (Long) args[1];
+                consumed.add(type + ":" + amount);
+                long have = auxiliary.getOrDefault(type, 0L);
+                if (amount > have) yield false;
+                auxiliary.put(type, have - amount);
+                yield true;
+            }
+            default -> throw new UnsupportedOperationException("energy." + method.getName());
+        });
+        MachinePanel panel = proxy(MachinePanel.class, (self, method, args) -> switch (method.getName()) {
+            case "setProgress" -> {
+                progress = (Float) args[0];
+                yield null;
+            }
+            case "progress" -> progress;
+            case "working" -> {
+                working = (Boolean) args[0];
+                yield null;
+            }
+            default -> throw new UnsupportedOperationException("panel." + method.getName());
+        });
+        MachineInventoryAccess inventory = proxy(MachineInventoryAccess.class, FakeMachine::unsupported);
+        FluidAccess fluids = proxy(FluidAccess.class, FakeMachine::unsupported);
         context = proxy(MachineBehaviorContext.class, (self, method, args) -> {
             switch (method.getName()) {
-                case "mainInputStored":
-                    return energy;
-                case "auxiliaryStored":
-                    return auxiliary.getOrDefault((String) args[0], 0L);
-                case "setCapacity":
-                    capacity = (Long) args[0];
-                    return null;
-                case "energyCapacity":
-                    return capacity;
-                case "generate": {
-                    long stored = Math.max(0, Math.min((Long) args[0], capacity - energy));
-                    energy += stored;
-                    return stored;
-                }
-                case "consume": {
-                    if (args.length == 1) {
-                        long amount = (Long) args[0];
-                        consumed.add("main:" + amount);
-                        if (amount > energy) return false;
-                        energy -= amount;
-                        return true;
-                    }
-                    String type = (String) args[0];
-                    long amount = (Long) args[1];
-                    consumed.add(type + ":" + amount);
-                    long have = auxiliary.getOrDefault(type, 0L);
-                    if (amount > have) return false;
-                    auxiliary.put(type, have - amount);
-                    return true;
-                }
-                case "setProgress":
-                    progress = (Float) args[0];
-                    return null;
-                case "progress":
-                    return progress;
-                case "working":
-                    working = (Boolean) args[0];
-                    return null;
+                case "energy":
+                    return energyAccess;
+                case "panel":
+                    return panel;
+                case "inventory":
+                    return inventory;
+                case "fluids":
+                    return fluids;
                 case "state":
                     return state;
                 default:
                     throw new UnsupportedOperationException(method.getName());
             }
         });
+    }
+
+    private static Object unsupported(Object self, Method method, Object[] args) {
+        throw new UnsupportedOperationException(method.getName());
     }
 
     @SuppressWarnings("unchecked")

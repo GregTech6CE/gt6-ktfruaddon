@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -16,24 +16,24 @@ public final class TidalGenerator extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (!context.structureFormed()) {
-            context.working(false);
+        if (!context.structure().formed()) {
+            context.panel().working(false);
             return;
         }
         int rate = rate(context.level().getGameTime());
         context.state().setInt("rate", rate);
         if (rate < 1) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
-        if (context.mainInputStored() < rate) context.generate(rate - context.mainInputStored());
-        if (context.mainInputStored() >= rate) context.emitPacketsFromFaces(rate, 1);
-        context.working(true);
+        if (context.energy().mainStored() < rate) context.energy().generateMain(rate - context.energy().mainStored());
+        if (context.energy().mainStored() >= rate) context.energy().emitFromFaces(rate, 1);
+        context.panel().working(true);
     }
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
-        if (!com.gregtech.gregtech.api.addon.platform.AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) {
+        if (!gregtech.api.addon.platform.AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) {
             return false;
         }
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.tidal.rate",

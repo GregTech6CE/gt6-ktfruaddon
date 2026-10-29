@@ -2,9 +2,10 @@ package com.lombinaxmasson.gt6ktfruaddon.fusion;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Slots;
@@ -53,57 +54,57 @@ public final class LaserFusion extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         var state = context.state();
-        if (!context.structureFormed()) {
-            long buffer = context.mainInputStored();
-            if (buffer > 0) context.consume(buffer);
-            long aux = context.auxiliaryStored("LU");
-            if (aux > 0) context.consume("LU", aux);
+        if (!context.structure().formed()) {
+            long buffer = context.energy().mainStored();
+            if (buffer > 0) context.energy().consumeMain(buffer);
+            long aux = context.energy().auxiliaryStored(EnergyType.LU);
+            if (aux > 0) context.energy().consumeAuxiliary(EnergyType.LU, aux);
             StateChanges.setInt(state, "state", STATE_ERROR);
-            context.working(false);
-            context.setProgress(0);
+            context.panel().working(false);
+            context.panel().setProgress(0);
             return;
         }
         int cooldown = state.getInt("cooldown");
         if (cooldown > 0) {
-            long buffer = context.mainInputStored();
-            if (buffer > 0) context.consume(buffer);
-            long aux = context.auxiliaryStored("LU");
-            if (aux > 0) context.consume("LU", aux);
+            long buffer = context.energy().mainStored();
+            if (buffer > 0) context.energy().consumeMain(buffer);
+            long aux = context.energy().auxiliaryStored(EnergyType.LU);
+            if (aux > 0) context.energy().consumeAuxiliary(EnergyType.LU, aux);
             cooldown--;
             StateChanges.setInt(state, "cooldown", cooldown);
             StateChanges.setInt(state, "state", STATE_COOLING);
-            context.working(true);
-            context.setProgress(cooldown / (float) Math.max(1, cooldownTicks));
+            context.panel().working(true);
+            context.panel().setProgress(cooldown / (float) Math.max(1, cooldownTicks));
             return;
         }
         long pulse = state.getLong("pulse");
-        long incoming = context.mainInputStored();
+        long incoming = context.energy().mainStored();
         if (incoming > 0) {
             long room = Math.max(0L, pulseCapacity - pulse);
             long take = Math.min(incoming, room);
-            if (take > 0 && context.consume(take)) {
+            if (take > 0 && context.energy().consumeMain(take)) {
                 pulse += take;
             }
-            long leftover = context.mainInputStored();
-            if (leftover > 0) context.consume(leftover);
+            long leftover = context.energy().mainStored();
+            if (leftover > 0) context.energy().consumeMain(leftover);
         }
-        long auxIncoming = context.auxiliaryStored("LU");
+        long auxIncoming = context.energy().auxiliaryStored(EnergyType.LU);
         if (auxIncoming > 0) {
             long room = Math.max(0L, pulseCapacity - pulse);
             long take = Math.min(auxIncoming, room);
-            if (take > 0 && context.consume("LU", take)) {
+            if (take > 0 && context.energy().consumeAuxiliary(EnergyType.LU, take)) {
                 pulse += take;
             }
-            long leftover = context.auxiliaryStored("LU");
-            if (leftover > 0) context.consume("LU", leftover);
+            long leftover = context.energy().auxiliaryStored(EnergyType.LU);
+            if (leftover > 0) context.energy().consumeAuxiliary(EnergyType.LU, leftover);
         }
         if (tryFirePulse(context, pulse)) {
             return;
         }
         StateChanges.setLong(state, "pulse", pulse);
         StateChanges.setInt(state, "state", pulse > 0 ? STATE_CHARGING : STATE_IDLE);
-        context.working(pulse > 0);
-        context.setProgress(Math.min(1.0F, pulse / (float) Math.max(1L, pulseCapacity)));
+        context.panel().working(pulse > 0);
+        context.panel().setProgress(Math.min(1.0F, pulse / (float) Math.max(1L, pulseCapacity)));
     }
 
     @Override
@@ -132,15 +133,15 @@ public final class LaserFusion extends BehaviorBase {
         if (line == null) return false;
         long requiredPulse = line.special() > 0
                 ? line.special()
-                : Math.max(1L, line.euPerTick()) * Math.max(1L, line.duration());
+                : Math.max(1L, line.energyPerTick()) * Math.max(1L, line.duration());
         if (pulse < requiredPulse || peakEnergy < requiredPulse) return false;
         if (!runner.complete(context, line)) return false;
 
         StateChanges.setLong(context.state(), "pulse", pulse - requiredPulse);
         StateChanges.setInt(context.state(), "cooldown", cooldownTicks);
         StateChanges.setInt(context.state(), "state", STATE_COOLING);
-        context.working(true);
-        context.setProgress(1.0F);
+        context.panel().working(true);
+        context.panel().setProgress(1.0F);
         return true;
     }
 

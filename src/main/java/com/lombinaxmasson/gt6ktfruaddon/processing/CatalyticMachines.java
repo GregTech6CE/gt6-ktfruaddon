@@ -3,11 +3,12 @@ package com.lombinaxmasson.gt6ktfruaddon.processing;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
 
@@ -35,7 +36,7 @@ public final class CatalyticMachines implements Feature {
                 .recipeMap(RecipeMaps.CATALYTIC_REACTOR)
                 .largeRecipe()
                 .cheapOverclocking(true)
-                .energy(EnergyInput.builder("EU", eu).range(min, max).faces().build())
+                .energy(EnergyInput.builder(EnergyType.EU, eu).range(min, max).faces().build())
                 .structureKeys(List.of("gt6ktfruaddon.structure." + id + ".1"))
                 .build();
     }

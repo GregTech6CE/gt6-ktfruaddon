@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
 class RecipeSlotContractTest {
     @Test void runtimeTransactionSlotsMatchEveryDeclaredInventoryRole() throws Exception {

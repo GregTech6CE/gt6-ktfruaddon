@@ -1,6 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.power;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 /**
@@ -24,40 +25,40 @@ public final class Dynamo extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (!context.structureFormed() || !excited(context)) {
-            context.working(false);
+        if (!context.structure().formed() || !excited(context)) {
+            context.panel().working(false);
             return;
         }
-        long stored = context.mainInputStored();
+        long stored = context.energy().mainStored();
         long usable = stored * efficiency / 10_000L;
         if (usable < 1) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         long packets = Math.min(ampere, (usable + outputMax - 1) / outputMax);
         long voltage = Math.min(outputMax, usable / packets);
         if (voltage < 1) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
-        long sent = context.emitPacketsFromFaces(voltage, packets);
+        long sent = context.energy().emitFromFaces(voltage, packets).transferredUnits();
         if (sent < 1) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         long spent = voltage * sent * 10_000L / efficiency;
         long extra = spent - voltage * sent;
-        if (extra > 0) context.consume(Math.min(extra, context.mainInputStored()));
-        context.working(true);
+        if (extra > 0) context.energy().consumeMain(Math.min(extra, context.energy().mainStored()));
+        context.panel().working(true);
     }
 
     private boolean excited(MachineBehaviorContext context) {
         if (excite < 1) return true;
-        long have = context.auxiliaryStored("EU");
+        long have = context.energy().auxiliaryStored(EnergyType.EU);
         if (have < excite) {
-            if (have > 0) context.consume("EU", have);
+            if (have > 0) context.energy().consumeAuxiliary(EnergyType.EU, have);
             return false;
         }
-        return context.consume("EU", excite);
+        return context.energy().consumeAuxiliary(EnergyType.EU, excite);
     }
 }

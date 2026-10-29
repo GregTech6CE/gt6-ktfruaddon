@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.GuiGrid;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
@@ -60,9 +61,9 @@ public final class GasBatteries implements Feature {
         int electrolyte = FuelBattery.electrolyte(tier);
         return BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType(GAS_BATTERY).tier(tier).build())
-                .energy(EnergyInput.builder("EU", rate).faces(MachineFace.BOTTOM)
+                .energy(EnergyInput.builder(EnergyType.EU, rate).faces(MachineFace.BOTTOM)
                         .capacity(FuelBattery.capacity(rate)).build())
-                .energyOutput(EnergyOutput.builder("EU", rate, 1).faces(MachineFace.TOP).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.EU, rate, 1).faces(MachineFace.TOP).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(8, 64)
                 .toggle("gt6ktfruaddon.fuel_battery.stopped", 44, 64, false)

@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.client;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.GregTechMaterials;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.material.GregTechMaterials;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 

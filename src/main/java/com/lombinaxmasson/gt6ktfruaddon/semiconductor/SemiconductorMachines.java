@@ -3,17 +3,18 @@ package com.lombinaxmasson.gt6ktfruaddon.semiconductor;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.MachineIo;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.machine.MachineIo;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.Parts;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
@@ -100,7 +101,7 @@ public final class SemiconductorMachines implements Feature {
         if (itemIn != null) io.itemInputs(itemIn).itemAutoInput(itemIn);
         if (itemOut != null) io.itemOutputs(itemOut).itemAutoOutput(itemOut);
         if (fluidOut != null) io.fluidOutputs(fluidOut).fluidAutoOutput(fluidOut);
-        var energy = EnergyInput.builder("LU", nominal).range(min, max);
+        var energy = EnergyInput.builder(EnergyType.LU, nominal).range(min, max);
         if (controllerEnergy) energy.faces(MachineFace.all());
         else energy.faces();
         return RecipeMachine.builder(MachineCasing.builder(id, material).machineType(id).tier(tier).build())
@@ -116,7 +117,7 @@ public final class SemiconductorMachines implements Feature {
     /** Source 30012. EU enters the aluminium walls. The motor and cutter are casings. */
     private static RecipeMachine cncMachine() {
         return RecipeMachine.builder(MachineCasing.builder(CNC_MACHINE, "Aluminium").machineType(CNC_MACHINE).tier(2).build())
-                .energy(EnergyInput.builder("EU", 128).range(64, 256).faces().build())
+                .energy(EnergyInput.builder(EnergyType.EU, 128).range(64, 256).faces().build())
                 .io(MachineIo.builder()
                         .itemInputs(MachineFace.TOP).itemAutoInput(MachineFace.TOP)
                         .itemOutputs(MachineFace.BOTTOM).itemAutoOutput(MachineFace.BOTTOM)
@@ -248,7 +249,7 @@ public final class SemiconductorMachines implements Feature {
 
     private static LayoutPart energyModule(String name, String material, long nominal, long min, long max) {
         return LayoutPart.builder(name, material).hardness(6.0F)
-                .energyInput(EnergyInput.builder("EU", nominal).range(min, max)
+                .energyInput(EnergyInput.builder(EnergyType.EU, nominal).range(min, max)
                         .capacity(max).faces(MachineFace.all()).build())
                 .condition(nominal)
                 .build();

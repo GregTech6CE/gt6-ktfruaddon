@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.power;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.LossTimer;
@@ -34,18 +34,18 @@ public final class LiquidBattery extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         voidUnsafe(context);
-        long computed = context.structureFormed() ? capacity(context) : 0;
-        long stored = context.mainInputStored();
-        context.setCapacity(computed > 0 ? computed : Math.max(stored, 1));
+        long computed = context.structure().formed() ? capacity(context) : 0;
+        long stored = context.energy().mainStored();
+        context.energy().setMainCapacity(computed > 0 ? computed : Math.max(stored, 1));
         EnergyBridge.pull(context, "RU");
-        stored = context.mainInputStored();
+        stored = context.energy().mainStored();
         long midpoint = (outputMin + outputMax) / 2;
         boolean active = stored > midpoint;
         if (active && computed > 0) emit(context, computed);
         if (active) LossTimer.lose(context, lossPercent);
-        long cap = context.energyCapacity();
-        context.setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.mainInputStored() / (float) cap));
-        context.working(active && computed > 0);
+        long cap = context.energy().mainCapacity();
+        context.panel().setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.energy().mainStored() / (float) cap));
+        context.panel().working(active && computed > 0);
     }
 
     @Override
@@ -54,9 +54,9 @@ public final class LiquidBattery extends BehaviorBase {
     }
 
     private void voidUnsafe(MachineBehaviorContext context) {
-        FluidStack fluid = context.fluid(0);
+        FluidStack fluid = context.fluids().snapshot(0);
         if (fluid.isEmpty() || !unsafe(fluid)) return;
-        context.drain(0, fluid.getAmount(), false);
+        context.fluids().drain(0, fluid.getAmount(), false);
     }
 
     /**
@@ -77,7 +77,7 @@ public final class LiquidBattery extends BehaviorBase {
 
     /** Layer 0 of one 8000 mB cell. Density at or below 10 uses 0.01. */
     private static long capacity(MachineBehaviorContext context) {
-        FluidStack fluid = context.fluid(0);
+        FluidStack fluid = context.fluids().snapshot(0);
         if (fluid.isEmpty()) return 0;
         int density = fluid.getFluid().getFluidType().getDensity(fluid);
         double factor = density <= 10 ? 0.01D : density / 1000.0D;
@@ -85,7 +85,7 @@ public final class LiquidBattery extends BehaviorBase {
     }
 
     private void emit(MachineBehaviorContext context, long cap) {
-        long stored = Math.min(context.mainInputStored(), cap);
+        long stored = Math.min(context.energy().mainStored(), cap);
         if (stored < 1) return;
         long fill = ampere * stored / cap;
         long bound = cap / ampere;
@@ -101,7 +101,7 @@ public final class LiquidBattery extends BehaviorBase {
         if (size > outputMax) size = outputMax;
         long packets = fill + (stored == cap ? 0 : 1);
         if (packets > ampere) packets = ampere;
-        if (packets >= 1) context.emitPacketsFromFaces(size, packets);
+        if (packets >= 1) context.energy().emitFromFaces(size, packets);
     }
 
     private static int temperature(FluidStack stack) {

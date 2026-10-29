@@ -3,16 +3,17 @@ package com.lombinaxmasson.gt6ktfruaddon.processing;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.MachineIo;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.machine.MachineIo;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.Parts;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
@@ -69,7 +70,7 @@ public final class OreProcessing implements Feature {
             keys.add("gt6ktfruaddon.structure." + ORE_PROCESS_TYPE + "." + line);
         }
         return RecipeMachine.builder(MachineCasing.builder(ORE_PROCESS_TYPE, "Titanium").machineType(ORE_PROCESS_TYPE).tier(4).build())
-                .energy(EnergyInput.builder("EU", 2048).range(1024, 16384).faces(MachineFace.all()).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 2048).range(1024, 16384).faces(MachineFace.all()).build())
                 .io(MachineIo.builder()
                         .itemInputs(MachineFace.TOP)
                         .itemAutoInput(MachineFace.TOP)

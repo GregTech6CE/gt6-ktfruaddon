@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.kinetic;
 
-import com.gregtech.gregtech.api.addon.BehaviorRangeRules;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.machine.BehaviorRangeRules;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Tiers;
 
@@ -34,24 +34,24 @@ public final class Miner extends BehaviorBase {
         var state = context.state();
         if (state.getInt("phase") == NOT_INIT) init(context);
         if (state.getInt("phase") == FINISHED) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         long input = input(context);
-        long stored = context.mainInputStored();
-        if (stored < input / 2 || context.liveItem(0).isEmpty()) {
+        long stored = context.energy().mainStored();
+        if (stored < input / 2 || context.inventory().snapshot(0).isEmpty()) {
             state.setInt("phase", IDLE);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         if (state.getInt("phase") == IDLE) state.setInt("phase", FINDING);
         long spent = Math.min(stored, input * 2);
-        context.consume(spent);
+        context.energy().consumeMain(spent);
         double overclock = spent / (double) (input / 2);
         if (state.getInt("phase") == FINDING) find(context);
         if (state.getInt("phase") == BREAKING) dig(context, overclock);
         int phase = state.getInt("phase");
-        context.working(phase == FINDING || phase == BREAKING);
+        context.panel().working(phase == FINDING || phase == BREAKING);
     }
 
     @Override
@@ -61,9 +61,9 @@ public final class Miner extends BehaviorBase {
 
     @Override
     public void onToggle(MachineBehaviorContext context, int toggle) {
-        if (toggle != RESET || !context.toggle(RESET)) return;
+        if (toggle != RESET || !context.panel().toggle(RESET)) return;
         context.state().setInt("phase", NOT_INIT);
-        context.setToggle(RESET, false);
+        context.panel().setToggle(RESET, false);
     }
 
     private static void init(MachineBehaviorContext context) {
@@ -83,7 +83,7 @@ public final class Miner extends BehaviorBase {
         int x = state.getInt("x");
         int y = state.getInt("y");
         int z = state.getInt("z");
-        ItemStack tool = context.liveItem(0);
+        ItemStack tool = context.inventory().snapshot(0);
         var level = context.level();
         BlockPos origin = context.pos();
         for (int i = 0; i < speed; i++) {
@@ -126,7 +126,7 @@ public final class Miner extends BehaviorBase {
         BlockPos origin = context.pos();
         BlockPos target = origin.offset(state.getInt("x"), state.getInt("y"), state.getInt("z"));
         BlockState block = context.level().getBlockState(target);
-        if (block.isAir() || context.breakBlock(target)) {
+        if (block.isAir() || context.world().breakBlock(target)) {
             int[] next = advance(origin, state.getInt("x"), state.getInt("y"), state.getInt("z"), range(context));
             state.setInt("x", next[0]);
             state.setInt("y", next[1]);

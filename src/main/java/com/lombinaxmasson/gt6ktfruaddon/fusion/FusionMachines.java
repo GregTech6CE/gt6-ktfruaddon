@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -64,8 +65,8 @@ public final class FusionMachines implements Feature {
                 .recipeMap(map)
                 .largeRecipe()
                 .constantEnergy(false)
-                .energy(EnergyInput.builder("EU", eu).faces().build())
-                .auxiliaryEnergy(EnergyInput.builder("LU", eu)
+                .energy(EnergyInput.builder(EnergyType.EU, eu).faces().build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.LU, eu)
                         .anyPacket()
                         .faces(MachineFace.all())
                         .capacity(4_194_304L)
@@ -77,11 +78,11 @@ public final class FusionMachines implements Feature {
 
     private static BehaviorMachine laser(String id, String map, String material, long maxPacket, long pulseCapacity) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("LU", maxPacket / 2)
+                .energy(EnergyInput.builder(EnergyType.LU, maxPacket / 2)
                         .faces(MachineFace.TOP)
                         .capacity(pulseCapacity)
                         .build())
-                .auxiliaryEnergy(EnergyInput.builder("LU", maxPacket)
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.LU, maxPacket)
                         .range(1, maxPacket)
                         .faces(MachineFace.BOTTOM, MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT)
                         .capacity(pulseCapacity)

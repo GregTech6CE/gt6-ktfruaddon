@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.core.behavior;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 
 /**
  * The slow loss of stored energy that batteries and flywheels have: on one tick of every 200 of the
@@ -38,8 +38,8 @@ public final class LossTimer {
     /** The same for a caller that already has the clock, which is also how the tests choose the tick. */
     public static long lose(MachineBehaviorContext context, long gameTime, double percent) {
         if (!due(gameTime)) return 0;
-        long drop = share(context.mainInputStored(), percent);
-        if (drop > 0) context.consume(drop);
+        long drop = share(context.energy().mainStored(), percent);
+        if (drop > 0) context.energy().consumeMain(drop);
         return drop;
     }
 }

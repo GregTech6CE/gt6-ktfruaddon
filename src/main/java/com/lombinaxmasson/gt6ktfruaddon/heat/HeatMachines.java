@@ -5,16 +5,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.GuiGrid;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
@@ -102,7 +103,7 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine sunHeater() {
         return BehaviorMachine.builder(MachineCasing.builder(SUN_HEATER, "StainlessSteel")
                         .machineType(SUN_HEATER).tier(3).build())
-                .energy(EnergyInput.builder("HU", 640).faces(MachineFace.FRONT)
+                .energy(EnergyInput.builder(EnergyType.HU, 640).faces(MachineFace.FRONT)
                         .capacity(SunHeater.capacity()).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
@@ -112,7 +113,7 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine sunMirror() {
         return BehaviorMachine.builder(MachineCasing.builder(SUN_MIRROR, "StainlessSteel")
                         .machineType(SUN_MIRROR).tier(3).build())
-                .energy(EnergyInput.builder("HU", 1).faces(MachineFace.BOTTOM).capacity(1).build())
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }
@@ -124,9 +125,9 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine tidal() {
         return BehaviorMachine.builder(MachineCasing.builder(TIDAL, "StainlessSteel")
                         .machineType(TIDAL).tier(3).build())
-                .energy(EnergyInput.builder("RU", 1).faces(MachineFace.BACK)
+                .energy(EnergyInput.builder(EnergyType.RU, 1).faces(MachineFace.BACK)
                         .capacity(TidalGenerator.MAX_RATE).build())
-                .energyOutput(EnergyOutput.builder("RU", TidalGenerator.MAX_RATE, 1)
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, TidalGenerator.MAX_RATE, 1)
                         .faces(MachineFace.TOP).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
@@ -136,7 +137,7 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine oilMiner() {
         return BehaviorMachine.builder(MachineCasing.builder(OIL_MINER, "StainlessSteel")
                         .machineType(OIL_MINER).tier(3).build())
-                .energy(EnergyInput.builder("KU", 128).faces(MachineFace.BOTTOM).capacity(1024).build())
+                .energy(EnergyInput.builder(EnergyType.KU, 128).faces(MachineFace.BOTTOM).capacity(1024).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(70, 8)
                 .fluid(32000, 26, 8, BehaviorMachine.SlotRole.INPUT)
@@ -152,8 +153,8 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine mantle() {
         return BehaviorMachine.builder(MachineCasing.builder(MANTLE, "Tungsten")
                         .machineType(MANTLE).tier(5).build())
-                .energy(EnergyInput.builder("EU", 1024).faces(MachineFace.BOTTOM).capacity(16384).build())
-                .auxiliaryEnergy(EnergyInput.builder("RU", 1).anyPacket()
+                .energy(EnergyInput.builder(EnergyType.EU, 1024).faces(MachineFace.BOTTOM).capacity(16384).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.RU, 1).anyPacket()
                         .faces(MachineFace.FRONT).capacity(1_000_000_000L).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
@@ -167,8 +168,8 @@ public final class HeatMachines implements Feature {
     private static BehaviorMachine fuelDeburn() {
         return BehaviorMachine.builder(MachineCasing.builder(FUEL_DEBURN_TYPE, "Tungsten")
                         .machineType(FUEL_DEBURN_TYPE).tier(5).build())
-                .energy(EnergyInput.builder("EU", 512).faces(MachineFace.BOTTOM).capacity(8192).build())
-                .auxiliaryEnergy(EnergyInput.builder("HU", 1).anyPacket()
+                .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(8192).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.HU, 1).anyPacket()
                         .faces(MachineFace.TOP).capacity(1_000_000_000L).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(126, 8)

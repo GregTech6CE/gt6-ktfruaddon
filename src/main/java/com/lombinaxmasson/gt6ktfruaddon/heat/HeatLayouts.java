@@ -1,9 +1,9 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.LayoutRepeat;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.multiblock.LayoutRepeat;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.LayerLayout;
 
 /**

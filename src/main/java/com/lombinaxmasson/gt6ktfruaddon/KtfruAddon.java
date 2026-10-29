@@ -5,14 +5,14 @@ import java.util.List;
 
 import org.slf4j.Logger;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.GregTechAddon;
-import com.gregtech.gregtech.api.addon.GregTechAddons;
-import com.gregtech.gregtech.api.addon.GregTechMaterials;
-import com.gregtech.gregtech.api.addon.MaterialDeclaration;
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.addon.GregTechAddon;
+import gregtech.api.addon.GregTechAddons;
+import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.addon.material.MaterialDeclaration;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.AddonItems;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
 import com.lombinaxmasson.gt6ktfruaddon.generated.KtfruItems;
@@ -67,11 +67,11 @@ public final class KtfruAddon {
                         acceptStack(output, AddonItems.stack("dustAnalyticalPure", "Iron", 1));
                         acceptStack(output, AddonItems.stack("dustAbsolutelyPure", "Iron", 1));
                         for (MaterialDeclaration material : new Materials().materials()) {
-                            if (material.dust() || material.metal())
+                            if (material.has(MaterialDeclaration.Feature.DUST) || material.has(MaterialDeclaration.Feature.METAL))
                                 acceptStack(output, AddonItems.stack("dust", material.name(), 1));
-                            if (material.metal())
+                            if (material.has(MaterialDeclaration.Feature.METAL))
                                 acceptStack(output, AddonItems.stack("ingot", material.name(), 1));
-                            if (material.liquid() || material.gas())
+                            if (material.has(MaterialDeclaration.Feature.LIQUID) || material.has(MaterialDeclaration.Feature.GAS))
                                 acceptFluid(output, material);
                         }
                     })
@@ -134,7 +134,7 @@ public final class KtfruAddon {
     }
 
     private static void acceptFluid(CreativeModeTab.Output output, MaterialDeclaration material) {
-        String field = (material.gas() ? "GenGas_" : "GenLiquid_") + material.name();
+        String field = (material.has(MaterialDeclaration.Feature.GAS) ? "GenGas_" : "GenLiquid_") + material.name();
         FluidStack fluid = AddonFluids.still(field, 250);
         Item item = fluidItem(fluid);
         if (item != Items.AIR) output.accept(new ItemStack(item));

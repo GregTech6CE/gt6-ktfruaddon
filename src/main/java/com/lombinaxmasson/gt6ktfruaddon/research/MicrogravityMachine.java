@@ -2,8 +2,8 @@ package com.lombinaxmasson.gt6ktfruaddon.research;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
@@ -32,7 +32,7 @@ public final class MicrogravityMachine extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         EnergyBridge.pull(context, "EU");
-        if ((multiblock && !context.structureFormed()) || !MicrogravityRooms.hasMicrogravity(context.level(), context.pos())) {
+        if ((multiblock && !context.structure().formed()) || !MicrogravityRooms.hasMicrogravity(context.level(), context.pos())) {
             runner.idle(context);
             return;
         }
@@ -54,7 +54,7 @@ public final class MicrogravityMachine extends BehaviorBase {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         boolean microgravity = MicrogravityRooms.hasMicrogravity(context.level(), context.pos());
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.microgravity.status",
-                microgravity ? 1 : 0, (!multiblock || context.structureFormed()) ? 1 : 0), false);
+                microgravity ? 1 : 0, (!multiblock || context.structure().formed()) ? 1 : 0), false);
         return true;
     }
 

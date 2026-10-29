@@ -2,9 +2,9 @@ package com.lombinaxmasson.gt6ktfruaddon.registry;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.AddonItems;
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.platform.AddonRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.generated.KtfruItems;
 import com.lombinaxmasson.gt6ktfruaddon.generated.SourceRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;

@@ -5,13 +5,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.GuiGrid;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
@@ -117,7 +118,7 @@ public final class KineticMachines implements Feature {
     private static BehaviorMachine voidHopper(String id, String material, int tier, long input, int range) {
         var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType(VOID_HOPPER).tier(tier).build())
-                .energy(EnergyInput.builder("RU", input).capacity(input * 2).build())
+                .energy(EnergyInput.builder(EnergyType.RU, input).capacity(input * 2).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .item(GuiGrid.INPUT_X, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT)
                 .toggle("gt6ktfruaddon.void_hopper.blacklist", GuiGrid.TOGGLE_X, 8, false)
@@ -133,7 +134,7 @@ public final class KineticMachines implements Feature {
     private static BehaviorMachine miner(String id, String material, int tier, String energy, long input) {
         var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType("RF".equals(energy) ? MINER_RF : MINER).tier(tier).build())
-                .energy(EnergyInput.builder(energy, input).capacity(input * 2).build())
+                .energy(EnergyInput.builder(EnergyType.of(energy), input).capacity(input * 2).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .item(GuiGrid.INPUT_X, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT)
                 .toggle("gt6ktfruaddon.miner.reset", GuiGrid.TOGGLE_X, 8, false)
@@ -151,8 +152,8 @@ public final class KineticMachines implements Feature {
     private static BehaviorMachine waterMill() {
         return BehaviorMachine.builder(MachineCasing.builder(WATER_MILL, "WoodTreated")
                         .machineType(WATER_MILL).tier(1).build())
-                .energy(EnergyInput.builder("RU", 2).faces(MachineFace.TOP).capacity(4).build())
-                .energyOutput(EnergyOutput.builder("RU", 2, 2)
+                .energy(EnergyInput.builder(EnergyType.RU, 2).faces(MachineFace.TOP).capacity(4).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, 2, 2)
                         .faces(MachineFace.FRONT, MachineFace.BACK).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
@@ -162,9 +163,9 @@ public final class KineticMachines implements Feature {
     private static BehaviorMachine manualMotor(String id, String material, int tier, String energy, long outputMax) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType("KU".equals(energy) ? MANUAL_KINETIC_MOTOR : MANUAL_MOTOR).tier(tier).build())
-                .energy(EnergyInput.builder(energy, outputMax).faces(MachineFace.BOTTOM)
+                .energy(EnergyInput.builder(EnergyType.of(energy), outputMax).faces(MachineFace.BOTTOM)
                         .capacity(outputMax).build())
-                .energyOutput(EnergyOutput.builder(energy, outputMax, 1).faces(MachineFace.FRONT).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.of(energy), outputMax, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }
@@ -174,8 +175,8 @@ public final class KineticMachines implements Feature {
             long vmax, int slots, int ampere) {
         var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
                         .machineType(type).tier(tier).build())
-                .energy(EnergyInput.builder("RU", vmax).faces(MachineFace.BACK).build())
-                .energyOutput(EnergyOutput.builder("RU", vmax, ampere).faces(MachineFace.FRONT).build())
+                .energy(EnergyInput.builder(EnergyType.RU, vmax).faces(MachineFace.BACK).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, vmax, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI);
         int x0 = slots == 1 ? 80 : 44;
         for (int slot = 0; slot < slots; slot++) {

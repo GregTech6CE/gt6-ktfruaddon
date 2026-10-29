@@ -11,8 +11,8 @@ import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 
-import com.gregtech.gregtech.api.addon.MaterialDeclaration;
-import com.gregtech.gregtech.api.addon.PrefixDeclaration;
+import gregtech.api.addon.material.MaterialDeclaration;
+import gregtech.api.addon.material.PrefixDeclaration;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
 
 class MaterialContractTest {

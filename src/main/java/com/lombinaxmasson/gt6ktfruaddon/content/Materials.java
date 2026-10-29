@@ -3,11 +3,12 @@ package com.lombinaxmasson.gt6ktfruaddon.content;
 import java.util.List;
 import java.util.Set;
 
-import com.gregtech.gregtech.api.addon.AddonMaterialContributor;
-import com.gregtech.gregtech.api.addon.MaterialDeclaration;
-import com.gregtech.gregtech.api.addon.MaterialFormRequest;
-import com.gregtech.gregtech.api.addon.PrefixCondition;
-import com.gregtech.gregtech.api.addon.PrefixDeclaration;
+import gregtech.api.addon.material.AddonMaterialContributor;
+import gregtech.api.addon.material.MaterialDeclaration;
+import gregtech.api.addon.material.MaterialFormRequest;
+import gregtech.api.addon.material.PrefixCondition;
+import gregtech.api.addon.material.PrefixDeclaration;
+import gregtech.api.material.GTValues;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 
 /**
@@ -324,13 +325,15 @@ public final class Materials implements AddonMaterialContributor {
                 prefix("dustAbsolutelyPure", "Absolutely Pure ", " Dust", 1, "item/material_icons/dust_absolutely_pure", purity, Set.of()));
     }
 
+    /** {@code units} counts 1/72 of an ingot, the source's prefix amounts. */
     private static PrefixDeclaration prefix(String name, String displayPrefix, String displaySuffix, long units,
             String texture, List<String> materials, Set<PrefixCondition> conditions) {
-        return new PrefixDeclaration(name, displayPrefix, displaySuffix, units, texture, materials, conditions);
+        return new PrefixDeclaration(name, displayPrefix, displaySuffix, units * GTValues.U72, texture, materials, conditions);
     }
 
     private static PrefixDeclaration prefix(String name, String displayPrefix, String displaySuffix, long units,
             String texture, List<String> materials, Set<PrefixCondition> conditions, List<String> excluded) {
-        return new PrefixDeclaration(name, displayPrefix, displaySuffix, units, texture, materials, conditions, excluded);
+        return new PrefixDeclaration(name, displayPrefix, displaySuffix, units * GTValues.U72, texture, materials,
+                conditions, excluded);
     }
 }

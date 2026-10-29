@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.network;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
 
@@ -24,7 +24,7 @@ public final class ComputeArray extends BehaviorBase {
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        boolean formed = context.structureFormed();
+        boolean formed = context.structure().formed();
         boolean active = false;
         if (formed) {
             if (required <= 0L) {
@@ -37,7 +37,7 @@ public final class ComputeArray extends BehaviorBase {
             }
         }
         ComputeNetwork.publish(context, formed, unit, active ? provided : 0L);
-        context.working(active);
+        context.panel().working(active);
     }
 
     @Override
@@ -45,7 +45,7 @@ public final class ComputeArray extends BehaviorBase {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         ComputeNetwork.selectArray(player.getUUID(), context);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.compute.array",
-                context.structureFormed() ? 1 : 0, required, provided, unit), false);
+                context.structure().formed() ? 1 : 0, required, provided, unit), false);
         return true;
     }
 

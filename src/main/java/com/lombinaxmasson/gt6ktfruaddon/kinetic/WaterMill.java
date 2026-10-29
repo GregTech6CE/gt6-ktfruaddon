@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.kinetic;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.core.Direction;
@@ -33,15 +33,15 @@ public final class WaterMill extends BehaviorBase {
         }
         double torque = milli / 1000.0;
         if (rot >= ROT_LIMIT || Math.abs(torque) < 0.1) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
         if (time % 20 == 0) state.setInt("rot", rot + context.level().getRandom().nextInt(2));
         long amount = Math.abs(torque) > 2 ? 2 : 1;
         long need = PACKET * amount;
-        if (context.mainInputStored() < need) context.generate(need - context.mainInputStored());
-        if (context.mainInputStored() >= need) context.emitPacketsFromFaces(PACKET, amount);
-        context.working(true);
+        if (context.energy().mainStored() < need) context.energy().generateMain(need - context.energy().mainStored());
+        if (context.energy().mainStored() >= need) context.energy().emitFromFaces(PACKET, amount);
+        context.panel().working(true);
     }
 
     @Override

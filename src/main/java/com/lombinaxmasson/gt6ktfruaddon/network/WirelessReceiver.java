@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.network;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.network.WirelessInbox.Mark;
@@ -24,18 +24,18 @@ public final class WirelessReceiver extends BehaviorBase {
         var key = new DimPos(dim, context.pos().immutable());
         long packet = quantum ? 32768 : 8192;
         long amps = quantum ? 16 : 4;
-        boolean stopped = context.toggle(0);
+        boolean stopped = context.panel().toggle(0);
         long now = context.level().getGameTime();
         if (stopped) {
             WirelessInbox.setRoom(key, 0L, now);
-            context.working(false);
+            context.panel().working(false);
             return;
         }
-        WirelessInbox.receive(key, context::generate);
-        long packets = Math.min(amps, context.mainInputStored() / packet);
-        if (packets > 0) context.emitPacketsFromFaces(packet, packets);
-        WirelessInbox.setRoom(key, Math.max(0L, context.energyCapacity() - context.mainInputStored()), now);
-        context.working(packets > 0);
+        WirelessInbox.receive(key, context.energy()::generateMain);
+        long packets = Math.min(amps, context.energy().mainStored() / packet);
+        if (packets > 0) context.energy().emitFromFaces(packet, packets);
+        WirelessInbox.setRoom(key, Math.max(0L, context.energy().mainCapacity() - context.energy().mainStored()), now);
+        context.panel().working(packets > 0);
     }
 
     @Override

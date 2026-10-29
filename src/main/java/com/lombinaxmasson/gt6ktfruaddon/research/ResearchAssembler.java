@@ -2,9 +2,9 @@ package com.lombinaxmasson.gt6ktfruaddon.research;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
@@ -45,7 +45,7 @@ public final class ResearchAssembler extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         EnergyBridge.pull(context, "EU");
-        if (!context.structureFormed()) { runner.idle(context); return; }
+        if (!context.structure().formed()) { runner.idle(context); return; }
         runner.tick(context);
     }
 
@@ -70,7 +70,7 @@ public final class ResearchAssembler extends BehaviorBase {
         BlockPos db = databasePos(context);
         boolean online = ResearchNetwork.isMonitorOnline(context.level(), db);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.research_assembler.status",
-                context.structureFormed() ? 1 : 0,
+                context.structure().formed() ? 1 : 0,
                 PosCodec.format(db),
                 online ? 1 : 0), false);
         return true;

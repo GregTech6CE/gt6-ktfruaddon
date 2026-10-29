@@ -2,10 +2,10 @@ package com.lombinaxmasson.gt6ktfruaddon.power;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Slots;
@@ -46,23 +46,23 @@ public final class FuelBattery extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         long rate = rate(context);
-        if (context.mainInputStored() >= rate) context.emitPacketsFromFaces(rate, 1);
+        if (context.energy().mainStored() >= rate) context.energy().emitFromFaces(rate, 1);
         pushDown(context);
         boolean crafted = false;
         if (ready(context, rate)) crafted = craft(context, rate);
-        context.working(crafted);
+        context.panel().working(crafted);
     }
 
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
         return (slot == 0 || slot == 1) && !stack.isEmpty()
-                && context.liveItem(slot).isEmpty() && pole(stack) != null;
+                && context.inventory().snapshot(slot).isEmpty() && pole(stack) != null;
     }
 
     @Override
     public boolean canFill(MachineBehaviorContext context, int tank, FluidStack stack) {
         if (stack == null || stack.isEmpty()) return false;
-        if (context.toggle(EDITING)) return tank == ELECTROLYTE;
+        if (context.panel().toggle(EDITING)) return tank == ELECTROLYTE;
         return tank == FUEL_A || tank == FUEL_B;
     }
 
@@ -70,28 +70,28 @@ public final class FuelBattery extends BehaviorBase {
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.composition",
-                name(context.fluid(ELECTROLYTE)), name(context.liveItem(0)), name(context.liveItem(1))), false);
+                name(context.fluids().snapshot(ELECTROLYTE)), name(context.inventory().snapshot(0)), name(context.inventory().snapshot(1))), false);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.input",
-                name(context.fluid(FUEL_A)), name(context.fluid(FUEL_B))), false);
+                name(context.fluids().snapshot(FUEL_A)), name(context.fluids().snapshot(FUEL_B))), false);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.fuel_battery.output",
-                name(context.fluid(OUT_A)), name(context.fluid(OUT_B))), false);
+                name(context.fluids().snapshot(OUT_A)), name(context.fluids().snapshot(OUT_B))), false);
         return true;
     }
 
     private static boolean ready(MachineBehaviorContext context, long rate) {
-        return !context.toggle(STOPPED)
-                && !context.toggle(EDITING)
-                && context.mainInputStored() < rate * 2
-                && !context.liveItem(0).isEmpty()
-                && !context.liveItem(1).isEmpty()
-                && context.fluid(ELECTROLYTE).getAmount() >= electrolyte(context)
+        return !context.panel().toggle(STOPPED)
+                && !context.panel().toggle(EDITING)
+                && context.energy().mainStored() < rate * 2
+                && !context.inventory().snapshot(0).isEmpty()
+                && !context.inventory().snapshot(1).isEmpty()
+                && context.fluids().snapshot(ELECTROLYTE).getAmount() >= electrolyte(context)
                 && electrolyteMatches(context);
     }
 
     /** Either order of the same registered electrode pair uses the same electrolyte. */
     private static boolean electrolyteMatches(MachineBehaviorContext context) {
-        String field = Electrode.electrolyte(pole(context.liveItem(0)), pole(context.liveItem(1)));
-        return !field.isEmpty() && sameFluid(context.fluid(ELECTROLYTE), field);
+        String field = Electrode.electrolyte(pole(context.inventory().snapshot(0)), pole(context.inventory().snapshot(1)));
+        return !field.isEmpty() && sameFluid(context.fluids().snapshot(ELECTROLYTE), field);
     }
 
     private static Electrode pole(ItemStack stack) {
@@ -109,10 +109,10 @@ public final class FuelBattery extends BehaviorBase {
         if (line == null || !runner.canComplete(context, line)) return false;
         alignFuels(context, line);
         boolean crafted = false;
-        for (int pass = 0; pass < 16 && context.mainInputStored() < rate * 2; pass++) {
+        for (int pass = 0; pass < 16 && context.energy().mainStored() < rate * 2; pass++) {
             if (!runner.complete(context, line)) break;
-            long gain = Math.abs(line.euPerTick()) * Math.max(1, line.duration());
-            context.generate(gain);
+            long gain = Math.abs(line.energyPerTick()) * Math.max(1, line.duration());
+            context.energy().generateMain(gain);
             crafted = true;
         }
         return crafted;
@@ -122,16 +122,16 @@ public final class FuelBattery extends BehaviorBase {
     private static void alignFuels(MachineBehaviorContext context, AddonRecipes.Line line) {
         FluidStack[] inputs = line.fluidInputs();
         if (inputs == null || inputs.length == 0 || inputs[0] == null || inputs[0].isEmpty()) return;
-        FluidStack first = context.fluid(FUEL_A);
+        FluidStack first = context.fluids().snapshot(FUEL_A);
         if (!first.isEmpty() && FluidStack.isSameFluidSameComponents(first, inputs[0])) return;
-        FluidStack second = context.fluid(FUEL_B);
+        FluidStack second = context.fluids().snapshot(FUEL_B);
         if (second.isEmpty() || !FluidStack.isSameFluidSameComponents(second, inputs[0])) return;
         int firstAmount = first.getAmount();
         int secondAmount = second.getAmount();
-        if (firstAmount > 0) context.drain(FUEL_A, firstAmount, false);
-        context.drain(FUEL_B, secondAmount, false);
-        context.fill(FUEL_A, second, false);
-        if (firstAmount > 0) context.fill(FUEL_B, first, false);
+        if (firstAmount > 0) context.fluids().drain(FUEL_A, firstAmount, false);
+        context.fluids().drain(FUEL_B, secondAmount, false);
+        context.fluids().fill(FUEL_A, second, false);
+        if (firstAmount > 0) context.fluids().fill(FUEL_B, first, false);
     }
 
     private static Component name(FluidStack stack) {
@@ -149,10 +149,10 @@ public final class FuelBattery extends BehaviorBase {
                 Capabilities.FluidHandler.BLOCK, context.pos().below(), Direction.UP);
         if (handler == null) return;
         for (int tank = OUT_A; tank <= OUT_B; tank++) {
-            FluidStack fluid = context.fluid(tank);
+            FluidStack fluid = context.fluids().snapshot(tank);
             if (fluid.isEmpty()) continue;
             int moved = handler.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
-            if (moved > 0) context.drain(tank, moved, false);
+            if (moved > 0) context.fluids().drain(tank, moved, false);
         }
     }
 

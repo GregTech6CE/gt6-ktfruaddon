@@ -1,6 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.core.behavior;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 
 /**
  * Energy that arrives in the auxiliary buffer of a machine has to be moved into the main buffer by
@@ -17,10 +18,10 @@ public final class EnergyBridge {
      * @return how much moved
      */
     public static long pull(MachineBehaviorContext context, String type) {
-        long available = context.auxiliaryStored(type);
+        long available = context.energy().auxiliaryStored(EnergyType.of(type));
         if (available <= 0) return 0;
-        long moved = context.generate(available);
-        if (moved > 0) context.consume(type, moved);
+        long moved = context.energy().generateMain(available);
+        if (moved > 0) context.energy().consumeAuxiliary(EnergyType.of(type), moved);
         return Math.max(0, moved);
     }
 }

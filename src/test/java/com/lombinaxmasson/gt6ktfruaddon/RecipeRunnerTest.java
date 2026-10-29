@@ -2,7 +2,7 @@ package com.lombinaxmasson.gt6ktfruaddon;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.List;
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.*;
 class RecipeRunnerTest {
     static final Slots EMPTY = new Slots(List.of(),List.of(),List.of(),List.of());

@@ -9,10 +9,10 @@ package com.lombinaxmasson.gt6ktfruaddon.generated;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.StructureRole;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.multiblock.StructureRole;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.LayerLayout;
 
 /**

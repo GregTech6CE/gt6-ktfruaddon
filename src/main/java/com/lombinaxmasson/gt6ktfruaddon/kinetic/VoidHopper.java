@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.kinetic;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Tiers;
 
@@ -31,15 +31,15 @@ public final class VoidHopper extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         long input = input(context);
-        long stored = context.mainInputStored();
+        long stored = context.energy().mainStored();
         if (stored < input / 2) {
-            context.working(false);
+            context.panel().working(false);
             return;
         }
-        context.consume(Math.min(stored, input * 2));
+        context.energy().consumeMain(Math.min(stored, input * 2));
         boolean absorbed = absorb(context, RANGE[index(context)]);
-        context.working(absorbed);
-        context.setProgress(absorbed ? 1 : 0);
+        context.panel().working(absorbed);
+        context.panel().setProgress(absorbed ? 1 : 0);
     }
 
     @Override
@@ -49,34 +49,34 @@ public final class VoidHopper extends BehaviorBase {
 
     @Override
     public void onToggle(MachineBehaviorContext context, int toggle) {
-        if (toggle != CLEAR || !context.toggle(CLEAR)) return;
-        ItemStack filter = context.liveItem(FILTER);
-        context.setItem(FILTER, ItemStack.EMPTY);
-        if (!filter.isEmpty()) context.insertOutput(filter);
-        context.setToggle(BLACKLIST, false);
-        context.setToggle(CLEAR, false);
+        if (toggle != CLEAR || !context.panel().toggle(CLEAR)) return;
+        ItemStack filter = context.inventory().snapshot(FILTER);
+        context.inventory().set(FILTER, ItemStack.EMPTY);
+        if (!filter.isEmpty()) context.inventory().insertOutput(filter);
+        context.panel().setToggle(BLACKLIST, false);
+        context.panel().setToggle(CLEAR, false);
     }
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (AddonTools.isMagnifyingGlass(held)) {
-            ItemStack filter = context.liveItem(FILTER);
+            ItemStack filter = context.inventory().snapshot(FILTER);
             String name = filter.isEmpty() ? "-" : filter.getHoverName().getString();
             player.displayClientMessage(Component.translatable(
-                    context.toggle(BLACKLIST)
+                    context.panel().toggle(BLACKLIST)
                             ? "gt6ktfruaddon.void_hopper.mode.blacklist"
                             : "gt6ktfruaddon.void_hopper.mode.whitelist",
                     name), false);
             return true;
         }
         if (held.isEmpty()) return false;
-        ItemStack previous = context.liveItem(FILTER);
-        context.setItem(FILTER, held.copyWithCount(1));
+        ItemStack previous = context.inventory().snapshot(FILTER);
+        context.inventory().set(FILTER, held.copyWithCount(1));
         if (!player.getAbilities().instabuild) held.shrink(1);
         if (!previous.isEmpty()) player.getInventory().placeItemBackInInventory(previous);
         player.displayClientMessage(Component.translatable(
-                "gt6ktfruaddon.void_hopper.filter", context.liveItem(FILTER).getHoverName()), false);
+                "gt6ktfruaddon.void_hopper.filter", context.inventory().snapshot(FILTER).getHoverName()), false);
         return true;
     }
 
@@ -84,8 +84,8 @@ public final class VoidHopper extends BehaviorBase {
         var pos = context.pos();
         var box = new AABB(pos.getX() - range, pos.getY() - range, pos.getZ() - range,
                 pos.getX() + range + 1.0, pos.getY() + range + 1.0, pos.getZ() + range + 1.0);
-        ItemStack filter = context.liveItem(FILTER);
-        boolean blacklist = context.toggle(BLACKLIST);
+        ItemStack filter = context.inventory().snapshot(FILTER);
+        boolean blacklist = context.panel().toggle(BLACKLIST);
         int examined = 0;
         int taken = 0;
         boolean absorbed = false;
@@ -96,7 +96,7 @@ public final class VoidHopper extends BehaviorBase {
             ItemStack stack = entity.getItem();
             if (stack.isEmpty() || !passes(filter, blacklist, stack)) continue;
             int before = stack.getCount();
-            ItemStack left = context.insertOutput(stack.copy());
+            ItemStack left = context.inventory().insertOutput(stack.copy());
             if (left.getCount() == before) continue;
             if (left.isEmpty()) entity.discard();
             else entity.setItem(left);

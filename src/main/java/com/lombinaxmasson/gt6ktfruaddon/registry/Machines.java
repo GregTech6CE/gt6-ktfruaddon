@@ -3,16 +3,16 @@ package com.lombinaxmasson.gt6ktfruaddon.registry;
 import java.util.List;
 import java.util.Set;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.AddonMachineContributor;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.FluidPipeDeclaration;
-import com.gregtech.gregtech.api.addon.ItemPipeDeclaration;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.BehaviorMachineContributor;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.AddonMachineContributor;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.addon.pipe.FluidPipeDeclaration;
+import gregtech.api.addon.pipe.ItemPipeDeclaration;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.BehaviorMachineContributor;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 
 /**

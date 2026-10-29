@@ -6,9 +6,9 @@ import java.util.ServiceLoader;
 
 import org.junit.jupiter.api.Test;
 
-import com.gregtech.gregtech.api.addon.AddonMachineContributor;
-import com.gregtech.gregtech.api.addon.AddonMaterialContributor;
-import com.gregtech.gregtech.api.addon.platform.BehaviorMachineContributor;
+import gregtech.api.addon.machine.AddonMachineContributor;
+import gregtech.api.addon.material.AddonMaterialContributor;
+import gregtech.api.addon.platform.BehaviorMachineContributor;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Machines;
 

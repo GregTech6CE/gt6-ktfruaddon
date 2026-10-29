@@ -2,8 +2,9 @@ package com.lombinaxmasson.gt6ktfruaddon.power;
 
 import java.util.Map;
 
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
@@ -43,29 +44,29 @@ public final class TransformBattery extends BehaviorBase {
         long computed = capacity(context);
         FlywheelStorage.resize(context, computed);
         if (computed <= 0) {
-            context.setProgress(0);
-            context.working(false);
+            context.panel().setProgress(0);
+            context.panel().working(false);
             return;
         }
         EnergyBridge.pull(context, energy);
-        long stored = context.mainInputStored();
+        long stored = context.energy().mainStored();
         if (stored > 0) LossTimer.lose(context, lossPercent);
-        long cap = context.energyCapacity();
-        context.setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.mainInputStored() / (float) cap));
-        context.working(context.structureFormed() && context.mainInputStored() > 0);
+        long cap = context.energy().mainCapacity();
+        context.panel().setProgress(cap <= 0 ? 0 : Math.min(1.0F, context.energy().mainStored() / (float) cap));
+        context.panel().working(context.structure().formed() && context.energy().mainStored() > 0);
     }
 
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
         if (alwaysSealed) return false;
-        return !context.toggle(0);
+        return !context.panel().toggle(0);
     }
 
     private long capacity(MachineBehaviorContext context) {
         if (alwaysSealed) return LIGHT_CAPACITY;
         long cap = 0;
-        for (int slot = 0; slot < context.itemSlots(); slot++) {
-            ItemStack stack = context.liveItem(slot);
+        for (int slot = 0; slot < context.inventory().slots(); slot++) {
+            ItemStack stack = context.inventory().snapshot(slot);
             if (stack.isEmpty()) continue;
             if ("EU".equals(energy)) cap += cell(stack) * stack.getCount();
             if ("RU".equals(energy)) cap = FlywheelStorage.addWheels(cap, FlywheelStorage.wheel(stack), stack.getCount());
@@ -81,7 +82,7 @@ public final class TransformBattery extends BehaviorBase {
     }
 
     @Override
-    public boolean acceptsEnergy(MachineBehaviorContext context, String type, MachineFace face, long size, long amount) {
-        return energy.equals(type) && capacity(context) > 0;
+    public boolean acceptsEnergy(MachineBehaviorContext context, EnergyType type, MachineFace face, long size, long amount) {
+        return EnergyType.of(energy).equals(type) && capacity(context) > 0;
     }
 }

@@ -5,13 +5,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.layout.GuiGrid;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
@@ -49,7 +50,7 @@ public final class WirelessMachines implements Feature {
     /** Nominal 4096 accepts 2048–8192 on the main input. */
     private static BehaviorMachine inductiveTower() {
         return BehaviorMachine.builder(MachineCasing.builder(INDUCTIVE, "Tungstensteel").machineType(INDUCTIVE).build())
-                .energy(EnergyInput.builder("EU", 4096).faces(MachineFace.BOTTOM).capacity(WirelessTower.INDUCTIVE_CAPACITY).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 4096).faces(MachineFace.BOTTOM).capacity(WirelessTower.INDUCTIVE_CAPACITY).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .toggle("gt6ktfruaddon.wireless_battery.sealed", GuiGrid.TOGGLE_X, 64, true)
                 .build();
@@ -61,9 +62,9 @@ public final class WirelessMachines implements Feature {
      */
     private static BehaviorMachine quantumTower() {
         return BehaviorMachine.builder(MachineCasing.builder(QUANTUM, "Naquadria").machineType(QUANTUM).build())
-                .energy(EnergyInput.builder("EU", 16384).anyType().faces(MachineFace.BOTTOM)
+                .energy(EnergyInput.builder(EnergyType.EU, 16384).anyType().faces(MachineFace.BOTTOM)
                         .capacity(WirelessTower.QUANTUM_CAPACITY).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 16384)
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 16384)
                         .range(1, 32768)
                         .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
                         .capacity(WirelessTower.QUANTUM_CAPACITY)
@@ -75,8 +76,8 @@ public final class WirelessMachines implements Feature {
 
     private static BehaviorMachine receiver(String id, String material, long voltage, long ampere) {
         return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder("EU", 1).faces(MachineFace.BOTTOM).capacity(voltage * ampere).build())
-                .energyOutput(EnergyOutput.builder("EU", voltage, ampere).faces(MachineFace.FRONT).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(voltage * ampere).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.EU, voltage, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .toggle("gt6ktfruaddon.wireless_receiver.stopped", GuiGrid.TOGGLE_X, 64, false)
                 .build();

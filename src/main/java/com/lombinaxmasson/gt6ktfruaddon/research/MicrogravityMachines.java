@@ -5,15 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.MachineIo;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.machine.MachineIo;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -60,8 +61,8 @@ public final class MicrogravityMachines implements Feature {
     private static BehaviorMachine microgravityAssembler() {
         return BehaviorMachine.builder(MachineCasing.builder(MICROGRAVITY_ASSEMBLER, "Tungstensteel")
                         .machineType(MICROGRAVITY_ASSEMBLER).build())
-                .energy(EnergyInput.builder("EU", 8192).faces(MachineFace.BACK).capacity(65536).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 8192)
+                .energy(EnergyInput.builder(EnergyType.EU, 8192).faces(MachineFace.BACK).capacity(65536).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 8192)
                         .range(2048, 16384)
                         .faces(MachineFace.BOTTOM, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
                         .capacity(65536)
@@ -79,8 +80,8 @@ public final class MicrogravityMachines implements Feature {
     private static BehaviorMachine microgravityCrystal() {
         return BehaviorMachine.builder(MachineCasing.builder(MICROGRAVITY_CRYSTAL, "Titanium")
                         .machineType(MICROGRAVITY_CRYSTAL).build())
-                .energy(EnergyInput.builder("EU", 8192).faces(MachineFace.BOTTOM).capacity(65536).build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 8192)
+                .energy(EnergyInput.builder(EnergyType.EU, 8192).faces(MachineFace.BOTTOM).capacity(65536).build())
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 8192)
                         .range(1024, 16384)
                         .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
                         .capacity(65536)
@@ -103,7 +104,7 @@ public final class MicrogravityMachines implements Feature {
                         .machineType("cosmic_radiation_chamber").build())
                 .recipeMap(RecipeMaps.COSMIC_RADIATION)
                 .basic()
-                .energy(EnergyInput.builder("EU", 8192).faces(MachineFace.BACK).range(2048, 16384).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 8192).faces(MachineFace.BACK).range(2048, 16384).build())
                 .io(io.build())
                 .build();
     }
@@ -111,7 +112,7 @@ public final class MicrogravityMachines implements Feature {
     /** Nominal 4096 accepts 2048–8192 EU on the bottom. */
     private static BehaviorMachine room() {
         return BehaviorMachine.builder(MachineCasing.builder(ROOM, "Tungstensteel").machineType(ROOM).build())
-                .energy(EnergyInput.builder("EU", 4096).faces(MachineFace.BOTTOM).capacity(65536).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 4096).faces(MachineFace.BOTTOM).capacity(65536).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }

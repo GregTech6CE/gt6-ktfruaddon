@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.research;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.StateChanges;
 
@@ -26,23 +26,23 @@ public final class MicrogravityController extends BehaviorBase {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         int spin = context.state().getInt("spin");
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.microgravity_room.status",
-                context.structureFormed() ? 1 : 0, spin, spin >= 600 ? 1 : 0), false);
+                context.structure().formed() ? 1 : 0, spin, spin >= 600 ? 1 : 0), false);
         return true;
     }
 
     private static void tickRoom(MachineBehaviorContext context) {
-        if (!context.structureFormed() || !context.consume(2048)) {
+        if (!context.structure().formed() || !context.energy().consumeMain(2048)) {
             StateChanges.setInt(context.state(), "spin", 0);
-            context.working(false);
-            context.setProgress(0);
+            context.panel().working(false);
+            context.panel().setProgress(0);
             MicrogravityRooms.updateRoom(context.level(), context.pos(), false);
             return;
         }
         int spin = Math.min(600, context.state().getInt("spin") + 1);
         StateChanges.setInt(context.state(), "spin", spin);
-        context.setProgress(spin / 600.0F);
+        context.panel().setProgress(spin / 600.0F);
         boolean active = spin >= 600;
-        context.working(active);
+        context.panel().working(active);
         MicrogravityRooms.updateRoom(context.level(), context.pos(), active);
     }
 }

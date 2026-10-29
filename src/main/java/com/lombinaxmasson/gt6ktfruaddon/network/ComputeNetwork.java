@@ -3,7 +3,7 @@ package com.lombinaxmasson.gt6ktfruaddon.network;
 import java.util.List;
 import java.util.UUID;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PlayerMemory;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
@@ -79,7 +79,7 @@ public final class ComputeNetwork {
         String dim = context.level().dimension().location().toString();
         long now = context.level().getGameTime();
         long total = 0L;
-        if (context.structureFormed()) {
+        if (context.structure().formed()) {
             for (BlockPos nodePos : linked) {
                 if (!reachable(context.pos(), nodePos)) continue;
                 NodeEntry node = NODES.get(new DimPos(dim, nodePos), now);
@@ -88,7 +88,7 @@ public final class ComputeNetwork {
                 }
             }
         }
-        updateController(key(context), context.structureFormed(), "Normal", total, now);
+        updateController(key(context), context.structure().formed(), "Normal", total, now);
         return total;
     }
 

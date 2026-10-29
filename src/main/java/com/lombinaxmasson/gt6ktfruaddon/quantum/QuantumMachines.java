@@ -5,16 +5,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.EnergyInput;
-import com.gregtech.gregtech.api.addon.EnergyOutput;
-import com.gregtech.gregtech.api.addon.MachineCasing;
-import com.gregtech.gregtech.api.addon.MachineFace;
-import com.gregtech.gregtech.api.addon.MachineIo;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.energy.EnergyInput;
+import gregtech.api.energy.EnergyOutput;
+import gregtech.api.machine.MachineCasing;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.machine.MachineIo;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
@@ -68,7 +69,7 @@ public final class QuantumMachines implements Feature {
         return RecipeMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .recipeMap(map)
                 .basic()
-                .energy(EnergyInput.builder("EU", eu).faces(MachineFace.BACK).build())
+                .energy(EnergyInput.builder(EnergyType.EU, eu).faces(MachineFace.BACK).build())
                 .io(io.build())
                 .build();
     }
@@ -77,7 +78,7 @@ public final class QuantumMachines implements Feature {
         return RecipeMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .recipeMap(map)
                 .largeRecipe()
-                .energy(EnergyInput.builder("EU", eu).faces().build())
+                .energy(EnergyInput.builder(EnergyType.EU, eu).faces().build())
                 .structureKeys(List.of("gt6ktfruaddon.structure." + id + ".1"))
                 .build();
     }
@@ -85,16 +86,16 @@ public final class QuantumMachines implements Feature {
     private static BehaviorMachine quantumRelay() {
         return BehaviorMachine.builder(MachineCasing.builder(QUANTUM_RELAY, "Iridium")
                         .machineType(QUANTUM_RELAY).build())
-                .energy(EnergyInput.builder("QU", QuantumRelay.QU_PER_TICK)
+                .energy(EnergyInput.builder(EnergyType.QU, QuantumRelay.QU_PER_TICK)
                         .faces(MachineFace.BOTTOM)
                         .capacity(QuantumRelay.ENERGY_CAPACITY)
                         .build())
-                .auxiliaryEnergy(EnergyInput.builder("EU", 8192)
+                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 8192)
                         .range(2048, 32768)
                         .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT)
                         .capacity(QuantumRelay.ENERGY_CAPACITY)
                         .build())
-                .energyOutput(EnergyOutput.builder("QU", QuantumRelay.QU_PER_TICK, 1)
+                .energyOutput(EnergyOutput.builder(EnergyType.QU, QuantumRelay.QU_PER_TICK, 1)
                         .faces(MachineFace.TOP)
                         .build())
                 .gui(Ktfru.PLACEHOLDER_GUI)

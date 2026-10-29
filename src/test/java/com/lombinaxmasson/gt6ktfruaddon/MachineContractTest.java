@@ -19,17 +19,17 @@ import java.util.zip.ZipFile;
 
 import org.junit.jupiter.api.Test;
 
-import com.gregtech.gregtech.api.addon.AddonMachine;
-import com.gregtech.gregtech.api.addon.BehaviorMachine;
-import com.gregtech.gregtech.api.addon.CellMatch;
-import com.gregtech.gregtech.api.addon.CompressedGasTankDeclaration;
-import com.gregtech.gregtech.api.addon.FuelGenerator;
-import com.gregtech.gregtech.api.addon.LayoutCell;
-import com.gregtech.gregtech.api.addon.LayoutPart;
-import com.gregtech.gregtech.api.addon.RecipeMachine;
-import com.gregtech.gregtech.api.addon.RecipeTable;
-import com.gregtech.gregtech.api.addon.StructureLayout;
-import com.gregtech.gregtech.api.addon.platform.MachineBehavior;
+import gregtech.api.addon.machine.AddonMachine;
+import gregtech.api.addon.machine.BehaviorMachine;
+import gregtech.api.multiblock.CellMatch;
+import gregtech.api.addon.machine.CompressedGasTankDeclaration;
+import gregtech.api.addon.machine.FuelGenerator;
+import gregtech.api.multiblock.LayoutCell;
+import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.recipe.RecipeMachine;
+import gregtech.api.addon.recipe.RecipeTable;
+import gregtech.api.multiblock.StructureLayout;
+import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 
@@ -146,6 +146,7 @@ class MachineContractTest {
                 case FuelGenerator fuel -> checkMap(unknown, declared, id, fuel.fuelMap());
                 case BehaviorMachine behavior ->
                         behavior.recipeMaps().forEach(map -> checkMap(unknown, declared, id, map));
+                default -> {}
             }
         }
         assertEquals(List.of(), unknown);
@@ -202,9 +203,10 @@ class MachineContractTest {
 
     private static String mainEnergyType(AddonMachine machine) {
         return switch (machine) {
-            case RecipeMachine recipe -> recipe.energy().type();
-            case BehaviorMachine behavior -> behavior.energy() == null ? null : behavior.energy().type();
-            case FuelGenerator fuel -> fuel.output().type();
+            case RecipeMachine recipe -> recipe.energy().type().name();
+            case BehaviorMachine behavior -> behavior.energy() == null ? null : behavior.energy().type().name();
+            case FuelGenerator fuel -> fuel.output().type().name();
+            default -> null;
         };
     }
 

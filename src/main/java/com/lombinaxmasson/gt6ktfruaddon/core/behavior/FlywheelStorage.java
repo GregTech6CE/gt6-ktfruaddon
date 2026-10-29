@@ -2,9 +2,9 @@ package com.lombinaxmasson.gt6ktfruaddon.core.behavior;
 
 import java.util.List;
 
-import com.gregtech.gregtech.api.addon.GregTechMaterials;
-import com.gregtech.gregtech.api.addon.platform.AddonItems;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -78,7 +78,7 @@ public final class FlywheelStorage {
     /** Shrinking or emptying the inventory cannot retain energy above the new physical capacity. */
     public static void resize(MachineBehaviorContext context, long capacity) {
         if (capacity < 0) throw new IllegalArgumentException("negative flywheel capacity");
-        if (context.mainInputStored() > capacity) context.consume(context.mainInputStored() - capacity);
-        if (context.energyCapacity() != capacity) context.setCapacity(capacity);
+        if (context.energy().mainStored() > capacity) context.energy().consumeMain(context.energy().mainStored() - capacity);
+        if (context.energy().mainCapacity() != capacity) context.energy().setMainCapacity(capacity);
     }
 }

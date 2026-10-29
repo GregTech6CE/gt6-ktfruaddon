@@ -6,8 +6,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.gregtech.gregtech.api.addon.GregTechMaterials.Component;
-import com.gregtech.gregtech.api.addon.GregTechMaterials.StackComposition;
+import gregtech.api.addon.material.GregTechMaterials.Component;
+import gregtech.api.addon.material.GregTechMaterials.StackComposition;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.FlywheelStorage;
 
 class FlywheelStorageTest {

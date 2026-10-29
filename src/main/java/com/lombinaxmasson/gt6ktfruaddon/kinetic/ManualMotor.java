@@ -1,6 +1,6 @@
 package com.lombinaxmasson.gt6ktfruaddon.kinetic;
 
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.world.InteractionHand;
@@ -27,17 +27,17 @@ public final class ManualMotor extends BehaviorBase {
         long time = context.state().getLong("time");
         long before = rate(time, tier[2], tier[0], tier[1]);
         if (time > 0) {
-            if (before > 0) context.generate(before);
+            if (before > 0) context.energy().generateMain(before);
             time--;
             context.state().setLong("time", time);
         }
         long after = rate(time, tier[2], tier[0], tier[1]);
-        if (after >= 1 && context.mainInputStored() >= after) {
-            context.emitPacketsFromFaces(after, 1);
-            if (context.mainInputStored() >= after) context.consume(after);
+        if (after >= 1 && context.energy().mainStored() >= after) {
+            context.energy().emitFromFaces(after, 1);
+            if (context.energy().mainStored() >= after) context.energy().consumeMain(after);
         }
-        context.working(time > 0);
-        context.setProgress(tier[2] <= 0 ? 0 : time / (float) tier[2]);
+        context.panel().working(time > 0);
+        context.panel().setProgress(tier[2] <= 0 ? 0 : time / (float) tier[2]);
     }
 
     @Override

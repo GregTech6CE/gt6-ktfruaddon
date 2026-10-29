@@ -1,7 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.network;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 
 import net.minecraft.network.chat.Component;
@@ -21,7 +21,7 @@ public final class ComputeNode extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         ComputeNetwork.registerNode(context, provided, unit);
-        context.working(true);
+        context.panel().working(true);
     }
 
     @Override

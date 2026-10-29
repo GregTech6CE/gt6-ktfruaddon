@@ -3,8 +3,8 @@ package com.lombinaxmasson.gt6ktfruaddon.quantum;
 import java.util.List;
 import java.util.UUID;
 
-import com.gregtech.gregtech.api.addon.platform.AddonTools;
-import com.gregtech.gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PlayerMemory;
@@ -34,7 +34,7 @@ public final class QuantumRelay extends BehaviorBase {
     private record Mark(DimPos key, long revision) {}
     private static final PlayerMemory<Mark> PENDING = new PlayerMemory<>(mark -> mark.key().dim());
 
-    private record Endpoint(com.gregtech.gregtech.api.addon.platform.BehaviorState state) implements RelayPairing.Endpoint {
+    private record Endpoint(gregtech.api.addon.platform.BehaviorState state) implements RelayPairing.Endpoint {
         public BlockPos partner() { return PosCodec.parse(state.getString("partner")); }
         public long revision() { return state.getLong("partner_revision"); }
         public void link(BlockPos partner, long revision) {
@@ -45,17 +45,17 @@ public final class QuantumRelay extends BehaviorBase {
 
     static final Slots SLOTS = new Slots(List.of(0), List.of(1), List.of(), List.of());
     private final RecipeRunner runner = new RecipeRunner(SLOTS, List.of(RecipeMaps.QUANTUM_COMMUNICATION))
-            .energy("EU").after(context -> context.generate(QU_PER_RECIPE));
+            .energy("EU").after(context -> context.energy().generateMain(QU_PER_RECIPE));
 
     @Override
     public void tick(MachineBehaviorContext context) {
-        if (context.energyCapacity() != ENERGY_CAPACITY) {
-            context.setCapacity(ENERGY_CAPACITY);
+        if (context.energy().mainCapacity() != ENERGY_CAPACITY) {
+            context.energy().setMainCapacity(ENERGY_CAPACITY);
         }
         String dim = context.level().dimension().location().toString();
         DimPos self = new DimPos(dim, context.pos().immutable());
-        if (context.mainInputStored() >= QU_PER_TICK) {
-            context.emitPacketsFromFaces(QU_PER_TICK, 1);
+        if (context.energy().mainStored() >= QU_PER_TICK) {
+            context.energy().emitFromFaces(QU_PER_TICK, 1);
         }
         long now = context.level().getGameTime();
         PAIRING.update(self, new Endpoint(context.state()), now, key -> context.level().hasChunkAt(key.pos()));
@@ -103,7 +103,7 @@ public final class QuantumRelay extends BehaviorBase {
                 key -> context.level().hasChunkAt(key.pos()));
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.quantum_relay.linked",
                 pending.key().pos().getX(), pending.key().pos().getY(), pending.key().pos().getZ(),
-                context.mainInputStored(), ENERGY_CAPACITY), false);
+                context.energy().mainStored(), ENERGY_CAPACITY), false);
         return true;
 
     }
