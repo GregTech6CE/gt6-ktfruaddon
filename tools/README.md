@@ -97,4 +97,4 @@ CI 每次跑检查器测试和自动模式；通常缺原版 GT6 与上游检出
 
 ## 文档清单
 
-先运行 `gradlew documentationInventory` 从登记表导出全部方块（需要 SDK），再用 `python tools/documentation_reports.py` 更新中文待核对与方块直接配方产物清单；`--check` 比较已提交报告。无需上游输入，统计边界见 [生成指南](../docs/regenerating.md)。
+先运行 `gradlew documentationInventory` 从登记表导出全部方块（需要 SDK），再用 `python tools/documentation_reports.py` 更新中文待核对与方块直接配方产物清单；报告写到本地 `docs/`（不入库），`--check` 比较本地报告。无需上游输入，统计边界见本地 `docs/regenerating.md`。

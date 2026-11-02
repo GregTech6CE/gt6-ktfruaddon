@@ -56,5 +56,6 @@ __pycache__/
 ### Local instructions ###
 /CLAUDE.md
 
-# Cleanup plan and progress notes. A local working document, not part of the repository.
-/docs/quality-audit.md
+# Local planning docs, cards and generated reports. Kept on disk, not published.
+/docs/
+/GAP.md

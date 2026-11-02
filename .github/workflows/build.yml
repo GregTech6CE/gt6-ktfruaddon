@@ -121,8 +121,3 @@ jobs:
 
     - name: Build with Gradle
       run: chmod +x gradlew && ./gradlew build
-
-    - name: Check documentation inventories
-      run: |
-        ./gradlew documentationInventory
-        python tools/documentation_reports.py --check

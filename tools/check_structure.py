@@ -1,6 +1,6 @@
 """Structural checks for src/main/java.
 
-Rules live in docs/structure.md; recorded per-file limits live in
+Rules live in the local docs/structure.md (not published); recorded per-file limits live in
 tools/structure-baseline.json. Exit code 1 on a violation.
 
     python tools/check_structure.py

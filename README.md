@@ -6,11 +6,7 @@
 
 当前内容已覆盖卡 01–23 的代码落地；689 行源配方、504 个自有物品及多种配方机、行为机和多方块。卡片关闭表示代码范围收尾，游戏内验收单独跟踪。
 
-- [构建与运行](docs/building.md)、[架构与新增机器](docs/adding-a-machine.md)、[重新生成](docs/regenerating.md)
-- [范围清单](docs/ktfruaddon-gt6-surface.md)、[阶段卡](docs/card-plans/README.md)、[唯一缺口账本](docs/card-plans/prep/05-api-gaps.md)
-- [展示前自检记录](docs/verification.md)
-- [未验收玩法](docs/unverified-gameplay.md)、[生存配方产物](docs/survival-availability.md)、[中文待核对](docs/untranslated-zh-cn.md)
-- 本地整改计划：[quality-audit.md](docs/quality-audit.md)（按维护决定不入库，公开克隆中此链接不可用；公共现状以以上指南与账本为准）。
+构建、架构、重新生成、范围清单、阶段卡和缺口账本按维护决定只保留在本地 `docs/`，`GAP.md` 同样不入库；公开克隆中没有这些文件。
 
 ## 开发
 
