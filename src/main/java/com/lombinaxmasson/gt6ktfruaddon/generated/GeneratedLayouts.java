@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
  * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 6404ab6979de9fce832ce0c41171000decf00e69
- * GT6CE: 1d1f69fbb267ad31548b1fcb1ec1168435b67bf3
+ * GT6CE: ef990f92d46ffd922b51f6a5ce34408226cb7d2f
  * Generate from repository root: python tools/generate_layouts.py
  * Adaptations: none in this file.
  */

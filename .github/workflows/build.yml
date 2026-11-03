@@ -79,15 +79,14 @@ jobs:
         JAVA_HOME: ${{ env.JAVA17_HOME }}
       run: |
         chmod +x gradlew
-        ./gradlew --no-daemon prepareNativeTools
         ./gradlew --no-daemon --stacktrace \
           -Dorg.gradle.java.home="$JAVA17_HOME" \
           -Dorg.gradle.java.installations.fromEnv=JAVA17_HOME,JAVA21_HOME \
           -Dorg.gradle.java.installations.auto-download=false \
-          :multiversion:1.21.1-neoforge:addonSdkJar :multiversion:1.21.1-neoforge:jar
+          :api:jar :minecraft:1.21.1-neoforge:assemble
         shopt -s nullglob
         jars=()
-        for jar in multiversion/versions/1.21.1-neoforge/build/libs/*.jar; do
+        for jar in minecraft/versions/1.21.1-neoforge/build/libs/*.jar; do
           case "$jar" in
             *-sources.jar|*-javadoc.jar|*-dev.jar) ;;
             *) jars+=("$jar") ;;
@@ -98,12 +97,30 @@ jobs:
           exit 1
         fi
         cp "${jars[0]}" ../libs/gt6ce/gt6ce-1.21.1-neoforge.jar
-        sdks=(multiversion/versions/1.21.1-neoforge/build/addon-sdk/gt6ce-addon-sdk-1.21.1-neoforge-*.jar)
+        sdks=()
+        for jar in minecraft/versions/1.21.1-neoforge/build/addon-sdk/gt6ce-addon-sdk-1.21.1-neoforge-*.jar; do
+          case "$jar" in
+            *-sources.jar|*-javadoc.jar) ;;
+            *) sdks+=("$jar") ;;
+          esac
+        done
         if [ "${#sdks[@]}" -ne 1 ]; then
           echo "Expected one GT6CE addon SDK, found: ${sdks[*]}"
           exit 1
         fi
         cp "${sdks[0]}" ../libs/gt6ce/
+        apis=()
+        for jar in api/common/build/libs/gt6ce-api-*.jar; do
+          case "$jar" in
+            *-sources.jar|*-javadoc.jar) ;;
+            *) apis+=("$jar") ;;
+          esac
+        done
+        if [ "${#apis[@]}" -ne 1 ]; then
+          echo "Expected one GT6CE common API jar, found: ${apis[*]}"
+          exit 1
+        fi
+        cp "${apis[0]}" ../libs/gt6ce/
 
     - name: Cache GT6CE jars
       if: steps.gt6ce-cache.outputs.cache-hit != 'true'
