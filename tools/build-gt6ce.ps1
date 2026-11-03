@@ -7,21 +7,20 @@ Mirrors the "Build GT6CE" step of .github/workflows/build.yml for the commit pin
 libs/gt6ce/build-commit.txt:
 
   1. clones the GT6CE repository into a private working copy and checks the pinned commit out,
-  2. runs prepareNativeTools,
-  3. builds :multiversion:1.21.1-neoforge:addonSdkJar and :multiversion:1.21.1-neoforge:jar,
-  4. copies the SDK jar and the mod jar to libs/gt6ce/ and compares the mod jar with
-     libs/gt6ce/gt6ce-1.21.1-neoforge.jar.sha256.
+  2. builds :api:jar and :minecraft:1.21.1-neoforge:assemble,
+  3. copies the common API, the SDK and the mod jars to libs/gt6ce/ and compares the mod jar
+     with libs/gt6ce/gt6ce-1.21.1-neoforge.jar.sha256.
 
 The source repository is only read. The build runs in the working copy, so a GregTech6 checkout
 you are working in is never modified. Both jars are git-ignored and replaced on every run.
 
-Requirements: git, Python 3 on PATH (GT6CE's prepareNativeTools runs a Python script), JDK 17 and
-JDK 21. JDKs are looked up in the parameters, JAVA17_HOME / JAVA21_HOME, JAVA_HOME, the usual
-install folders and the Gradle JDK cache (~/.gradle/jdks).
+Requirements: git, JDK 17 and JDK 21. JDKs are looked up in the parameters, JAVA17_HOME /
+JAVA21_HOME, JAVA_HOME, the usual install folders and the Gradle JDK cache (~/.gradle/jdks).
 
 .PARAMETER Source
 Git URL or path of the GT6CE repository to clone from. Default: $env:GT6CE_REPO, then a sibling
-..\GregTech6 that contains the pinned commit, then https://github.com/GregTech6CE/GregTech6.git.
+..\GregTech6 or ..\GregTech6CommunityEdition\GregTech6 that contains the pinned commit, then
+https://github.com/GregTech6CE/GregTech6.git.
 
 .PARAMETER WorkDir
 Where the pinned checkout lives. Default: <repo>\.gt6ce-src (git-ignored). It is reused between
@@ -35,9 +34,6 @@ JDK 17 home. Default: $env:JAVA17_HOME, then a search of the usual places.
 
 .PARAMETER Jdk21
 JDK 21 home. Default: $env:JAVA21_HOME, then $env:JAVA_HOME if it is a JDK 21, then a search.
-
-.PARAMETER Python
-Python executable for prepareNativeTools. Default: whatever GT6CE's build picks ("python").
 
 .PARAMETER AutoDownloadJdk
 Let Gradle download a missing JDK 17 (about 190 MB, into ~/.gradle/jdks). Off by default, as in CI.
@@ -66,7 +62,6 @@ param(
     [string] $Commit,
     [string] $Jdk17,
     [string] $Jdk21,
-    [string] $Python,
     [switch] $AutoDownloadJdk,
     [switch] $UpdateChecksum,
     [switch] $NoBuild,
@@ -165,14 +160,16 @@ if ($Commit -notmatch '^[0-9a-f]{40}$') { throw "Commit must be a full 40-charac
 
 if (-not $Source) { $Source = $env:GT6CE_REPO }
 if (-not $Source) {
-    $sibling = Join-Path (Split-Path -Parent $repoRoot) 'GregTech6'
-    if ((Test-Path $sibling) -and (Test-HasCommit $sibling $Commit)) { $Source = $sibling }
+    foreach ($candidate in @(
+            (Join-Path (Split-Path -Parent $repoRoot) 'GregTech6'),
+            (Join-Path (Split-Path -Parent $repoRoot) 'GregTech6CommunityEdition\GregTech6'))) {
+        if ((Test-Path $candidate) -and (Test-HasCommit $candidate $Commit)) { $Source = $candidate; break }
+    }
 }
 if (-not $Source) { $Source = $DefaultRemote }
 
 $jdk21 = Find-Jdk 21 $Jdk21 'JAVA21_HOME'
 $jdk17 = Find-Jdk 17 $Jdk17 'JAVA17_HOME'
-$pythonExe = if ($Python) { $Python } else { 'python' }
 
 Write-Step 'Plan'
 Write-Host "  commit   : $Commit"
@@ -180,15 +177,11 @@ Write-Host "  source   : $Source"
 Write-Host "  workdir  : $WorkDir"
 Write-Host "  JDK 21   : $(if ($jdk21) { $jdk21 } else { '(not found)' })"
 Write-Host "  JDK 17   : $(if ($jdk17) { $jdk17 } else { '(not found)' })"
-Write-Host "  python   : $pythonExe"
 Write-Host "  output   : $libs"
 
 if (-not $jdk21) { throw 'JDK 21 not found. Install Temurin 21 or pass -Jdk21 <path>.' }
 if (-not $jdk17 -and -not $AutoDownloadJdk) {
     throw 'JDK 17 not found, and GT6CE core builds with a 17 toolchain. Install Temurin 17, pass -Jdk17 <path>, or pass -AutoDownloadJdk to let Gradle download one.'
-}
-if (-not (Get-Command $pythonExe -ErrorAction SilentlyContinue)) {
-    throw "Python not found ('$pythonExe'). GT6CE's prepareNativeTools needs Python 3 on PATH; use -Python <path> if it lives elsewhere."
 }
 if ($DryRun) { Write-Step 'Dry run: stopping before clone and build.'; return }
 
@@ -218,7 +211,7 @@ Invoke-Native 'git checkout' 'git' @('-c', 'core.longpaths=true', 'checkout', '-
 if ($NoBuild) { Write-Step "Working copy ready at $Commit (-NoBuild)."; return }
 
 # 2. Build, with the same toolchain wiring as CI.
-$nodeBuild = Join-Path $WorkDir "multiversion\versions\$Node\build"
+$nodeBuild = Join-Path $WorkDir "minecraft\versions\$Node\build"
 foreach ($stale in @((Join-Path $nodeBuild 'libs'), (Join-Path $nodeBuild 'addon-sdk'))) {
     if (Test-Path $stale) { Get-ChildItem $stale -Filter '*.jar' -ErrorAction SilentlyContinue | Remove-Item -Force }
 }
@@ -227,7 +220,6 @@ $gradlew = Join-Path $WorkDir 'gradlew.bat'
 $launcher = if ($jdk17) { $jdk17 } else { $jdk21 }
 $fromEnv = if ($jdk17) { 'JAVA17_HOME,JAVA21_HOME' } else { 'JAVA21_HOME' }
 $autoDownload = if ($AutoDownloadJdk) { 'true' } else { 'false' }
-$pythonArgs = if ($Python) { @("-PpythonExecutable=$Python") } else { @() }
 
 $savedEnv = @{}
 foreach ($name in 'JAVA_HOME', 'JAVA17_HOME', 'JAVA21_HOME') {
@@ -238,16 +230,13 @@ try {
     $env:JAVA21_HOME = $jdk21
     if ($jdk17) { $env:JAVA17_HOME = $jdk17 }
 
-    Write-Step 'prepareNativeTools'
-    Invoke-Native 'prepareNativeTools' $gradlew (@('--no-daemon', '--console=plain') + $pythonArgs + @('prepareNativeTools')) $WorkDir
-
     Write-Step "Building the $Node SDK and mod jars"
     $jarArgs = @(
         '--no-daemon', '--console=plain', '--stacktrace',
         "-Dorg.gradle.java.home=$launcher",
         "-Dorg.gradle.java.installations.fromEnv=$fromEnv",
         "-Dorg.gradle.java.installations.auto-download=$autoDownload"
-    ) + $pythonArgs + @(":multiversion:${Node}:addonSdkJar", ":multiversion:${Node}:jar")
+    ) + @(':api:jar', ":minecraft:${Node}:assemble")
     Invoke-Native 'GT6CE jar build' $gradlew $jarArgs $WorkDir
 } finally {
     foreach ($name in $savedEnv.Keys) {
@@ -262,11 +251,15 @@ if ($modJars.Count -ne 1) { throw "Expected one GT6CE $Node jar, found: $($modJa
 $sdkJars = @(Get-ChildItem (Join-Path $nodeBuild 'addon-sdk') -Filter "gt6ce-addon-sdk-$Node-*.jar" |
     Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' })
 if ($sdkJars.Count -ne 1) { throw "Expected one GT6CE addon SDK, found: $($sdkJars.Name -join ', ')" }
+$apiJars = @(Get-ChildItem (Join-Path $WorkDir 'api\common\build\libs') -Filter 'gt6ce-api-*.jar' |
+    Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' })
+if ($apiJars.Count -ne 1) { throw "Expected one GT6CE common API jar, found: $($apiJars.Name -join ', ')" }
 
 New-Item -ItemType Directory -Force -Path $libs | Out-Null
 Get-ChildItem $libs -Filter '*.jar' | Remove-Item -Force
 Copy-Item $modJars[0].FullName (Join-Path $libs $ModJarName)
 Copy-Item $sdkJars[0].FullName (Join-Path $libs $sdkJars[0].Name)
+Copy-Item $apiJars[0].FullName (Join-Path $libs $apiJars[0].Name)
 
 # 4. Compare with the recorded checksum. Like CI, a difference is a warning, not a failure.
 $actual = (Get-FileHash (Join-Path $libs $ModJarName) -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -275,6 +268,7 @@ $expected = ''
 if (Test-Path $shaFile) { $expected = ((Get-Content $shaFile -Raw) -split '\s+')[0].ToLowerInvariant() }
 
 Write-Step 'Done'
+Write-Host "  API      : $($apiJars[0].Name)"
 Write-Host "  SDK      : $($sdkJars[0].Name)"
 Write-Host "  mod jar  : $ModJarName"
 Write-Host "  sha256   : $actual"

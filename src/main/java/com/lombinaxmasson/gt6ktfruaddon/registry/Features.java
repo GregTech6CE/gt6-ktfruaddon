@@ -52,6 +52,7 @@ public final class Features {
     private final List<Feature> features;
     private List<RecipeTable> recipeTables;
     private List<AddonMachine> machines;
+    private List<AddonMachine> boundMachines;
     private List<StructureLayout> layouts;
     private List<LayoutPart> parts;
     private List<CompressedGasTankDeclaration> gasTanks;
@@ -107,6 +108,25 @@ public final class Features {
     public synchronized List<AddonMachine> machines() {
         if (machines == null) machines = merged(Feature::machines);
         return machines;
+    }
+
+    /**
+     * The controllers with their structure attached, in the order of {@link #machines()}. A layout
+     * binds to the controller whose machine type equals the layout name; controllers without one
+     * stay single-block declarations.
+     */
+    public synchronized List<AddonMachine> boundMachines() {
+        if (boundMachines == null) {
+            Map<String, StructureLayout> byType = new LinkedHashMap<>();
+            for (StructureLayout layout : layouts()) byType.put(layout.name(), layout);
+            List<AddonMachine> bound = new ArrayList<>();
+            for (AddonMachine machine : machines()) {
+                StructureLayout layout = byType.get(machine.casing().machineType());
+                bound.add(layout == null ? machine : machine.withStructure(layout));
+            }
+            boundMachines = List.copyOf(bound);
+        }
+        return boundMachines;
     }
 
     public synchronized List<StructureLayout> layouts() {

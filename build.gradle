@@ -72,21 +72,25 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-// The declarations here need the API 0 SDK and the matching mod jar built from the commit pinned in
-// libs/gt6ce/build-commit.txt. The 0.8.0 release cannot register them. Neither jar is committed:
-// tools/build-gt6ce.ps1 builds both into libs/gt6ce/.
+// The declarations here need the public API and the matching mod jar built from the commit pinned
+// in libs/gt6ce/build-commit.txt. None of the jars is committed: tools/build-gt6ce.ps1 builds the
+// SDK and mod jar into libs/gt6ce/, and the archive/ subdirectory holds replaced jars only.
 def gtSdk = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-addon-sdk-1.21.1-neoforge-*.jar',
-        exclude: ['*-sources.jar', '*-javadoc.jar'])
-def gtApi = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-api-*.jar')
-def gtMod = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-1.21.1-neoforge.jar')
+        exclude: ['archive/**', '*-sources.jar', '*-javadoc.jar'])
+def gtApi = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-api-*.jar', exclude: ['archive/**'])
+def gtMod = fileTree(dir: 'libs/gt6ce', include: 'gt6ce-1.21.1-neoforge.jar', exclude: ['archive/**'])
 
 def checkGt6ceJars = tasks.register('checkGt6ceJars') {
     group = 'verification'
-    description = 'Stops with build instructions when the GT6CE SDK or runtime jar is missing.'
+    description = 'Stops with build instructions when a GT6CE API, SDK or runtime jar is missing.'
+    def api = gtApi
     def sdk = gtSdk
     def mod = gtMod
     doLast {
         def missing = []
+        if (api.files.size() != 1) {
+            missing << "exactly one libs/gt6ce/gt6ce-api-*.jar (found ${api.files.size()})"
+        }
         if (sdk.files.size() != 1) {
             missing << "exactly one libs/gt6ce/gt6ce-addon-sdk-1.21.1-neoforge-*.jar (found ${sdk.files.size()})"
         }
@@ -143,6 +147,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            gt6ce_version_range    : gt6ce_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

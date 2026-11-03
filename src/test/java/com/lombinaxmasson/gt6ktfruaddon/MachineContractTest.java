@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +29,7 @@ import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.addon.machine.FuelGenerator;
 import gregtech.api.multiblock.LayoutCell;
 import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.machine.MultiblockMachine;
 import gregtech.api.addon.recipe.RecipeMachine;
 import gregtech.api.addon.recipe.RecipeTable;
 import gregtech.api.multiblock.StructureLayout;
@@ -165,6 +169,29 @@ class MachineContractTest {
         assertEquals(List.of(), missing);
     }
 
+    /** The contributor must bind every declared layout and every multiblock controller, not just list them. */
+    @Test
+    void boundDeclarationsCoverEveryLayoutAndMultiblockController() {
+        Set<String> bound = Declarations.boundMachines().stream()
+                .filter(declaration -> declaration instanceof MultiblockMachine)
+                .map(declaration -> ((MultiblockMachine) declaration).structure().name())
+                .collect(Collectors.toCollection(TreeSet::new));
+        Set<String> declared = Declarations.layouts().stream()
+                .map(StructureLayout::name)
+                .collect(Collectors.toCollection(TreeSet::new));
+        assertEquals(Set.of(), difference(declared, bound), "layouts bound to no controller");
+
+        List<String> unbound = Declarations.boundMachines().stream()
+                .filter(declaration -> !(declaration instanceof MultiblockMachine))
+                .filter(declaration -> declaration instanceof RecipeMachine recipe && recipe.largeRecipe()
+                        || declaration instanceof FuelGenerator fuel && fuel.multi())
+                .map(declaration -> declaration.casing().machineType())
+                .distinct()
+                .sorted()
+                .toList();
+        assertEquals(List.of(), unbound, "multiblock controllers without a structure");
+    }
+
     @Test
     void layoutNamesAreUniqueAndBelongToAMachineType() {
         List<String> names = Declarations.layouts().stream().map(StructureLayout::name).toList();
@@ -185,7 +212,7 @@ class MachineContractTest {
     /** GT6CE reports an unknown part only when the game registers the layout. */
     @Test
     void layoutsOnlyReferenceKnownParts() throws IOException {
-        Set<String> known = builtInPartNames();
+        Set<String> known = builtInBlockNames();
         Declarations.parts().forEach(part -> known.add(part.name()));
         Set<String> referenced = new TreeSet<>();
         for (StructureLayout layout : Declarations.layouts()) {
@@ -241,16 +268,25 @@ class MachineContractTest {
         }
     }
 
-    /** GT6CE's own part blocks, taken from the item models in the runtime jar that tools/build-gt6ce.ps1 builds. */
-    private static Set<String> builtInPartNames() throws IOException {
-        String prefix = "assets/gt6ce/models/item/";
+    /**
+     * GT6CE's own block names, read from the block translation keys in the runtime jar that
+     * tools/build-gt6ce.ps1 builds. The generated lang file lists one key per line.
+     */
+    private static Set<String> builtInBlockNames() throws IOException {
+        String prefix = "block.gt6ce.";
         Set<String> names = new TreeSet<>();
         try (ZipFile jar = new ZipFile(Path.of("libs", "gt6ce", "gt6ce-1.21.1-neoforge.jar").toFile())) {
-            jar.stream()
-                    .map(entry -> entry.getName())
-                    .filter(name -> name.startsWith(prefix) && name.endsWith(".json"))
-                    .map(name -> name.substring(prefix.length(), name.length() - ".json".length()))
-                    .forEach(names::add);
+            var entry = jar.getEntry("assets/gt6ce/lang/en_us.json");
+            if (entry == null) throw new IOException("No en_us.json in the GT6CE jar");
+            try (var reader = new BufferedReader(
+                    new InputStreamReader(jar.getInputStream(entry), StandardCharsets.UTF_8))) {
+                for (String raw : (Iterable<String>) reader.lines()::iterator) {
+                    String line = raw.trim();
+                    if (!line.startsWith('"' + prefix)) continue;
+                    int end = line.indexOf('"', prefix.length() + 1);
+                    if (end > 0) names.add(line.substring(prefix.length() + 1, end));
+                }
+            }
         }
         return names;
     }

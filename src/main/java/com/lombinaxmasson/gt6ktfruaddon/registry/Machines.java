@@ -10,7 +10,6 @@ import gregtech.api.addon.pipe.FluidPipeDeclaration;
 import gregtech.api.addon.pipe.ItemPipeDeclaration;
 import gregtech.api.addon.machine.LayoutPart;
 import gregtech.api.addon.recipe.RecipeTable;
-import gregtech.api.multiblock.StructureLayout;
 import gregtech.api.addon.platform.BehaviorMachineContributor;
 import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
@@ -32,12 +31,7 @@ public final class Machines implements AddonMachineContributor, BehaviorMachineC
 
     @Override
     public List<AddonMachine> addonMachines() {
-        return Features.get().machines();
-    }
-
-    @Override
-    public List<StructureLayout> structureLayouts() {
-        return Features.get().layouts();
+        return Features.get().boundMachines();
     }
 
     @Override

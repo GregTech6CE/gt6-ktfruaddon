@@ -30,6 +30,6 @@ Adapts kuzuanpa's kTFRUAddon (https://github.com/kuzuanpa/kTFRUAddon, AGPL-3.0) 
 [[dependencies.${mod_id}]]
     modId="gt6ce"
     type="required"
-    versionRange="[0.0.0,0.8)"
+    versionRange="${gt6ce_version_range}"
     ordering="AFTER"
     side="BOTH"

@@ -5,11 +5,13 @@ import java.util.List;
 import gregtech.api.addon.machine.AddonMachine;
 import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.addon.machine.LayoutPart;
+import gregtech.api.addon.machine.MultiblockMachine;
 import gregtech.api.addon.material.MaterialDeclaration;
 import gregtech.api.addon.material.PrefixDeclaration;
 import gregtech.api.addon.recipe.RecipeTable;
 import gregtech.api.multiblock.StructureLayout;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
+import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Machines;
 
 /**
@@ -35,8 +37,15 @@ final class Declarations {
         return MACHINE_CONTRIBUTOR;
     }
 
+    /** The controllers themselves; multiblock declarations are unwrapped from their structure binding. */
     static synchronized List<AddonMachine> machines() {
-        if (machines == null) machines = MACHINE_CONTRIBUTOR.addonMachines();
+        if (machines == null) {
+            machines = MACHINE_CONTRIBUTOR.addonMachines().stream()
+                    .map(declaration -> declaration instanceof MultiblockMachine multiblock
+                            ? multiblock.controller()
+                            : declaration)
+                    .toList();
+        }
         return machines;
     }
 
@@ -45,9 +54,15 @@ final class Declarations {
         return recipeTables;
     }
 
+    /** The raw layouts the features declare, before they are bound to controllers. */
     static synchronized List<StructureLayout> layouts() {
-        if (layouts == null) layouts = MACHINE_CONTRIBUTOR.structureLayouts();
+        if (layouts == null) layouts = Features.get().layouts();
         return layouts;
+    }
+
+    /** What GT6CE receives from the contributor, structure bindings included. */
+    static synchronized List<AddonMachine> boundMachines() {
+        return MACHINE_CONTRIBUTOR.addonMachines();
     }
 
     static synchronized List<LayoutPart> parts() {
