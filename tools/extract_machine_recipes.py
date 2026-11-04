@@ -354,6 +354,7 @@ TILE_ITEMS = {
     30078: "electron_microscope",
     30079: "quantum_compute_center",
     30080: "quantum_observation_tower",
+    30081: "quantum_state_analysis_station",
     30102: "centrifugal_microgravity",
     30103: "microgravity_crystal_growth",
     30104: "cosmic_radiation_chamber",

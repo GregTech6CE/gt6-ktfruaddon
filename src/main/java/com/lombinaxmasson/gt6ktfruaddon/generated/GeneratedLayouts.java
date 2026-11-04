@@ -55,6 +55,7 @@ public final class GeneratedLayouts {
         layouts.add(ai_flow_control());
         layouts.add(ai_fill_planning());
         layouts.add(ai_pattern_recognition());
+        layouts.add(quantum_state_analysis_station());
     }
 
     public static void addParts(List<LayoutPart> parts) {
@@ -768,6 +769,22 @@ public final class GeneratedLayouts {
                 LayerLayout.part('W', "ai_compute_frame", StructureRole.CASING),
                 LayerLayout.part('M', "ai_high_bandwidth_memory_bank", StructureRole.CASING),
                 LayerLayout.part('R', "ai_recognition_matrix", StructureRole.CASING)
+        );
+    }
+
+    /** tile/multiblock/research/QuantumStateAnalysisStation.java offset -1,0,-1. */
+    public static StructureLayout quantum_state_analysis_station() {
+        return LayerLayout.build("quantum_state_analysis_station", -1, 0, -1, new String[][] {
+            new String[] {"QIQ", "QKQ", "QCQ"},
+            new String[] {"QRQ", "QGQ", "QRQ"},
+            new String[] {"QQQ", "QQQ", "QQQ"},
+        },
+                LayerLayout.part('Q', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('R', "quantum_readout_coil", StructureRole.CASING),
+                LayerLayout.part('G', "quantum_stabilization_substrate", StructureRole.CASING),
+                LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.controller('K')
         );
     }
 

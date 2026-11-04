@@ -469,6 +469,7 @@
   "block.gt6ktfruaddon.microgravity_assembler": "微重力组装机",
   "block.gt6ktfruaddon.quantum_gold_chamber": "量子金合成室",
   "block.gt6ktfruaddon.quantum_observation_tower": "量子观测塔",
+  "block.gt6ktfruaddon.quantum_state_analysis_station": "量子态分析器",
   "block.gt6ktfruaddon.microgravity_crystal_growth": "微重力晶体生长机",
   "block.gt6ktfruaddon.quantum_communication_relay": "量子通信中继",
   "block.gt6ktfruaddon.centrifugal_microgravity": "离心高屏蔽微重力控制器",
@@ -569,6 +570,13 @@
   "gt6ktfruaddon.quantum_relay.linked": "已配对 %s,%s,%s，QU：%s / %s",
   "gt6ktfruaddon.microscope.status": "显微镜成型：%s，监视器：%s，%s EU/件",
   "gt6ktfruaddon.research_assembler.status": "研究机器成型：%s，监视器：%s（在线：%s）",
+  "gt6ktfruaddon.analysis.status": "量子态分析器成型：%s，监视器：%s，状态：%s，%s Normal/刻，分析 %s/%s",
+  "gt6ktfruaddon.analysis.unformed": "结构未成型",
+  "gt6ktfruaddon.analysis.no_monitor": "未绑定研究监视器",
+  "gt6ktfruaddon.analysis.complete": "分析已完成",
+  "gt6ktfruaddon.analysis.no_compute": "Normal 算力不足",
+  "gt6ktfruaddon.analysis.no_sample": "输入槽没有量子观测数据",
+  "gt6ktfruaddon.analysis.running": "正在分析样本",
   "item.gt6ktfruaddon.silicon_boule_pure": "Pure Silicon Boule",
   "item.gt6ktfruaddon.led_set": "LED Set",
   "item.gt6ktfruaddon.circuit_board_basic_uncompleted": "Uncompleted Circuit Board (Basic)",
@@ -1068,5 +1076,6 @@
   "item.gt6ktfruaddon.intelligent_core": "Intelligent Core",
   "gt6ktfruaddon.structure.quantum_gold_chamber.1": "3×3×3。控制器在底层的空位上。EU 65536。",
   "gt6ktfruaddon.structure.quantum_observation_tower.1": "3×3×5。控制器在中间一层。EU 16384。",
-  "item.gt6ktfruaddon.industry_control_computer": "工业控制计算机"
+  "item.gt6ktfruaddon.industry_control_computer": "工业控制计算机",
+  "gt6ktfruaddon.structure.quantum_state_analysis_station.1": "3×3×3。控制器在底层中央。21 面相干腔壁、2 个读出线圈、1 个稳定衬底。每刻 65,536 Normal 算力，每 20 刻分析 1 份样本。"
 }

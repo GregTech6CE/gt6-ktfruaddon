@@ -85,6 +85,24 @@ public final class ResearchNetwork {
         return true;
     }
 
+    /** Analysis samples a monitor has received; the source's DataAnalysisTask progress. */
+    public static long analysis(Level level, BlockPos monitorPos) {
+        if (level == null || monitorPos == null) return 0L;
+        String dim = level.dimension().location().toString();
+        MonitorEntry entry = MONITORS.get(new DimPos(dim, monitorPos), level.getGameTime());
+        return entry == null ? 0L : entry.analysis;
+    }
+
+    public static boolean addAnalysis(Level level, BlockPos monitorPos, long samples) {
+        if (level == null || monitorPos == null || samples <= 0) return false;
+        String dim = level.dimension().location().toString();
+        MonitorEntry entry = MONITORS.get(new DimPos(dim, monitorPos), level.getGameTime());
+        if (entry == null) return false;
+        entry.analysis += samples;
+        entry.dirty = true;
+        return true;
+    }
+
     static void update(MachineBehaviorContext context) {
         String raw = context.state().getString("tree");
         if (raw.isEmpty()) {
@@ -96,7 +114,8 @@ public final class ResearchNetwork {
         long now = context.level().getGameTime();
         MonitorEntry entry = MONITORS.get(key, now);
         if (entry == null) {
-            entry = new MonitorEntry(parseSet(raw), context.state().getLong("points"));
+            entry = new MonitorEntry(parseSet(raw), context.state().getLong("points"),
+                    context.state().getLong("analysis"));
             MONITORS.put(key, entry, now);
         } else {
             entry.unlocked.addAll(parseSet(raw));
@@ -104,6 +123,7 @@ public final class ResearchNetwork {
             if (entry.dirty) {
                 StateChanges.setString(context.state(), "tree", String.join(",", entry.unlocked));
                 StateChanges.setLong(context.state(), "points", entry.points);
+                StateChanges.setLong(context.state(), "analysis", entry.analysis);
                 entry.dirty = false;
             }
         }
@@ -133,11 +153,13 @@ public final class ResearchNetwork {
     private static final class MonitorEntry {
         final Set<String> unlocked;
         long points;
+        long analysis;
         boolean dirty;
 
-        MonitorEntry(Set<String> unlocked, long points) {
+        MonitorEntry(Set<String> unlocked, long points, long analysis) {
             this.unlocked = unlocked;
             this.points = points;
+            this.analysis = analysis;
         }
     }
 }

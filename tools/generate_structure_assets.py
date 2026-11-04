@@ -59,6 +59,7 @@ MACHINES = {
     "ai_flow_control": ("AI Flow Control Center", "AI 流控中心"),
     "ai_fill_planning": ("AI Fill Planning Center", "AI 装填规划中心"),
     "ai_pattern_recognition": ("AI Pattern Recognition Center", "AI 模式识别中心"),
+    "quantum_state_analysis_station": ("Quantum State Analyzer", "量子态分析器"),
 }
 
 STRUCTURES = {
@@ -113,6 +114,10 @@ STRUCTURES = {
     "centrifugal_microgravity": (
         "9x9x9 shell. Pays 2048 EU per tick and counts 600 ticks. World rules stay unchanged.",
         "9×9×9 外壳。每刻支付 2048 EU，计数 600 刻。不改变世界规则。",
+    ),
+    "quantum_state_analysis_station": (
+        "3x3x3. Controller in the bottom centre. 21 coherence walls, 2 readout coils, 1 stabilization substrate. One sample every 20 ticks at 65,536 Normal compute per tick.",
+        "3×3×3。控制器在底层中央。21 面相干腔壁、2 个读出线圈、1 个稳定衬底。每刻 65,536 Normal 算力，每 20 刻分析 1 份样本。",
     ),
 }
 

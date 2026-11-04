@@ -30,6 +30,7 @@ public final class ResearchMachines implements Feature {
     static final String REACTOR = "research_reactor";
     static final String OPTICAL = "optical_microscope";
     static final String ELECTRON = "electron_microscope";
+    static final String ANALYZER = "quantum_state_analysis_station";
 
     private static final String[] TABLES = {
             "research_monitor",
@@ -60,6 +61,7 @@ public final class ResearchMachines implements Feature {
         machines.add(researchMachine(REACTOR, "StainlessSteel", RecipeMaps.RESEARCH_REACTOR));
         machines.add(microscope(OPTICAL, "Aluminium", 128, 16, 512, 16384));
         machines.add(microscope(ELECTRON, "StainlessSteel", 512, 16, 4096, 131072));
+        machines.add(analyzer(ANALYZER));
         return List.copyOf(machines);
     }
 
@@ -84,6 +86,7 @@ public final class ResearchMachines implements Feature {
                 .add(REACTOR, () -> new ResearchAssembler(RecipeMaps.RESEARCH_REACTOR))
                 .add(OPTICAL, () -> new Microscope(256))
                 .add(ELECTRON, () -> new Microscope(4096))
+                .add(ANALYZER, QuantumStateAnalysisStation::new)
                 .build();
     }
 
@@ -120,6 +123,15 @@ public final class ResearchMachines implements Feature {
                 .fluid(16_000, 80, 8, ResearchAssembler.SLOTS.fluidRole(1))
                 .fluid(16_000, 126, 8, ResearchAssembler.SLOTS.fluidRole(2))
                 .recipeMaps(maps)
+                .build();
+    }
+
+    /** The source machine has no energy demand; 512 EU keeps the behavior machine constructible. */
+    private static BehaviorMachine analyzer(String id) {
+        return BehaviorMachine.builder(MachineCasing.builder(id, "Platinum").machineType(id).build())
+                .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
+                .gui(Ktfru.PLACEHOLDER_GUI)
+                .item(44, 26, BehaviorMachine.SlotRole.INPUT)
                 .build();
     }
 

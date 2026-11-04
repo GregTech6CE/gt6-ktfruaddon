@@ -4955,6 +4955,12 @@ public final class SourceRecipes {
                 new ItemStack[] {block("quantum_observation_tower", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
+        // tileEntityInit0.java:686
+        add("tileEntityInit0.java:686", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+                new ItemStack[] {gt("casing_machine_double_platinum", 1), form("dustAnalyticalPure", "Platinum", 8), form("dustAbsolutelyPure", "intellite", 4), block("quantum_readout_coil", 2), form("wireFine", "Naquadah", 16), gt("circuit_ultimate", 2)},
+                new ItemStack[] {block("quantum_state_analysis_station", 1)},
+                new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
+                NO_FLUIDS);
         // tileEntityInit0.java:529
         add("tileEntityInit0.java:529", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {form("plate", "MirrorGold", 2), gt("casing_machine_naquadria", 1), form("dustAbsolutelyPure", "intellite", 4), gt("compact_signal_emitter_luv", 4), gt("circuit_ultimate", 2)},

@@ -427,6 +427,7 @@ def spec_for(stem: str):
         "mirror_gold_quantumization",
         "quantum_gold_chamber",
         "quantum_observation_tower",
+        "quantum_state_analysis_station",
         "quantum_communication_relay",
         "quantum_compute_center",
         "compute_user",

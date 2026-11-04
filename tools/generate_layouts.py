@@ -98,6 +98,7 @@ JOBS = [
     ("ai_flow_control", "tile/multiblock/research/ai/AiFlowControlCenter.java", ""),
     ("ai_fill_planning", "tile/multiblock/research/ai/AiFillPlanningCenter.java", ""),
     ("ai_pattern_recognition", "tile/multiblock/research/ai/AiPatternRecognitionCenter.java", ""),
+    ("quantum_state_analysis_station", "tile/multiblock/research/QuantumStateAnalysisStation.java", NORMAL),
 ]
 
 
