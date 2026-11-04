@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # The kTFRUAddon commit the committed generated files were taken from (docs/porting-strategy.md).
 UPSTREAM_URL = "https://github.com/kuzuanpa/kTFRUAddon"
-UPSTREAM_COMMIT = "6404ab6979de9fce832ce0c41171000decf00e69"
+UPSTREAM_COMMIT = "46c094952164d919a3273816a68329fbcdf95320"
 
 # The GT6CE commit the addon is built against; tools/build-gt6ce.ps1 checks it out into .gt6ce-src.
 PIN_FILE = ROOT / "libs" / "gt6ce" / "build-commit.txt"

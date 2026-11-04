@@ -1035,7 +1035,7 @@
   "item.gt6ktfruaddon.tech_research_data39": "研究数据-宇宙辐射研究",
   "item.gt6ktfruaddon.tech_research_data40": "研究数据-计算机T6",
   "item.gt6ktfruaddon.tech_research_data41": "研究数据-硅岩性质理论",
-  "item.gt6ktfruaddon.tech_research_data42": "研究数据-镜金应用",
+  "item.gt6ktfruaddon.tech_research_data42": "研究数据-镜银应用",
   "item.gt6ktfruaddon.tech_research_data43": "研究数据-计算机T7",
   "item.gt6ktfruaddon.tech_research_data44": "研究数据-计算集群",
   "item.gt6ktfruaddon.tech_research_data45": "研究数据-实验托卡马克",
@@ -1044,7 +1044,7 @@
   "item.gt6ktfruaddon.tech_research_data48": "研究数据-实验激光聚变",
   "item.gt6ktfruaddon.tech_research_data49": "研究数据-人工智能研究",
   "item.gt6ktfruaddon.tech_research_data50": "研究数据-量子元素制造",
-  "item.gt6ktfruaddon.tech_research_data51": "研究数据-镜金量子化",
+  "item.gt6ktfruaddon.tech_research_data51": "研究数据-镜银量子化",
   "item.gt6ktfruaddon.tech_research_data52": "研究数据-量金应用",
   "item.gt6ktfruaddon.tech_research_data53": "研究数据-量子观测",
   "item.gt6ktfruaddon.tech_research_data54": "研究数据-量子通信",
@@ -1067,5 +1067,6 @@
   "item.gt6ktfruaddon.tech_research_data71": "研究数据-量子无线输电",
   "item.gt6ktfruaddon.intelligent_core": "Intelligent Core",
   "gt6ktfruaddon.structure.quantum_gold_chamber.1": "3×3×3。控制器在底层的空位上。EU 65536。",
-  "gt6ktfruaddon.structure.quantum_observation_tower.1": "3×3×5。控制器在中间一层。EU 16384。"
+  "gt6ktfruaddon.structure.quantum_observation_tower.1": "3×3×5。控制器在中间一层。EU 16384。",
+  "item.gt6ktfruaddon.industry_control_computer": "工业控制计算机"
 }

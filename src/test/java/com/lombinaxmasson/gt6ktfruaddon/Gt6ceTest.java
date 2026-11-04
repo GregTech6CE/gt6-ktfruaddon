@@ -20,5 +20,7 @@ class Gt6ceTest {
         assertEquals("lava", Gt6ce.springFluid("fluid_spring_lava"));
         assertThrows(IllegalArgumentException.class, () -> Gt6ce.springFluid("lava"));
         assertEquals(Gt6ce.id("fluid_item_water"), Gt6ce.fluidItem(ResourceLocation.parse("minecraft:water")));
+        assertEquals(ResourceLocation.parse("example:fluid_item_fluid"),
+                Gt6ce.fluidItem(ResourceLocation.parse("example:fluid")));
     }
 }

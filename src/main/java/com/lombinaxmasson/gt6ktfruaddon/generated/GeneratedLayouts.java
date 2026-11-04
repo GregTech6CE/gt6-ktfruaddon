@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
- * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 6404ab6979de9fce832ce0c41171000decf00e69
- * GT6CE: ef990f92d46ffd922b51f6a5ce34408226cb7d2f
+ * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
+ * GT6CE: fb2465851fc6ea3d375b6f9968c4aa52927ec3f6
  * Generate from repository root: python tools/generate_layouts.py
  * Adaptations: none in this file.
  */
@@ -488,15 +488,14 @@ public final class GeneratedLayouts {
     /** tile/multiblock/energy/storage/WirelessBatteryInductive.java offset 0,0,0. */
     public static StructureLayout wireless_battery_inductive() {
         return LayerLayout.build("wireless_battery_inductive", 0, 0, 0, new String[][] {
-            new String[] {"XTTT", "TCCT", "TCCT", "TTTT"},
-            new String[] {"XTTT", "TCCT", "TCCT", "TTTT"},
+            new String[] {"TTTT", "TCCT", "TCCT", "TTTT"},
+            new String[] {"TTTT", "TCCT", "TCCT", "TTTT"},
             new String[] {"OOOO", "OCCO", "OCCO", "OOOO"},
             new String[] {"OOOO", "OCCO", "OCCO", "OOOO"},
             new String[] {"OOOO", "OCCO", "OCCO", "OOOO"},
             new String[] {"WWWW", "WBBW", "WBBW", "WWWW"},
             new String[] {"WWWW", "WBBW", "WBBW", "WWWW"},
         },
-                LayerLayout.controller('X'),
                 LayerLayout.part('T', "magnetic_conductor", StructureRole.CASING),
                 LayerLayout.part('W', "titanium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('C', "magnetic_conductor", StructureRole.CASING),
@@ -513,9 +512,6 @@ public final class GeneratedLayouts {
             new String[] {},
             new String[] {},
             new String[] {},
-            new String[] {"SSSSS", "SSSSS", "SSSSS", "SSSSS", "SSSSS"},
-            new String[] {"SSSSS", "SSSSS", "SSSSS", "SSSSS", "SSSSS"},
-            new String[] {"SSSSS", "SSSSS", "SSSSS", "SSSSS", "SSSSS"},
             new String[] {"SSSSS", "SSSSS", "SSSSS", "SSSSS", "SSSSS"},
         },
                 LayerLayout.controller('X'),
@@ -654,7 +650,7 @@ public final class GeneratedLayouts {
         );
     }
 
-    /** tile/multiblock/machine/QuantumGoldSynthesisChamber.java offset -1,0,-1. */
+    /** tile/multiblock/machine/QuantumSilverSynthesisChamber.java offset -1,0,-1. */
     public static StructureLayout quantum_gold_chamber() {
         return LayerLayout.build("quantum_gold_chamber", -1, 0, -1, new String[][] {
             new String[] {"QEQ", "Q D", "QQQ"},
@@ -674,7 +670,7 @@ public final class GeneratedLayouts {
     /** tile/multiblock/machine/QuantumObservationTower.java offset -1,-2,-1. */
     public static StructureLayout quantum_observation_tower() {
         return LayerLayout.build("quantum_observation_tower", -1, -2, -1, new String[][] {
-            new String[] {"WWW", "WEW", "WWW"},
+            new String[] {"WWW", "WXW", "WEW"},
             new String[] {"WIW", "BSB", "WIW"},
             new String[] {"RCR", "DKS", "RCR"},
             new String[] {"WIW", "BSB", "WIW"},
@@ -688,6 +684,7 @@ public final class GeneratedLayouts {
                 LayerLayout.part('S', "quantum_gold_lattice_stabilizer", StructureRole.CASING),
                 LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('X', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -729,7 +726,7 @@ public final class GeneratedLayouts {
         );
     }
 
-    /** tile/multiblock/ai/AiFlowControlCenter.java offset -2,0,0. */
+    /** tile/multiblock/research/ai/AiFlowControlCenter.java offset -2,0,0. */
     public static StructureLayout ai_flow_control() {
         return LayerLayout.build("ai_flow_control", -2, 0, 0, new String[][] {
             new String[] {"WWWWW", "WWWWW", " WWWW", "WWWWW", "WWWWW"},
@@ -744,7 +741,7 @@ public final class GeneratedLayouts {
         );
     }
 
-    /** tile/multiblock/ai/AiFillPlanningCenter.java offset -2,0,0. */
+    /** tile/multiblock/research/ai/AiFillPlanningCenter.java offset -2,0,0. */
     public static StructureLayout ai_fill_planning() {
         return LayerLayout.build("ai_fill_planning", -2, 0, 0, new String[][] {
             new String[] {"WWWWW", "WWWWW", " WWWW", "WWWWW", "WWWWW"},
@@ -759,7 +756,7 @@ public final class GeneratedLayouts {
         );
     }
 
-    /** tile/multiblock/ai/AiPatternRecognitionCenter.java offset -2,0,0. */
+    /** tile/multiblock/research/ai/AiPatternRecognitionCenter.java offset -2,0,0. */
     public static StructureLayout ai_pattern_recognition() {
         return LayerLayout.build("ai_pattern_recognition", -2, 0, 0, new String[][] {
             new String[] {"WWWWW", "WWWWW", " WWWW", "WWWWW", "WWWWW"},

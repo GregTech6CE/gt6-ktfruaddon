@@ -91,13 +91,13 @@ JOBS = [
     ("laser_fusion_industrial", "tile/multiblock/machine/laser/LaserFusionIndustrial.java", ""),
     ("catalytic_reactor_ev", "tile/multiblock/machine/CatalyticReactor.java", ""),
     ("catalytic_reactor_iv", "tile/multiblock/machine/CatalyticReactor.java", ""),
-    ("quantum_gold_chamber", "tile/multiblock/machine/QuantumGoldSynthesisChamber.java", ""),
-    ("quantum_observation_tower", "tile/multiblock/machine/QuantumObservationTower.java", ""),
+    ("quantum_gold_chamber", "tile/multiblock/machine/QuantumSilverSynthesisChamber.java", ""),
+    ("quantum_observation_tower", "tile/multiblock/machine/QuantumObservationTower.java", NORMAL),
     ("microgravity_crystal_growth", "tile/multiblock/machine/MicrogravityCrystalGrowthMachine.java", ""),
     ("centrifugal_microgravity", "tile/multiblock/machine/CentrifugalMicrogravityController.java", ""),
-    ("ai_flow_control", "tile/multiblock/ai/AiFlowControlCenter.java", ""),
-    ("ai_fill_planning", "tile/multiblock/ai/AiFillPlanningCenter.java", ""),
-    ("ai_pattern_recognition", "tile/multiblock/ai/AiPatternRecognitionCenter.java", ""),
+    ("ai_flow_control", "tile/multiblock/research/ai/AiFlowControlCenter.java", ""),
+    ("ai_fill_planning", "tile/multiblock/research/ai/AiFillPlanningCenter.java", ""),
+    ("ai_pattern_recognition", "tile/multiblock/research/ai/AiPatternRecognitionCenter.java", ""),
 ]
 
 

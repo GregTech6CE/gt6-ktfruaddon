@@ -87,6 +87,11 @@ def enum_names() -> list[str]:
     return seen
 
 
+ZH_OVERRIDES = {
+    "IndustryControlComputer": "工业控制计算机",
+}
+
+
 def display_names() -> dict[str, tuple[str, int, str]]:
     found = {}
     group_re = re.compile(r'super\(\s*MOD_ID\s*,\s*"([^"]+)"\s*\)')
@@ -237,7 +242,7 @@ def main() -> None:
         info = labels.get(name)
         label = info[2] if info else ""
         english = label if label and not re.search(r"[\u4e00-\u9fff]", label) else spaced(name)
-        chinese = label if re.search(r"[\u4e00-\u9fff]", label) else english
+        chinese = ZH_OVERRIDES.get(name) or (label if re.search(r"[\u4e00-\u9fff]", label) else english)
         key = "item.gt6ktfruaddon." + path
         en_pairs.append((key, english))
         zh_pairs.append((key, chinese))

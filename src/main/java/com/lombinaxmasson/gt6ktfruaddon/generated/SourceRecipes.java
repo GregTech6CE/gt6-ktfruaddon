@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
- * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 6404ab6979de9fce832ce0c41171000decf00e69
- * GT6CE: ef990f92d46ffd922b51f6a5ce34408226cb7d2f
+ * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
+ * GT6CE: fb2465851fc6ea3d375b6f9968c4aa52927ec3f6
  * Generate from repository root: python tools/extract_machine_recipes.py
  * Adaptations from tools/mappings.json (aliases and substitutions):
  * block_aliases: adamantium_turbine_shell -> turbine_shell_adamantium
@@ -21,6 +21,7 @@
  * gt_substitutions: casing_machine_double_naquadria -> casing_machine_double_tungstensteel
  * gt_substitutions: casing_machine_naquadria -> casing_machine_trinaquadalloy
  * form_substitutions: paneGlass Black -> minecraft:black_stained_glass_pane
+ * form_substitutions: paneGlass DyeBlack -> minecraft:black_stained_glass_pane
  * form_substitutions: plate Glass -> minecraft:glass
  * form_substitutions: plate Paper -> minecraft:paper
  */
@@ -46,7 +47,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Source rows from kTFRUAddon {@code 6404ab69} whose inputs and outputs resolve
+ * Source rows from kTFRUAddon {@code 46c0949} whose inputs and outputs resolve
  * to items and fluids already in this build. Amounts follow gregapi
  * {@code UT.Code.units}: one material unit of gas or chemical liquid is 1000 mB,
  * one unit of molten metal is 144 mB, and {@code FL.make} stays millibuckets.
@@ -86,7 +87,7 @@ public final class SourceRecipes {
         mirrorGoldQuantumization();
         cosmicRadiationResearch();
         microgravityCrystalGrowth();
-        quantumGoldSynthesis();
+        quantumSilverSynthesis();
         quantumObservation();
         quantumCommunication();
         researchAssembler();
@@ -167,14 +168,14 @@ public final class SourceRecipes {
     }
 
     private static void assembler() {
-        // tileEntityInit0.java:536
-        add("tileEntityInit0.java:536", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(32768L),
+        // tileEntityInit0.java:537
+        add("tileEntityInit0.java:537", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(32768L),
                 new ItemStack[] {form("plateDouble", "Tungstensteel", 4), form("plateDouble", "Titanium", 4), form("dustAnalyticalPure", "Lead", 8), form("dustAnalyticalPure", "Tungsten", 4), form("dustAnalyticalPure", "Titanium", 4), gt("compact_sensor_hv", 1), gt("compact_signal_emitter_hv", 1), gt("circuit_elite", 2)},
                 new ItemStack[] {block("centrifugal_microgravity", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:675
-        add("tileEntityInit0.java:675", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:676
+        add("tileEntityInit0.java:676", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {gt("casing_machine_double_naquadria", 1), form("plate", "MirrorGold", 2), form("dustAbsolutelyPure", "intellite", 4), form("dustAbsolutelyPure", "Naquadria", 2), block("entanglement_channel_module", 2), block("quantum_readout_coil", 1), gt("compact_signal_emitter_luv", 2), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("wireless_receiver_quantum", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
@@ -197,153 +198,153 @@ public final class SourceRecipes {
                 new ItemStack[] {gt("circuit_board_master", 1)},
                 new FluidStack[] {field("GenLiquid_MoltenTeflon", 144)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:213
-        add("tileEntityInit0.java:213", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:214
+        add("tileEntityInit0.java:214", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 4), form("plateDense", "ElectricalSteel", 1), gt("wire_01_tin", 4), gt("cable_01_tin", 2), gt("circuit_basic", 1)},
                 new ItemStack[] {block("transformer_small_lv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:214
-        add("tileEntityInit0.java:214", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:215
+        add("tileEntityInit0.java:215", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 4), form("plateDense", "ElectricalSteel", 1), gt("wire_01_copper", 8), gt("cable_01_copper", 2), gt("circuit_good", 1)},
                 new ItemStack[] {block("transformer_small_mv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:215
-        add("tileEntityInit0.java:215", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:216
+        add("tileEntityInit0.java:216", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 4), form("plateDense", "ElectricalSteel", 1), gt("wire_01_gold", 16), gt("cable_01_gold", 2), gt("circuit_advanced", 1)},
                 new ItemStack[] {block("transformer_small_hv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:216
-        add("tileEntityInit0.java:216", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:217
+        add("tileEntityInit0.java:217", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 4), form("plateDense", "ElectricalSteel", 1), gt("wire_01_aluminium", 32), gt("cable_01_aluminium", 2), gt("circuit_elite", 1)},
                 new ItemStack[] {block("transformer_small_ev", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:217
-        add("tileEntityInit0.java:217", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:218
+        add("tileEntityInit0.java:218", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 4), form("plateDense", "ElectricalSteel", 2), gt("wire_01_platinum", 64), gt("cable_01_platinum", 2), gt("circuit_master", 1)},
                 new ItemStack[] {block("transformer_small_iv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:218
-        add("tileEntityInit0.java:218", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:219
+        add("tileEntityInit0.java:219", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 4), form("plateDense", "ElectricalSteel", 2), gt("wire_01_graphene", 64), gt("wire_01_graphene", 64), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("transformer_small_luv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:220
-        add("tileEntityInit0.java:220", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:221
+        add("tileEntityInit0.java:221", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 4), form("plateDense", "ElectricalSteel", 4), gt("wire_08_tin", 4), gt("cable_04_tin", 2), gt("circuit_basic", 2)},
                 new ItemStack[] {block("transformer_large_lv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:221
-        add("tileEntityInit0.java:221", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:222
+        add("tileEntityInit0.java:222", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 4), form("plateDense", "ElectricalSteel", 4), gt("wire_08_copper", 8), gt("cable_04_copper", 2), gt("circuit_good", 2)},
                 new ItemStack[] {block("transformer_large_mv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:222
-        add("tileEntityInit0.java:222", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:223
+        add("tileEntityInit0.java:223", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 4), form("plateDense", "ElectricalSteel", 4), gt("wire_08_gold", 16), gt("cable_04_gold", 2), gt("circuit_advanced", 2)},
                 new ItemStack[] {block("transformer_large_hv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:223
-        add("tileEntityInit0.java:223", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:224
+        add("tileEntityInit0.java:224", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 4), form("plateDense", "ElectricalSteel", 4), gt("wire_08_aluminium", 32), gt("cable_04_aluminium", 2), gt("circuit_elite", 2)},
                 new ItemStack[] {block("transformer_large_ev", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:224
-        add("tileEntityInit0.java:224", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:225
+        add("tileEntityInit0.java:225", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 4), form("plateDense", "ElectricalSteel", 8), gt("wire_08_platinum", 64), gt("cable_04_platinum", 2), gt("circuit_master", 2)},
                 new ItemStack[] {block("transformer_large_iv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:225
-        add("tileEntityInit0.java:225", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:226
+        add("tileEntityInit0.java:226", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 4), form("plateDense", "ElectricalSteel", 8), gt("wire_08_graphene", 64), gt("wire_04_graphene", 2), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("transformer_large_luv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:241
-        add("tileEntityInit0.java:241", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:242
+        add("tileEntityInit0.java:242", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 4), gt("compact_force_field_emitter_lv", 2), gt("wire_01_tin", 8), gt("cable_01_tin", 2), gt("circuit_basic", 1)},
                 new ItemStack[] {block("light_transformer_small_lv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:242
-        add("tileEntityInit0.java:242", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:243
+        add("tileEntityInit0.java:243", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 4), gt("compact_force_field_emitter_mv", 2), gt("wire_01_copper", 8), gt("cable_01_copper", 2), gt("circuit_good", 1)},
                 new ItemStack[] {block("light_transformer_small_mv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:243
-        add("tileEntityInit0.java:243", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:244
+        add("tileEntityInit0.java:244", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 4), gt("compact_force_field_emitter_hv", 2), gt("wire_01_gold", 8), gt("cable_01_gold", 2), gt("circuit_advanced", 1)},
                 new ItemStack[] {block("light_transformer_small_hv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:244
-        add("tileEntityInit0.java:244", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:245
+        add("tileEntityInit0.java:245", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 4), gt("compact_force_field_emitter_ev", 2), gt("wire_01_aluminium", 8), gt("cable_01_aluminium", 2), gt("circuit_elite", 1)},
                 new ItemStack[] {block("light_transformer_small_ev", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:245
-        add("tileEntityInit0.java:245", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:246
+        add("tileEntityInit0.java:246", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 4), gt("compact_force_field_emitter_iv", 2), gt("wire_01_platinum", 8), gt("cable_01_platinum", 2), gt("circuit_master", 1)},
                 new ItemStack[] {block("light_transformer_small_iv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:246
-        add("tileEntityInit0.java:246", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:247
+        add("tileEntityInit0.java:247", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 4), gt("compact_force_field_emitter_luv", 2), gt("wire_01_graphene", 8), gt("wire_01_graphene", 2), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("light_transformer_small_luv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:248
-        add("tileEntityInit0.java:248", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:249
+        add("tileEntityInit0.java:249", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 16), gt("compact_force_field_emitter_lv", 8), gt("wire_08_tin", 8), gt("cable_04_tin", 2), gt("circuit_basic", 2)},
                 new ItemStack[] {block("light_transformer_large_lv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:249
-        add("tileEntityInit0.java:249", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:250
+        add("tileEntityInit0.java:250", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 16), gt("compact_force_field_emitter_mv", 8), gt("wire_08_copper", 8), gt("cable_04_copper", 2), gt("circuit_good", 2)},
                 new ItemStack[] {block("light_transformer_large_mv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:250
-        add("tileEntityInit0.java:250", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:251
+        add("tileEntityInit0.java:251", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 16), gt("compact_force_field_emitter_hv", 8), gt("wire_08_gold", 8), gt("cable_04_gold", 2), gt("circuit_advanced", 2)},
                 new ItemStack[] {block("light_transformer_large_hv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:251
-        add("tileEntityInit0.java:251", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:252
+        add("tileEntityInit0.java:252", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 16), gt("compact_force_field_emitter_ev", 8), gt("wire_08_aluminium", 8), gt("cable_04_aluminium", 2), gt("circuit_elite", 2)},
                 new ItemStack[] {block("light_transformer_large_ev", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:252
-        add("tileEntityInit0.java:252", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:253
+        add("tileEntityInit0.java:253", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 16), gt("compact_force_field_emitter_iv", 8), gt("wire_08_platinum", 8), gt("cable_04_platinum", 2), gt("circuit_master", 2)},
                 new ItemStack[] {block("light_transformer_large_iv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:253
-        add("tileEntityInit0.java:253", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:254
+        add("tileEntityInit0.java:254", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 16), gt("compact_force_field_emitter_luv", 8), gt("wire_08_graphene", 8), gt("wire_04_graphene", 2), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("light_transformer_large_luv", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:673
-        add("tileEntityInit0.java:673", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
-                new ItemStack[] {gt("casing_machine_double_tungstensteel", 1), form("dustAnalyticalPure", "Copper", 8), form("dustAnalyticalPure", "Silver", 4), form("plate", "PEEK", 4), form("wireFine", "Graphene", 16), gt("circuit_master", 1)},
+        // tileEntityInit0.java:674
+        add("tileEntityInit0.java:674", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
+                new ItemStack[] {gt("casing_machine_double_tungstensteel", 1), form("dustAnalyticalPure", "Copper", 8), gt("compact_sensor_ev", 2), form("plate", "PEEK", 4), form("wireFine", "Graphene", 16), gt("circuit_master", 1)},
                 new ItemStack[] {block("wireless_receiver_inductive", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
@@ -371,26 +372,26 @@ public final class SourceRecipes {
                 new ItemStack[] {gt("circuit_board_advanced", 1)},
                 new FluidStack[] {field("GenLiquid_MoltenBakelite", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:167
-        add("tileEntityInit0.java:167", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
+        // tileEntityInit0.java:168
+        add("tileEntityInit0.java:168", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), own("proton_exchange_membrane", 2), block("pipe_medium_teflon", 1), gt("cable_02_platinum", 1), form("plate", "Glass", 1), form("plate", "Teflon", 8)},
                 new ItemStack[] {block("gas_battery_aluminium", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // tileEntityInit0.java:168
-        add("tileEntityInit0.java:168", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
+        // tileEntityInit0.java:169
+        add("tileEntityInit0.java:169", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), own("proton_exchange_membrane", 8), block("pipe_medium_teflon", 1), gt("cable_02_platinum", 4), form("plate", "Glass", 4), form("plate", "Teflon", 24)},
                 new ItemStack[] {block("gas_battery_stainless", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // tileEntityInit0.java:658
-        add("tileEntityInit0.java:658", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
+        // tileEntityInit0.java:659
+        add("tileEntityInit0.java:659", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
                 new ItemStack[] {form("plateDouble", "Tungstensteel", 4), form("plate", "PEEK", 1), form("wireFine", "Graphene", 2), form("dustAnalyticalPure", "Silicon", 1), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("ai_compute_frame", 2)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:662
-        add("tileEntityInit0.java:662", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
+        // tileEntityInit0.java:663
+        add("tileEntityInit0.java:663", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
                 new ItemStack[] {own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "intellite", 1), gt("compact_signal_emitter_luv", 1), form("wireFine", "Graphene", 4), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("ai_recognition_matrix", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
@@ -623,194 +624,194 @@ public final class SourceRecipes {
                 new ItemStack[] {block("tokamak_magnetic_wall_t1", 2)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 9)},
                 NO_FLUIDS);
-        // QuantumEntry.java:57
-        add("QuantumEntry.java:57", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(4096L),
+        // QuantumEntry.java:64
+        add("QuantumEntry.java:64", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(4096L),
                 new ItemStack[] {form("dustAnalyticalPure", "Platinum", 4), form("foil", "MirrorGold", 4), form("wireFine", "Naquadah", 16), gt("circuit_elite", 1)},
                 new ItemStack[] {block("quantum_stabilization_substrate", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // QuantumEntry.java:73
-        add("QuantumEntry.java:73", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(8192L),
+        // QuantumEntry.java:80
+        add("QuantumEntry.java:80", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(8192L),
                 new ItemStack[] {form("plate", "MirrorGold", 1), form("dustAbsolutelyPure", "intellite", 4), gt("compact_signal_emitter_luv", 1), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("entanglement_channel_module", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
-        // QuantumEntry.java:79
-        add("QuantumEntry.java:79", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
+        // QuantumEntry.java:86
+        add("QuantumEntry.java:86", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
                 new ItemStack[] {form("foil", "MirrorGold", 2), form("dustAnalyticalPure", "intellite", 2), form("wireFine", "Naquadah", 16), gt("circuit_elite", 1)},
                 new ItemStack[] {block("quantum_readout_coil", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:227
-        add("tileEntityInit0.java:227", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:228
+        add("tileEntityInit0.java:228", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 4), form("gearGtSmall", "SteelGalvanized", 4), gt("circuit_basic", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t1", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:228
-        add("tileEntityInit0.java:228", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:229
+        add("tileEntityInit0.java:229", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 4), form("gearGtSmall", "Aluminium", 4), gt("circuit_good", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t2", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:229
-        add("tileEntityInit0.java:229", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:230
+        add("tileEntityInit0.java:230", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 4), form("gearGtSmall", "StainlessSteel", 4), gt("circuit_advanced", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t3", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:230
-        add("tileEntityInit0.java:230", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:231
+        add("tileEntityInit0.java:231", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 4), form("gearGtSmall", "Chromium", 4), gt("circuit_elite", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t4", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:231
-        add("tileEntityInit0.java:231", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:232
+        add("tileEntityInit0.java:232", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 4), form("gearGtSmall", "Titanium", 4), gt("circuit_master", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t5", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:232
-        add("tileEntityInit0.java:232", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:233
+        add("tileEntityInit0.java:233", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 4), form("gearGtSmall", "Iridium", 4), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("flywheel_gear_small_t6", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:234
-        add("tileEntityInit0.java:234", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:235
+        add("tileEntityInit0.java:235", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_steelgalvanized", 1), form("stickLong", "SteelGalvanized", 16), form("gearGt", "SteelGalvanized", 4), gt("circuit_basic", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t1", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:235
-        add("tileEntityInit0.java:235", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:236
+        add("tileEntityInit0.java:236", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("stickLong", "Aluminium", 16), form("gearGt", "Aluminium", 4), gt("circuit_good", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t2", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:236
-        add("tileEntityInit0.java:236", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:237
+        add("tileEntityInit0.java:237", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("stickLong", "StainlessSteel", 16), form("gearGt", "StainlessSteel", 4), gt("circuit_advanced", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t3", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:237
-        add("tileEntityInit0.java:237", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:238
+        add("tileEntityInit0.java:238", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("stickLong", "Chromium", 16), form("gearGt", "Chromium", 4), gt("circuit_elite", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t4", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:238
-        add("tileEntityInit0.java:238", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:239
+        add("tileEntityInit0.java:239", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("stickLong", "Titanium", 16), form("gearGt", "Titanium", 4), gt("circuit_master", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t5", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:239
-        add("tileEntityInit0.java:239", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:240
+        add("tileEntityInit0.java:240", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_iridium", 1), form("stickLong", "Iridium", 16), form("gearGt", "Iridium", 4), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("flywheel_gear_large_t6", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 288)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:462
-        add("tileEntityInit0.java:462", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(400L),
+        // tileEntityInit0.java:463
+        add("tileEntityInit0.java:463", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(400L),
                 new ItemStack[] {gt("casing_machine_dense_stainlesssteel", 1), form("rotor", "StainlessSteel", 16), gt("axle_steel_4", 1), gt("circuit_good", 2)},
                 new ItemStack[] {block("liquid_battery_stainless", 1)},
                 new FluidStack[] {field("GenMolten_StainlessSteel", 576)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:463
-        add("tileEntityInit0.java:463", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(800L),
+        // tileEntityInit0.java:464
+        add("tileEntityInit0.java:464", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(800L),
                 new ItemStack[] {gt("casing_machine_dense_titanium", 1), form("rotor", "Titanium", 16), gt("axle_titanium_4", 1), gt("circuit_advanced", 2)},
                 new ItemStack[] {block("liquid_battery_titanium", 1)},
                 new FluidStack[] {field("GenMolten_Titanium", 576)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:464
-        add("tileEntityInit0.java:464", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(1400L),
+        // tileEntityInit0.java:465
+        add("tileEntityInit0.java:465", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(1400L),
                 new ItemStack[] {gt("casing_machine_dense_tungstensteel", 1), form("rotor", "Tungstensteel", 16), gt("axle_tungstensteel_4", 1), gt("circuit_elite", 2)},
                 new ItemStack[] {block("liquid_battery_tungstensteel", 1)},
                 new FluidStack[] {field("GenMolten_Tungstensteel", 576)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:537
-        add("tileEntityInit0.java:537", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(32768L),
+        // tileEntityInit0.java:538
+        add("tileEntityInit0.java:538", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(32768L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("plateDouble", "Titanium", 4), form("dustAnalyticalPure", "Molybdenum", 8), gt("circuit_elite", 2)},
                 new ItemStack[] {block("microgravity_crystal_growth", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:555
-        add("tileEntityInit0.java:555", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
+        // tileEntityInit0.java:556
+        add("tileEntityInit0.java:556", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
                 new ItemStack[] {form("dust", "PotassiumSodium", 5), gt("casing_machine_double_silver", 1), form("dust", "Carbon", 1), form("plateCurved", "Silver", 9)},
                 new ItemStack[] {block("sunlight_absorber", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:556
-        add("tileEntityInit0.java:556", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
+        // tileEntityInit0.java:557
+        add("tileEntityInit0.java:557", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
                 new ItemStack[] {form("dust", "PotassiumSodium", 5), gt("casing_machine_silver", 1), form("plateCurved", "Silver", 12), circuit(0, 1)},
                 new ItemStack[] {block("heat_pipe", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:557
-        add("tileEntityInit0.java:557", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
+        // tileEntityInit0.java:558
+        add("tileEntityInit0.java:558", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(16L),
                 new ItemStack[] {form("dust", "PotassiumSodium", 5), gt("casing_machine_silver", 1), form("plateCurved", "Silver", 6), form("plateDense", "Silver", 1)},
                 new ItemStack[] {block("sun_heater_top_layer", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:659
-        add("tileEntityInit0.java:659", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
+        // tileEntityInit0.java:660
+        add("tileEntityInit0.java:660", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
                 new ItemStack[] {own("ram_bar2_g32", 2), form("dustAnalyticalPure", "Silicon", 1), form("wireFine", "Graphene", 2), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("ai_memory_bank", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:660
-        add("tileEntityInit0.java:660", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
+        // tileEntityInit0.java:661
+        add("tileEntityInit0.java:661", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
                 new ItemStack[] {own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "Platinum", 1), form("wireFine", "Graphene", 4), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("ai_routing_matrix", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:661
-        add("tileEntityInit0.java:661", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
+        // tileEntityInit0.java:662
+        add("tileEntityInit0.java:662", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1800L).euPerTick(16384L),
                 new ItemStack[] {own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "Carbon", 1), own("ram_bar2_g32", 2), form("foil", "PEEK", 2)},
                 new ItemStack[] {block("ai_packing_planner", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:711
-        add("tileEntityInit0.java:711", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
+        // tileEntityInit0.java:714
+        add("tileEntityInit0.java:714", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(32L),
                 new ItemStack[] {gt("casing_machine_aluminium", 1), form("plate", "ElectricalSteel", 4), gt("compact_force_field_emitter_mv", 1), gt("circuit_good", 2)},
                 new ItemStack[] {block("wireless_compute_node_aluminium", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:712
-        add("tileEntityInit0.java:712", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:715
+        add("tileEntityInit0.java:715", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_stainlesssteel", 1), form("plate", "ElectricalSteel", 4), gt("compact_force_field_emitter_hv", 1), gt("circuit_advanced", 2)},
                 new ItemStack[] {block("wireless_compute_node_stainless", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:713
-        add("tileEntityInit0.java:713", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
+        // tileEntityInit0.java:716
+        add("tileEntityInit0.java:716", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(128L),
                 new ItemStack[] {gt("casing_machine_chromium", 1), form("plate", "ElectricalSteel", 4), gt("compact_force_field_emitter_ev", 1), gt("circuit_elite", 2)},
                 new ItemStack[] {block("wireless_compute_node_chromium", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:714
-        add("tileEntityInit0.java:714", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
+        // tileEntityInit0.java:717
+        add("tileEntityInit0.java:717", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(400L).euPerTick(512L),
                 new ItemStack[] {gt("casing_machine_titanium", 1), form("plate", "ElectricalSteel", 8), gt("compact_force_field_emitter_iv", 1), gt("circuit_master", 2)},
                 new ItemStack[] {block("wireless_compute_node_titanium", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:720
-        add("tileEntityInit0.java:720", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:723
+        add("tileEntityInit0.java:723", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {form("plate", "Naquadria", 1), block("quantum_cryogenic_manifold", 1), block("quantum_gold_drive_module", 1), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("quantum_compute_node_naquadria", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:722
-        add("tileEntityInit0.java:722", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(3600L).euPerTick(131072L),
+        // tileEntityInit0.java:725
+        add("tileEntityInit0.java:725", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(3600L).euPerTick(131072L),
                 new ItemStack[] {form("plate", "Naquadria", 1), block("quantum_phase_isolation_frame", 1), block("quantum_gold_lattice_stabilizer", 1), gt("circuit_ultimate", 4)},
                 new ItemStack[] {block("quantum_compute_node_enriched", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 9)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:724
-        add("tileEntityInit0.java:724", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(524288L),
+        // tileEntityInit0.java:727
+        add("tileEntityInit0.java:727", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(4800L).euPerTick(524288L),
                 new ItemStack[] {form("plate", "Trinaquadalloy", 1), block("deep_coherence_containment_wall", 1), block("quantum_gold_lattice_stabilizer", 1), gt("circuit_ultimate", 8)},
                 new ItemStack[] {block("quantum_compute_node_trinaquadalloy", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 4)},
@@ -1033,7 +1034,7 @@ public final class SourceRecipes {
                 NO_FLUIDS);
         // Fusion.java:89
         add("Fusion.java:89", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(600L).euPerTick(8192L),
-                new ItemStack[] {own("metastable_tantalum", 2), form("wireFine", "Platinum", 16), own("computer_ultimate_circuits", 1)},
+                new ItemStack[] {own("metastable_tantalum", 2), form("wireFine", "Platinum", 16), form("plate", "Naquadah", 1)},
                 new ItemStack[] {own("quantum_control_element", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
@@ -1067,32 +1068,32 @@ public final class SourceRecipes {
                 new ItemStack[] {block("laser_product_collector", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:687
-        add("tileEntityInit0.java:687", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
+        // tileEntityInit0.java:690
+        add("tileEntityInit0.java:690", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
                 new ItemStack[] {form("plateDouble", "Lead", 4), form("plateDouble", "Tungstensteel", 2), form("dustCommercialPure", "Lead", 1)},
                 new ItemStack[] {block("high_shield_laminated_wall", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:688
-        add("tileEntityInit0.java:688", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(8192L),
+        // tileEntityInit0.java:691
+        add("tileEntityInit0.java:691", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(8192L),
                 new ItemStack[] {form("plateDouble", "Titanium", 4), form("dustAnalyticalPure", "Titanium", 2), gt("compact_electric_motor_hv", 1)},
                 new ItemStack[] {block("counter_rotating_mass_ring", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:689
-        add("tileEntityInit0.java:689", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(3200L).euPerTick(12288L),
+        // tileEntityInit0.java:692
+        add("tileEntityInit0.java:692", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(3200L).euPerTick(12288L),
                 new ItemStack[] {form("plateDouble", "Tungstensteel", 4), form("dustAnalyticalPure", "Tungsten", 2), gt("compact_signal_emitter_hv", 1)},
                 new ItemStack[] {block("gyro_stabilization_anchor", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 24)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:691
-        add("tileEntityInit0.java:691", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2000L).euPerTick(8192L),
+        // tileEntityInit0.java:694
+        add("tileEntityInit0.java:694", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(2000L).euPerTick(8192L),
                 new ItemStack[] {form("plateDouble", "StainlessSteel", 4), gt("wire_04_tungsten", 4), form("dustAnalyticalPure", "Tungsten", 1)},
                 new ItemStack[] {block("room_energy_port", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:718
-        add("tileEntityInit0.java:718", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
+        // tileEntityInit0.java:721
+        add("tileEntityInit0.java:721", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
                 new ItemStack[] {form("plate", "Naquadah", 1), block("quantum_coherence_casing", 1), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("quantum_compute_node_naquadah", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
@@ -1102,12 +1103,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("plate", "Wood", 1), form("dust", "SiliconDioxide", 1)},
                 new ItemStack[] {gt("circuit_plate", 1)},
                 new FluidStack[] {field("Glue", 288)},
-                NO_FLUIDS);
-        // Circuits.java:88
-        add("Circuits.java:88", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(80L).euPerTick(16L),
-                new ItemStack[] {form("foil", "Bakelite", 6), form("foil", "EpoxyResin", 6)},
-                new ItemStack[] {own("circuit_board_empty_t3", 1)},
-                new FluidStack[] {field("Glass", 576)},
                 NO_FLUIDS);
         // CompactItem.java:159
         add("CompactItem.java:159", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(64L).euPerTick(240L),
@@ -1187,23 +1182,17 @@ public final class SourceRecipes {
                 new ItemStack[] {own("laser_target_dt", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // tileEntityInit0.java:601
-        add("tileEntityInit0.java:601", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
+        // tileEntityInit0.java:602
+        add("tileEntityInit0.java:602", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), form("plateDense", "ElectricalSteel", 4)},
                 new ItemStack[] {block("magnetic_conductor", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 144)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:690
-        add("tileEntityInit0.java:690", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
+        // tileEntityInit0.java:693
+        add("tileEntityInit0.java:693", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(1600L).euPerTick(4096L),
                 new ItemStack[] {form("plateDouble", "Titanium", 4), gt("compact_electric_motor_hv", 1)},
                 new ItemStack[] {block("sealed_access_hatch", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 72)},
-                NO_FLUIDS);
-        // Circuits.java:86
-        add("Circuits.java:86", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(80L).euPerTick(16L),
-                new ItemStack[] {form("foil", "Bakelite", 4)},
-                new ItemStack[] {own("circuit_board_empty_t2", 1)},
-                new FluidStack[] {field("Glue", 288)},
                 NO_FLUIDS);
         // Fusion.java:112
         add("Fusion.java:112", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(200L).euPerTick(2048L),
@@ -1235,20 +1224,20 @@ public final class SourceRecipes {
                 new ItemStack[] {own("laser_target_bismuth", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // ResearchRecipes.java:140
-        add("ResearchRecipes.java:140", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:165
+        add("ResearchRecipes.java:165", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_carbondioxide", 1)},
                 new FluidStack[] {field("CarbonDioxide", 1000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:598
-        add("tileEntityInit0.java:598", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
+        // tileEntityInit0.java:599
+        add("tileEntityInit0.java:599", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
                 new ItemStack[] {circuit(7, 1), form("ingotDouble", "VanadiumSteel", 6)},
                 new ItemStack[] {block("enhanced_frame", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // tileEntityInit0.java:599
-        add("tileEntityInit0.java:599", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
+        // tileEntityInit0.java:600
+        add("tileEntityInit0.java:600", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(800L).euPerTick(200L),
                 new ItemStack[] {circuit(7, 1), form("plateDouble", "StainlessSteel", 4)},
                 new ItemStack[] {block("chemical_reactor_pipe", 1)},
                 NO_FLUIDS,
@@ -1849,28 +1838,12 @@ public final class SourceRecipes {
                 null,
                 null,
                 new int[] {2});
-        // Plastic.java:69
-        add("Plastic.java:69", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1100L).euPerTick(110L),
-                NO_ITEMS,
-                new ItemStack[] {form("dust", "HardPlastic", 2)},
-                new FluidStack[] {field("GenLiquid_SolutionBPASodium", 1000), field("GenGas_Phosgene", 200), field("GenLiquid_Dichloromethane", 200)},
-                NO_FLUIDS);
         // Plastic.java:71
         add("Plastic.java:71", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1200L).euPerTick(142L),
                 new ItemStack[] {form("dust", "Zinc", 1)},
                 new ItemStack[] {form("dust", "ZincChloride", 3)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 1600), field("GenLiquid_Chloroform", 400)},
                 new FluidStack[] {field("GenGas_Tetrafluoroethylene", 400), field("GenGas_HydrochloricAcid", 2000)});
-        // Plastic.java:85
-        add("Plastic.java:85", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1200L).euPerTick(180L),
-                new ItemStack[] {form("dust", "SodiumHydroxide", 1)},
-                new ItemStack[] {form("dust", "Bakelite", 8)},
-                new FluidStack[] {field("GenLiquid_Phenol", 1000), field("GenGas_Formaldehyde", 1000)},
-                NO_FLUIDS,
-                0L,
-                null,
-                new int[] {0},
-                null);
         // Plastic.java:87
         add("Plastic.java:87", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1000L).euPerTick(210L),
                 new ItemStack[] {form("dust", "Magnesium", 1)},
@@ -1969,12 +1942,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dust", "Naphthalenol", 1)},
                 new FluidStack[] {field("GenGas_Chlorine", 200), field("Water", 200)},
                 new FluidStack[] {field("GenGas_HydrochloricAcid", 200)});
-        // ComputerBuilding.java:72
-        add("ComputerBuilding.java:72", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(90L).euPerTick(160L),
-                new ItemStack[] {form("dust", "Bakelite", 8), form("dust", "DiazoNaphthol", 8)},
-                NO_ITEMS,
-                new FluidStack[] {field("GenLiquid_PGMEA", 1000)},
-                new FluidStack[] {field("GenLiquid_DNQPhotoresist", 1000)});
         // ComputerBuilding.java:74
         add("ComputerBuilding.java:74", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(120L).euPerTick(240L),
                 new ItemStack[] {form("dust", "Palladium", 1)},
@@ -2010,7 +1977,7 @@ public final class SourceRecipes {
         // Fusion.java:100
         add("Fusion.java:100", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {own("naquadria_precursor", 1), own("quantum_control_element", 1)},
-                new ItemStack[] {form("dustTiny", "Naquadria", 1)},
+                new ItemStack[] {form("dust", "Naquadria", 1)},
                 new FluidStack[] {field("Helium", 4000)},
                 NO_FLUIDS);
         // OilProcessing.java:99
@@ -2191,16 +2158,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dust", "AmmoniumHexachloroiridate", 7)},
                 new FluidStack[] {field("GenLiquid_IridiumPlatinumGroupSolution", 1000), field("GenGas_Chlorine", 2000)},
                 new FluidStack[] {field("GenLiquid_SulfuricAcid", 1000)});
-        // Chemistry.java:43
-        add("Chemistry.java:43", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(20L).euPerTick(32L),
-                new ItemStack[] {form("dust", "Carbon", 1)},
-                new ItemStack[] {form("dustTiny", "Sugar", 1)},
-                new FluidStack[] {field("Vinegar_Rice", 100)},
-                new FluidStack[] {field("GenLiquid_GlacialAceticAcid", 30), field("Water", 60)},
-                0L,
-                null,
-                new int[] {0},
-                null);
         // Chemistry.java:44
         add("Chemistry.java:44", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(20L).euPerTick(32L),
                 new ItemStack[] {form("dust", "Carbon", 1)},
@@ -2300,12 +2257,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dust", "Zinc", 1)},
                 new ItemStack[] {form("dust", "ZincOxide", 1)},
                 new FluidStack[] {field("Oxygen", 1000)},
-                NO_FLUIDS);
-        // Plastic.java:52
-        add("Plastic.java:52", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(110L).euPerTick(100L),
-                new ItemStack[] {form("dust", "DiphenylCarbonate", 1), form("dust", "BPA", 1)},
-                new ItemStack[] {form("dust", "HardPlastic", 2)},
-                NO_FLUIDS,
                 NO_FLUIDS);
         // Plastic.java:53
         add("Plastic.java:53", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(82L).euPerTick(64L),
@@ -2493,26 +2444,6 @@ public final class SourceRecipes {
                 NO_ITEMS,
                 new FluidStack[] {field("GenLiquid_Butanol", 3000)},
                 new FluidStack[] {field("GenLiquid_TributylPhosphate", 1000), field("Water", 1000)});
-        // OreProcessing.java:106
-        add("OreProcessing.java:106", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(600L).euPerTick(120L),
-                new ItemStack[] {form("ingot", "Butter", 2)},
-                new ItemStack[] {form("dust", "OleicAcid", 3)},
-                new FluidStack[] {field("GenGas_HydrochloricAcid", 1)},
-                new FluidStack[] {field("GenLiquid_Glycerol", 1000)},
-                0L,
-                null,
-                null,
-                new int[] {0});
-        // OreProcessing.java:107
-        add("OreProcessing.java:107", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(600L).euPerTick(120L),
-                new ItemStack[] {form("ingot", "Butter", 2)},
-                new ItemStack[] {form("dust", "OleicAcid", 3)},
-                new FluidStack[] {field("GenLiquid_SulfuricAcid", 1)},
-                new FluidStack[] {field("GenLiquid_Glycerol", 1000)},
-                0L,
-                null,
-                null,
-                new int[] {0});
         // PlatinumGroupProcess.java:32
         add("PlatinumGroupProcess.java:32", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(120L).euPerTick(212L),
                 NO_ITEMS,
@@ -2794,7 +2725,7 @@ public final class SourceRecipes {
     private static void eDA() {
         // ComputerBuilding.java:115
         add("ComputerBuilding.java:115", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), own("tech_research_data40", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), own("tech_research_data40", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t8", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2804,7 +2735,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:88
         add("ComputerBuilding.java:88", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(3600L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t1", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2814,7 +2745,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:93
         add("ComputerBuilding.java:93", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(7200L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t2", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2824,7 +2755,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:98
         add("ComputerBuilding.java:98", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(14400L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t3", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2834,7 +2765,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:102
         add("ComputerBuilding.java:102", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t4", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2844,7 +2775,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:106
         add("ComputerBuilding.java:106", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t5", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2854,7 +2785,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:109
         add("ComputerBuilding.java:109", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t6", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2864,7 +2795,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:112
         add("ComputerBuilding.java:112", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("co2_laser_mv", 1), gt("electric_dynamo_mv", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("cpu_photomask_t7", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2874,7 +2805,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:89
         add("ComputerBuilding.java:89", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(1800L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("circuit_part_good", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("circuit_part_good", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("circuit_part_photomask_t3", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2884,7 +2815,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:90
         add("ComputerBuilding.java:90", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(2700L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t1", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2894,7 +2825,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:91
         add("ComputerBuilding.java:91", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(1800L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), form("dust", "Silicon", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), form("dust", "Silicon", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("diode_photomask_t1", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2904,7 +2835,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:94
         add("ComputerBuilding.java:94", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(3600L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("circuit_part_good", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("circuit_part_good", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("circuit_part_photomask_t4", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2914,7 +2845,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:95
         add("ComputerBuilding.java:95", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(5400L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t2", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2924,7 +2855,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:96
         add("ComputerBuilding.java:96", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(3600L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), own("silicon_boule_pure", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), own("silicon_boule_pure", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("diode_photomask_t2", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2934,7 +2865,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:99
         add("ComputerBuilding.java:99", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(7200L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("circuit_part_good", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("circuit_part_good", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("circuit_part_photomask_t5", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2944,7 +2875,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:100
         add("ComputerBuilding.java:100", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(10800L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t3", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2954,7 +2885,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:103
         add("ComputerBuilding.java:103", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(14400L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("circuit_part_good", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("circuit_part_good", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("circuit_part_photomask_t6", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2964,7 +2895,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:104
         add("ComputerBuilding.java:104", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t4", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2974,7 +2905,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:107
         add("ComputerBuilding.java:107", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t5", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2984,7 +2915,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:110
         add("ComputerBuilding.java:110", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t6", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2994,7 +2925,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:113
         add("ComputerBuilding.java:113", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t7", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -3004,7 +2935,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:116
         add("ComputerBuilding.java:116", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t8", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -3014,7 +2945,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:118
         add("ComputerBuilding.java:118", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(28800L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data40", 1), form("wireFine", "Platinum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data40", 1), form("wireFine", "Platinum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("inter_layer_photomask_t1", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -3024,7 +2955,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:119
         add("ComputerBuilding.java:119", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v4", 1), own("tech_research_data43", 1), form("wireFine", "Platinum", 1), form("paneGlass", "Black", 1)},
+                new ItemStack[] {own("computer_gt3699_v4", 1), own("tech_research_data43", 1), form("wireFine", "Platinum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("inter_layer_photomask_t2", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -3623,18 +3554,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dustSmall", "OilScarp", 1)},
                 new FluidStack[] {field("GenLiquid_InitalBottomOil", 400)},
                 new FluidStack[] {field("Diesel", 120), field("Kerosine", 200), field("GenLiquid_Naphtha", 80), field("Petrol", 320), field("GenGas_OilGas", 100)});
-        // OilProcessing.java:80
-        add("OilProcessing.java:80", RecipeMaps.DISTILL, RecipeTiming.ticks(16L).euPerTick(64L),
-                NO_ITEMS,
-                NO_ITEMS,
-                new FluidStack[] {field("Biomass", 80)},
-                new FluidStack[] {field("Reikanol", 20), field("GenLiquid_Glycerol", 20), field("Methane", 4), field("DistW", 50)});
-        // OilProcessing.java:83
-        add("OilProcessing.java:83", RecipeMaps.DISTILL, RecipeTiming.ticks(16L).euPerTick(64L),
-                NO_ITEMS,
-                NO_ITEMS,
-                new FluidStack[] {field("BiomassIC2", 80)},
-                new FluidStack[] {field("Reikanol", 20), field("GenLiquid_Glycerol", 20), field("Methane", 4), field("DistW", 50)});
         // OilProcessing.java:84
         add("OilProcessing.java:84", RecipeMaps.DISTILL, RecipeTiming.ticks(64L).euPerTick(64L),
                 NO_ITEMS,
@@ -4137,8 +4056,8 @@ public final class SourceRecipes {
                 new ItemStack[] {own("engine_crank_shaft9", 1), form("dust", "Trinaquadalloy", 1)},
                 new FluidStack[] {field("DistW", 1000)},
                 NO_FLUIDS);
-        // QuantumEntry.java:66
-        add("QuantumEntry.java:66", RecipeMaps.CNC, RecipeTiming.ticks(1600L).euPerTick(8192L),
+        // QuantumEntry.java:73
+        add("QuantumEntry.java:73", RecipeMaps.CNC, RecipeTiming.ticks(1600L).euPerTick(8192L),
                 new ItemStack[] {form("plate", "MirrorGold", 4), block("quantum_stabilization_substrate", 1)},
                 new ItemStack[] {block("quantum_coherence_casing_iridium", 1)},
                 new FluidStack[] {field("DistW", 1000)},
@@ -4209,32 +4128,32 @@ public final class SourceRecipes {
                 new ItemStack[] {form("bladeLargeTurbine", "OsmiumElemental", 1), form("dust", "OsmiumElemental", 2)},
                 new FluidStack[] {field("DistW", 2000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:590
-        add("tileEntityInit0.java:590", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
+        // tileEntityInit0.java:591
+        add("tileEntityInit0.java:591", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), gt("tank_wall", 1)},
                 new ItemStack[] {block("stainless_turbine_shell", 1)},
                 new FluidStack[] {field("DistW", 2000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:591
-        add("tileEntityInit0.java:591", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
+        // tileEntityInit0.java:592
+        add("tileEntityInit0.java:592", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), gt("titanium_wall", 1)},
                 new ItemStack[] {block("titanium_turbine_shell", 1)},
                 new FluidStack[] {field("DistW", 2000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:592
-        add("tileEntityInit0.java:592", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
+        // tileEntityInit0.java:593
+        add("tileEntityInit0.java:593", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), gt("tungstensteel_wall", 1)},
                 new ItemStack[] {block("tungstensteel_turbine_shell", 1)},
                 new FluidStack[] {field("DistW", 2000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:593
-        add("tileEntityInit0.java:593", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
+        // tileEntityInit0.java:594
+        add("tileEntityInit0.java:594", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), gt("adamantium_wall", 1)},
                 new ItemStack[] {block("adamantium_turbine_shell", 1)},
                 new FluidStack[] {field("DistW", 2000)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:610
-        add("tileEntityInit0.java:610", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
+        // tileEntityInit0.java:611
+        add("tileEntityInit0.java:611", RecipeMaps.CNC, RecipeTiming.ticks(8000L).euPerTick(200L),
                 new ItemStack[] {circuit(0, 1), block("trinaquadalloy_wall", 1)},
                 new ItemStack[] {block("trinaquadalloy_turbine_shell", 1)},
                 new FluidStack[] {field("DistW", 2000)},
@@ -4774,16 +4693,6 @@ public final class SourceRecipes {
                 null,
                 new int[] {0},
                 null);
-        // CatalyticChemistry.java:68
-        add("CatalyticChemistry.java:68", RecipeMaps.CATALYTIC_REACTOR, RecipeTiming.ticks(500L).euPerTick(1536L),
-                new ItemStack[] {own("platinum_palladium_catalyst_cluster", 1)},
-                new ItemStack[] {form("dust", "HardPlastic", 3)},
-                new FluidStack[] {field("GenLiquid_Benzene", 1000), field("GenGas_Phosgene", 750), field("Oxygen", 1000)},
-                new FluidStack[] {field("Hydrogen", 240)},
-                0L,
-                null,
-                new int[] {0},
-                null);
         // CatalyticChemistry.java:79
         add("CatalyticChemistry.java:79", RecipeMaps.CATALYTIC_REACTOR, RecipeTiming.ticks(300L).euPerTick(512L),
                 new ItemStack[] {form("dustTiny", "Platinum", 4), form("dustTiny", "Palladium", 4), form("dust", "Carbon", 4), form("dust", "Alumina", 2)},
@@ -4901,14 +4810,14 @@ public final class SourceRecipes {
     }
 
     private static void mirrorGoldSynthesis() {
-        // QuantumEntry.java:47
-        add("QuantumEntry.java:47", RecipeMaps.MIRROR_GOLD_SYNTHESIS, RecipeTiming.ticks(4800L).euPerTick(8192L),
+        // QuantumEntry.java:54
+        add("QuantumEntry.java:54", RecipeMaps.MIRROR_GOLD_SYNTHESIS, RecipeTiming.ticks(4800L).euPerTick(8192L),
                 new ItemStack[] {form("dustAbsolutelyPure", "intellite", 8), form("dustAbsolutelyPure", "Naquadria", 4), form("dustAbsolutelyPure", "Platinum", 4), form("nugget", "intellite", 16), form("ingot", "MirrorGold", 1)},
                 new ItemStack[] {form("plate", "MirrorGold", 2)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // QuantumEntry.java:38
-        add("QuantumEntry.java:38", RecipeMaps.MIRROR_GOLD_SYNTHESIS, RecipeTiming.ticks(2400L).euPerTick(8192L),
+        // QuantumEntry.java:45
+        add("QuantumEntry.java:45", RecipeMaps.MIRROR_GOLD_SYNTHESIS, RecipeTiming.ticks(2400L).euPerTick(8192L),
                 new ItemStack[] {form("ingot", "MirrorGold", 1), form("dustAnalyticalPure", "intellite", 2), form("dustAnalyticalPure", "Naquadria", 2), form("nugget", "intellite", 4)},
                 new ItemStack[] {form("ingot", "MirrorGold", 2)},
                 NO_FLUIDS,
@@ -4916,8 +4825,8 @@ public final class SourceRecipes {
     }
 
     private static void mirrorGoldQuantumization() {
-        // QuantumEntry.java:89
-        add("QuantumEntry.java:89", RecipeMaps.MIRROR_GOLD_QUANTUMIZATION, RecipeTiming.ticks(2400L).euPerTick(16384L),
+        // QuantumEntry.java:96
+        add("QuantumEntry.java:96", RecipeMaps.MIRROR_GOLD_QUANTUMIZATION, RecipeTiming.ticks(2400L).euPerTick(16384L),
                 new ItemStack[] {form("plate", "MirrorGold", 1), form("dustAbsolutelyPure", "intellite", 8), form("dustAbsolutelyPure", "Naquadria", 4), gt("compact_signal_emitter_luv", 2), gt("circuit_ultimate", 1)},
                 new ItemStack[] {block("quantum_gold_drive_module", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
@@ -4958,9 +4867,9 @@ public final class SourceRecipes {
                 NO_FLUIDS);
     }
 
-    private static void quantumGoldSynthesis() {
-        // QuantumEntry.java:107
-        add("QuantumEntry.java:107", RecipeMaps.QUANTUM_GOLD, RecipeTiming.ticks(4800L).euPerTick(65536L),
+    private static void quantumSilverSynthesis() {
+        // QuantumEntry.java:114
+        add("QuantumEntry.java:114", RecipeMaps.QUANTUM_GOLD, RecipeTiming.ticks(4800L).euPerTick(65536L),
                 new ItemStack[] {form("plate", "MirrorGold", 1), form("dustTiny", "Naquadria", 8), form("nugget", "intellite", 16), form("dustAbsolutelyPure", "intellite", 8)},
                 new ItemStack[] {form("ingot", "QuantumGold", 1)},
                 NO_FLUIDS,
@@ -4992,8 +4901,8 @@ public final class SourceRecipes {
     }
 
     private static void researchAssembler() {
-        // tileEntityInit0.java:680
-        add("tileEntityInit0.java:680", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:681
+        add("tileEntityInit0.java:681", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {gt("casing_machine_double_naquadria", 1), form("plate", "MirrorGold", 4), form("dustAbsolutelyPure", "intellite", 8), form("dustAbsolutelyPure", "Naquadria", 4), block("entanglement_channel_module", 4), block("quantum_readout_coil", 2), gt("compact_signal_emitter_luv", 4), gt("circuit_ultimate", 4)},
                 new ItemStack[] {block("wireless_battery_quantum", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
@@ -5010,44 +4919,44 @@ public final class SourceRecipes {
                 new ItemStack[] {block("fusion_tokamak_t1", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 4)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:529
-        add("tileEntityInit0.java:529", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:530
+        add("tileEntityInit0.java:530", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {form("plate", "MirrorGold", 2), gt("casing_machine_naquadria", 1), form("dustAbsolutelyPure", "intellite", 4), form("dustAbsolutelyPure", "Naquadria", 4), form("dustAnalyticalPure", "Platinum", 4), gt("compact_signal_emitter_luv", 4), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("quantum_gold_chamber", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:541
-        add("tileEntityInit0.java:541", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:542
+        add("tileEntityInit0.java:542", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {block("ai_routing_matrix", 1), block("ai_compute_frame", 4), block("ai_memory_bank", 4), own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "Silicon", 1), form("plate", "PEEK", 1), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("ai_flow_control", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:542
-        add("tileEntityInit0.java:542", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:543
+        add("tileEntityInit0.java:543", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {block("ai_packing_planner", 1), block("ai_compute_frame", 4), block("ai_memory_bank", 4), own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "Silicon", 1), form("plate", "PEEK", 1), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("ai_fill_planning", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:543
-        add("tileEntityInit0.java:543", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:544
+        add("tileEntityInit0.java:544", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {block("ai_recognition_matrix", 1), block("ai_compute_frame", 4), block("ai_memory_bank", 4), own("computer_gt3699_v4", 1), form("dustAnalyticalPure", "Silicon", 1), form("plate", "PEEK", 1), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("ai_pattern_recognition", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:678
-        add("tileEntityInit0.java:678", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
+        // tileEntityInit0.java:679
+        add("tileEntityInit0.java:679", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(1200L).euPerTick(8192L),
                 new ItemStack[] {gt("casing_machine_double_tungstensteel", 1), block("magnetic_conductor", 8), form("dustAnalyticalPure", "Copper", 16), form("dustAnalyticalPure", "Silver", 8), form("plate", "PEEK", 8), form("wireFine", "Graphene", 32), gt("circuit_master", 2)},
                 new ItemStack[] {block("wireless_battery_inductive", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:683
-        add("tileEntityInit0.java:683", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:684
+        add("tileEntityInit0.java:684", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {form("plate", "QuantumGold", 4), form("dustAbsolutelyPure", "intellite", 4), form("dustAbsolutelyPure", "Naquadria", 4), block("quantum_readout_coil", 2), gt("compact_signal_emitter_luv", 4), gt("circuit_ultimate", 2), gt("casing_machine_trinaquadalloy", 1)},
                 new ItemStack[] {block("quantum_observation_tower", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
                 NO_FLUIDS);
-        // tileEntityInit0.java:528
-        add("tileEntityInit0.java:528", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
+        // tileEntityInit0.java:529
+        add("tileEntityInit0.java:529", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(2400L).euPerTick(32768L),
                 new ItemStack[] {form("plate", "MirrorGold", 2), gt("casing_machine_naquadria", 1), form("dustAbsolutelyPure", "intellite", 4), gt("compact_signal_emitter_luv", 4), gt("circuit_ultimate", 2)},
                 new ItemStack[] {block("mirror_gold_quantumization", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 18)},
@@ -5130,44 +5039,44 @@ public final class SourceRecipes {
                 new ItemStack[] {gt("circuit_part_basic", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
-        // ResearchRecipes.java:133
-        add("ResearchRecipes.java:133", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:158
+        add("ResearchRecipes.java:158", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_helium", 1)},
                 new FluidStack[] {field("Helium", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:134
-        add("ResearchRecipes.java:134", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:159
+        add("ResearchRecipes.java:159", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_neon", 1)},
                 new FluidStack[] {field("Neon", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:135
-        add("ResearchRecipes.java:135", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:160
+        add("ResearchRecipes.java:160", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_argon", 1)},
                 new FluidStack[] {field("Argon", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:136
-        add("ResearchRecipes.java:136", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:161
+        add("ResearchRecipes.java:161", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_krypton", 1)},
                 new FluidStack[] {field("GenGas_Krypton", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:137
-        add("ResearchRecipes.java:137", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:162
+        add("ResearchRecipes.java:162", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_xenon", 1)},
                 new FluidStack[] {field("GenGas_Xenon", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:138
-        add("ResearchRecipes.java:138", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:163
+        add("ResearchRecipes.java:163", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_heliumneon", 1)},
                 new FluidStack[] {field("GenGas_HeliumNeon", 1000)},
                 NO_FLUIDS);
-        // ResearchRecipes.java:139
-        add("ResearchRecipes.java:139", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
+        // ResearchRecipes.java:164
+        add("ResearchRecipes.java:164", RecipeMaps.RESEARCH_ASSEMBLER, RecipeTiming.ticks(128L).euPerTick(16L),
                 new ItemStack[] {gt("laser_emitter_emptygas", 1)},
                 new ItemStack[] {gt("laser_emitter_carbonmonoxide", 1)},
                 new FluidStack[] {field("GenGas_CarbonMonoxide", 1000)},
@@ -5227,6 +5136,7 @@ public final class SourceRecipes {
 
     private static ItemStack form(String prefix, String material, int count) {
         if ("paneGlass".equals(prefix) && "Black".equals(material)) return new ItemStack(Items.BLACK_STAINED_GLASS_PANE, count);
+        if ("paneGlass".equals(prefix) && "DyeBlack".equals(material)) return new ItemStack(Items.BLACK_STAINED_GLASS_PANE, count);
         if ("plate".equals(prefix) && "Glass".equals(material)) return new ItemStack(Items.GLASS, count);
         if ("plate".equals(prefix) && "Paper".equals(material)) return new ItemStack(Items.PAPER, count);
         ItemStack stack = AddonItems.stack(prefix, material, count);

@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
- * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 6404ab6979de9fce832ce0c41171000decf00e69
- * GT6CE: ef990f92d46ffd922b51f6a5ce34408226cb7d2f
+ * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
+ * GT6CE: fb2465851fc6ea3d375b6f9968c4aa52927ec3f6
  * Generate from repository root: python tools/generate_items.py
  * Adaptations: none in this file.
  */
@@ -419,6 +419,7 @@ public final class KtfruItems {
             "under_clocked_elite_computer",
             "under_clocked_master_computer",
             "under_clocked_ultimate_computer",
+            "industry_control_computer",
             "wireless_compute_node_normal_t1",
             "wireless_compute_node_normal_t2",
             "wireless_compute_node_normal_t3",

@@ -1,4 +1,4 @@
-"""Classify kTFRUAddon 6404ab69 rows for the ten single-block recipe maps.
+"""Classify kTFRUAddon 46c0949 rows for the ten single-block recipe maps.
 
 Writes SourceRecipes.java for rows whose inputs and outputs resolve
 through AddonItems and AddonFluids. Prints the skip ledger used by card 06.
@@ -21,6 +21,7 @@ SOURCE = paths.UPSTREAM / "src" / "main" / "java" / "cn" / "kuzuanpa" / "ktfruad
 GT = paths.GT6_ROOT
 OUT_JAVA = ROOT / "src" / "main" / "java" / "com" / "lombinaxmasson" / "gt6ktfruaddon" / "generated" / "SourceRecipes.java"
 REPORT = ROOT / "build" / "source-recipe-report.txt"
+NEGATIVE_EU = []
 RUNTIME_JAR = paths.RUNTIME_JAR
 
 MAPS = (
@@ -48,7 +49,7 @@ MAPS = (
     "MirrorGoldQuantumization",
     "CosmicRadiationResearch",
     "MicrogravityCrystalGrowth",
-    "QuantumGoldSynthesis",
+    "QuantumSilverSynthesis",
     "QuantumObservation",
     "QuantumCommunication",
     "ResearchAssembler",
@@ -79,7 +80,7 @@ MAP_FIELD = {
     "MirrorGoldQuantumization": "RecipeMaps.MIRROR_GOLD_QUANTUMIZATION",
     "CosmicRadiationResearch": "RecipeMaps.COSMIC_RADIATION",
     "MicrogravityCrystalGrowth": "RecipeMaps.MICROGRAVITY_CRYSTAL",
-    "QuantumGoldSynthesis": "RecipeMaps.QUANTUM_GOLD",
+    "QuantumSilverSynthesis": "RecipeMaps.QUANTUM_GOLD",
     "QuantumObservation": "RecipeMaps.QUANTUM_OBSERVATION",
     "QuantumCommunication": "RecipeMaps.QUANTUM_COMMUNICATION",
     "ResearchAssembler": "RecipeMaps.RESEARCH_ASSEMBLER",
@@ -111,7 +112,7 @@ SLOTS = {
     "MirrorGoldQuantumization": (5, 5, 0, 2, 2, 0, 1),
     "CosmicRadiationResearch": (1, 3, 0, 0, 0, 0, 1),
     "MicrogravityCrystalGrowth": (1, 1, 0, 2, 0, 0, 1),
-    "QuantumGoldSynthesis": (4, 4, 0, 2, 2, 0, 1),
+    "QuantumSilverSynthesis": (4, 4, 0, 2, 2, 0, 1),
     "QuantumObservation": (4, 4, 0, 2, 2, 0, 1),
     "QuantumCommunication": (1, 1, 0, 0, 0, 0, 1),
     "ResearchAssembler": (9, 6, 0, 3, 3, 0, 1),
@@ -555,15 +556,19 @@ def unwrap(text: str) -> str:
     return text[open_at + 1:-1]
 
 
-def eval_raw(expr: str, allow_zero: bool = False) -> int:
-    """Java long arithmetic. ``U`` is one material unit; ``U10`` is ``U/10``; a bare ``10`` is ten raw units."""
+def eval_number(expr: str) -> int:
+    """Signed Java long arithmetic. ``U`` is one material unit; ``U10`` is ``U/10``."""
     expr = expr.strip().replace("CS.", "")
     expr = re.sub(r"\bU(\d+)\b", lambda match: str(U // int(match.group(1))), expr)
     expr = re.sub(r"\bU\b", str(U), expr)
     expr = re.sub(r"\b(\d+)[Ll]\b", r"\1", expr)
     if not re.fullmatch(r"[0-9+\-*/().\s]+", expr):
         raise Skip(f"数量表达式 {expr}")
-    value = _eval_long(ast.parse(expr, mode="eval").body)
+    return _eval_long(ast.parse(expr, mode="eval").body)
+
+
+def eval_raw(expr: str, allow_zero: bool = False) -> int:
+    value = eval_number(expr)
     if value < 0 or (value == 0 and not allow_zero):
         raise Skip("催化剂数量 0")
     return value
@@ -666,8 +671,20 @@ def snake(name: str) -> str:
     return text.lower()
 
 
-def load_runtime_items() -> set[str]:
-    """Item model ids in the development jar; every gt6ce stack must be one of these."""
+def load_gt6_items() -> set[str]:
+    """Registered gt6ce block and item ids; dynamically registered items have no model file."""
+    models = GT / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "models" / "item"
+    items = {path.stem for path in models.glob("*.json")} if models.is_dir() else set()
+    lang = GT / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "lang" / "en_us.json"
+    if lang.is_file():
+        keys = json.loads(lang.read_text(encoding="utf-8"))
+        items |= {
+            match.group(1)
+            for key in keys
+            if (match := re.fullmatch(r"(?:block|item)\.gt6ce\.(.+)", key))
+        }
+    if items:
+        return items
     with zipfile.ZipFile(RUNTIME_JAR) as jar:
         return {
             Path(name).stem
@@ -700,7 +717,7 @@ def load_materials():
     names = {}
     kinds = {}
     ids = {}
-    generated = GT / "core" / "src" / "main" / "java" / "com" / "gregtech" / "gregtech" / "content" / "material" / "generated"
+    generated = GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "material" / "generated"
     factory = re.compile(
         r"public static final GTMaterial\s+(\w+)\s*=\s*(\w+)\(\s*(\d+)\s*,\s*\"([^\"]+)\""
     )
@@ -712,7 +729,7 @@ def load_materials():
             kinds[registry] = kind
             ids[registry] = material_id
     symbols = dict(names)
-    gt6 = (GT / "core" / "src" / "main" / "java" / "com" / "gregtech" / "gregtech" / "data" / "generated" / "GT6Materials.java").read_text(encoding="utf-8")
+    gt6 = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "generated" / "GT6Materials.java").read_text(encoding="utf-8")
     for match in re.finditer(
         r"public static final GTMaterial\s+(\w+)\s*=\s*[\w.]+\.(\w+)\s*;", gt6
     ):
@@ -724,7 +741,7 @@ def load_materials():
         if target in names:
             symbols[alias] = names[target]
     forms = {}
-    forms_text = (GT / "core" / "src" / "main" / "java" / "com" / "gregtech" / "gregtech" / "data" / "generated" / "MaterialForms.java").read_text(encoding="utf-8")
+    forms_text = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "generated" / "MaterialForms.java").read_text(encoding="utf-8")
     for match in re.finditer(r"\"(\d+)\|([A-Z0-9_,]+)\"", forms_text):
         forms[match.group(1)] = set(match.group(2).split(","))
     props = {}
@@ -759,7 +776,7 @@ def load_materials():
 
 
 def load_fluids():
-    text = (GT / "core" / "src" / "main" / "java" / "com" / "gregtech" / "gregtech" / "data" / "FluidCatalog.java").read_text(encoding="utf-8")
+    text = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "FluidCatalog.java").read_text(encoding="utf-8")
     fields = {}
     by_registry = {}
     for match in re.finditer(r"fluid\(\s*\"([^\"]+)\"\s*,\s*\"([^\"]+)\"", text):
@@ -770,7 +787,7 @@ def load_fluids():
 
 
 def load_prefixes():
-    text = (GT / "core" / "src" / "main" / "java" / "com" / "gregtech" / "gregtech" / "data" / "MaterialPrefixes.java").read_text(encoding="utf-8")
+    text = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "MaterialPrefixes.java").read_text(encoding="utf-8")
     items = set(re.findall(r'register\("([A-Za-z0-9_]+)"\)', text))
     blocks = set(re.findall(r'registerBlock\(block\("([A-Za-z0-9_]+)"\)', text))
     return items, blocks
@@ -812,7 +829,7 @@ class World:
         self.item_prefixes, self.block_prefixes = load_prefixes()
         self.addon = load_addon()
         self.own_items = json.loads((ROOT / "tools" / "own_items.json").read_text(encoding="utf-8"))
-        self.gt_items = load_runtime_items()
+        self.gt_items = load_gt6_items()
         self.gt_electric = load_gt_electric_ids(self.symbols)
 
     def material_name(self, expr: str) -> str:
@@ -837,7 +854,11 @@ class World:
             return self.symbols[symbol]
         listed = re.fullmatch(r"matList\.(\w+)\.(?:mat|get\(\))", expr)
         if listed:
-            name = {"Ij": "intellite", "Zincoxide": "ZincOxide"}.get(listed.group(1), listed.group(1))
+            name = {
+                "Ij": "intellite",
+                "Zincoxide": "ZincOxide",
+                "QuantumSilver": "QuantumGold",
+            }.get(listed.group(1), listed.group(1))
             if name not in self.addon:
                 raise Skip(f"未移植材料 {name}")
             return name
@@ -1240,7 +1261,7 @@ def classify_arg(expr: str):
     if bare.startswith("new long[") or bare.startswith("long["):
         return ("chances", bare)
     if re.fullmatch(r"[0-9+\-*/().\s]+", bare):
-        return ("num", eval_int(bare))
+        return ("num", eval_number(bare))
     if any(token in bare for token in (".gas(", ".liquid(", ".fluid(", ".make(", "FL.", "flList.")):
         return ("fluids", [bare])
     return ("items", [bare])
@@ -1562,6 +1583,9 @@ def parse_call(world: World, file_name: str, line: int, map_name: str, arity: st
         raise Skip("电压或时间不是常数")
     eu = classified[index][1]
     duration = classified[index + 1][1]
+    if eu < 0:
+        NEGATIVE_EU.append((Path(file_name).name, line, map_name, eu))
+        eu = -eu
     rest = classified[index + 2:]
     raw_chances = None
     if rest and rest[0][0] == "num":
@@ -1770,9 +1794,9 @@ def emit(rows: list[dict]) -> str:
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import com.gregtech.gregtech.api.addon.platform.AddonFluids;
-import com.gregtech.gregtech.api.addon.platform.AddonItems;
-import com.gregtech.gregtech.api.addon.platform.AddonRecipes;
+import gregtech.api.addon.platform.AddonFluids;
+import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.platform.AddonRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
@@ -1787,7 +1811,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Source rows from kTFRUAddon {{@code 6404ab69}} whose inputs and outputs resolve
+ * Source rows from kTFRUAddon {{@code 46c0949}} whose inputs and outputs resolve
  * to items and fluids already in this build. Amounts follow gregapi
  * {{@code UT.Code.units}}: one material unit of gas or chemical liquid is 1000 mB,
  * one unit of molten metal is 144 mB, and {{@code FL.make}} stays millibuckets.
@@ -2012,6 +2036,9 @@ def main():
     lines.append(f"resolved {len(rows)}")
     for map_name in MAPS:
         lines.append(f"  {map_name}: {sum(1 for row in rows if row['map'] == map_name)}")
+    lines.append(f"negative eu rows {len(NEGATIVE_EU)} (energy output unsupported; absolute value kept as cost)")
+    for file_name, line, map_name, eu in NEGATIVE_EU:
+        lines.append(f"  {file_name}:{line} {map_name} {eu} -> {-eu} EU")
     lines.append("resolved rows")
     for row in rows:
         lines.append("  " + recipe_text(row))

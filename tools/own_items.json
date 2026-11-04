@@ -378,6 +378,7 @@
   "UnderClockedEliteComputer": "under_clocked_elite_computer",
   "UnderClockedMasterComputer": "under_clocked_master_computer",
   "UnderClockedUltimateComputer": "under_clocked_ultimate_computer",
+  "IndustryControlComputer": "industry_control_computer",
   "WirelessComputeNodeNormalT1": "wireless_compute_node_normal_t1",
   "WirelessComputeNodeNormalT2": "wireless_compute_node_normal_t2",
   "WirelessComputeNodeNormalT3": "wireless_compute_node_normal_t3",

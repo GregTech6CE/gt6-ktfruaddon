@@ -23,7 +23,7 @@ GT6CE 构建脚本和代码、资源生成脚本。生成脚本只通过 [`paths
 
 | 输入 | 环境变量 | 默认位置 | 需要它的脚本 |
 | --- | --- | --- | --- |
-| kTFRUAddon 检出，停在 `6404ab69` | `KTFRU_UPSTREAM` | `<仓库>/kTFRUAddon`（git 忽略） | 有效生成脚本与 `texture_provenance.py` |
+| kTFRUAddon 检出，停在 `46c0949` | `KTFRU_UPSTREAM` | `<仓库>/kTFRUAddon`（git 忽略） | 有效生成脚本与 `texture_provenance.py` |
 | GT6CE 源码，停在 `build-commit.txt` 的提交 | `GT6CE_SOURCE` | `<仓库>/.gt6ce-src` | `extract_machine_recipes.py`、`generate_structure_assets.py`、`port_block_textures.py`、`texture_provenance.py` |
 | 原版 GregTech 6（1.7.10）源码的本地副本 | `GT6_REF` | `<仓库上级>/gt6_source_code`，没有再找 `<GT6CE_SOURCE>/work/gt6-ref` | `extract_machine_recipes.py` |
 | GT6CE 运行包 jar | 无 | `libs/gt6ce/gt6ce-1.21.1-neoforge.jar` | `extract_machine_recipes.py` |
@@ -34,7 +34,7 @@ kTFRUAddon 检出：
 
 ```powershell
 git clone https://github.com/kuzuanpa/kTFRUAddon kTFRUAddon
-git -C kTFRUAddon checkout 6404ab6979de9fce832ce0c41171000decf00e69
+git -C kTFRUAddon checkout 46c094952164d919a3273816a68329fbcdf95320
 ```
 
 原版 GregTech 6 的本地副本只被 `extract_machine_recipes.py` 读一个文件：`<GT6_REF>/gregtech6/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java`，用来还原电线和电缆的数字 id。GT6CE 仓库里没有文档提到 `gt6-ref`，仓库里也没有这份副本，来源需要使用者自己提供。

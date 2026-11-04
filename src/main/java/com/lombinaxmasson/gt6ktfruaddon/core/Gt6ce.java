@@ -3,9 +3,10 @@ package com.lombinaxmasson.gt6ktfruaddon.core;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * GT6CE 1d1f69fbb registry naming conventions, not public SDK lookup contracts.
- * Layout parts use their declared names; display fluid items use fluid_item_ plus the fluid path.
- * Builder tools contain builder_wand; source blocks use fluid_spring_ plus the fluid path.
+ * GT6CE registry naming conventions, not public SDK lookup contracts.
+ * Layout parts use their declared names; display fluid items live in the fluid's own namespace,
+ * with fluid_item_ plus the fluid path. Builder tools contain builder_wand; source blocks use
+ * fluid_spring_ plus the fluid path.
  * Keep these compatibility assumptions here until the SDK provides dedicated lookups.
  */
 public final class Gt6ce {
@@ -23,7 +24,8 @@ public final class Gt6ce {
     }
 
     public static ResourceLocation fluidItem(ResourceLocation fluid) {
-        return id("fluid_item_" + fluid.getPath());
+        String namespace = "minecraft".equals(fluid.getNamespace()) ? NAMESPACE : fluid.getNamespace();
+        return ResourceLocation.fromNamespaceAndPath(namespace, "fluid_item_" + fluid.getPath());
     }
 
     public static boolean builderWand(ResourceLocation id) {
