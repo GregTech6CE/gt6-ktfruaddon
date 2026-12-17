@@ -103,6 +103,18 @@ public final class ResearchNetwork {
         return true;
     }
 
+    static long interference(Level level, BlockPos monitor) {
+        var entry = MONITORS.get(new DimPos(level.dimension().location().toString(), monitor), level.getGameTime());
+        return entry == null ? 0 : entry.interference;
+    }
+
+    static void addInterference(Level level, BlockPos monitor, int samples) {
+        var entry = MONITORS.get(new DimPos(level.dimension().location().toString(), monitor), level.getGameTime());
+        if (entry == null || samples <= 0) return;
+        entry.interference += samples;
+        entry.dirty = true;
+    }
+
     static void update(MachineBehaviorContext context) {
         String raw = context.state().getString("tree");
         if (raw.isEmpty()) {
@@ -116,6 +128,7 @@ public final class ResearchNetwork {
         if (entry == null) {
             entry = new MonitorEntry(parseSet(raw), context.state().getLong("points"),
                     context.state().getLong("analysis"));
+            entry.interference = context.state().getLong("interference");
             MONITORS.put(key, entry, now);
         } else {
             entry.unlocked.addAll(parseSet(raw));
@@ -124,6 +137,7 @@ public final class ResearchNetwork {
                 StateChanges.setString(context.state(), "tree", String.join(",", entry.unlocked));
                 StateChanges.setLong(context.state(), "points", entry.points);
                 StateChanges.setLong(context.state(), "analysis", entry.analysis);
+                StateChanges.setLong(context.state(), "interference", entry.interference);
                 entry.dirty = false;
             }
         }
@@ -154,6 +168,7 @@ public final class ResearchNetwork {
         final Set<String> unlocked;
         long points;
         long analysis;
+        long interference;
         boolean dirty;
 
         MonitorEntry(Set<String> unlocked, long points, long analysis) {

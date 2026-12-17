@@ -9,6 +9,8 @@ import gregtech.api.addon.platform.MachineBehavior;
 import gregtech.api.multiblock.StructureLayout;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +18,9 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -44,6 +48,13 @@ public final class MachineBlock extends Block implements EntityBlock {
     private final StructureLayout layout;
     private final Supplier<MachineBehavior> factory;
     private BlockEntityType<MachineEntity> type;
+
+    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> text, TooltipFlag flag) {
+        if (layout == null) return;
+        String prefix = "gt6ktfruaddon.structure." + spec.casing().id() + ".";
+        for (int line = 1; Language.getInstance().has(prefix + line); line++)
+            text.add(Component.translatable(prefix + line));
+    }
 
     public MachineBlock(MachineSpec spec, StructureLayout layout, Supplier<MachineBehavior> factory) {
         super(Properties.of().mapColor(MapColor.METAL).strength(5).requiresCorrectToolForDrops());
@@ -149,6 +160,10 @@ public final class MachineBlock extends Block implements EntityBlock {
 
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        return List.of(new ItemStack(this));
+        var item = new ItemStack(this);
+        if (spec.hasBulkStorage() && params.getOptionalParameter(
+                net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY) instanceof MachineEntity machine)
+            machine.saveToItem(item, params.getLevel().registryAccess());
+        return List.of(item);
     }
 }

@@ -24,6 +24,12 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
     private final EnergyBuffer main;
     private final EnergyBuffer extra;
     private final EnergyOutput output;
+    final MachineMeter meter = new MachineMeter();
+
+    public java.util.Map<MachineMeter.Packet, Long> readings() {
+        return level == null ? java.util.Map.of() : meter.readings(level.getGameTime());
+    }
+
     private long offeredSize;
     private long offeredPackets;
 
@@ -109,7 +115,10 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
         if (isRemoved() || buffer == null || amount <= 0 || buffer.demand(size) == 0
                 || !behavior().acceptsEnergy(this, type, relative(side), size, amount)) return 0;
         long packets = buffer.receive(type, size, amount, execute);
-        if (execute && packets > 0) setChanged();
+        if (execute && packets > 0) {
+            meter.record(level.getGameTime(), false, type, size, packets);
+            setChanged();
+        }
         return packets;
     }
 
@@ -123,6 +132,7 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
         long sent = Math.min(amount, getEnergyOffered(type, side, size));
         if (execute && sent > 0) {
             offeredPackets -= sent;
+            meter.record(level.getGameTime(), true, type, size, sent);
             consumeMain(EnergyTransfer.requestUnits(size, sent));
         }
         return sent;
@@ -191,7 +201,9 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
             long request = Math.min(buffer.demand(size), source.getEnergyOffered(type, from, size));
             if (request <= 0 || !behavior().acceptsEnergy(this, type, relative(side), size, request)) continue;
             long received = source.doEnergyExtraction(type, from, size, request, true);
-            if (buffer.receive(type, size, Math.min(received, request), true) > 0) setChanged();
+            long accepted = buffer.receive(type, size, Math.min(received, request), true);
+            meter.record(level.getGameTime(), false, type, size, accepted);
+            if (accepted > 0) setChanged();
         }
     }
 
@@ -216,6 +228,7 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
                 || receiver == this) return 0;
         long sent = Math.clamp(receiver.doEnergyInjection(output.type(), side, size, packets, true), 0, packets);
         consumeMain(EnergyTransfer.requestUnits(size, sent));
+        meter.record(level.getGameTime(), true, output.type(), size, sent);
         return sent;
     }
 

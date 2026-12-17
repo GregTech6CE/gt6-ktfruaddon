@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "HMH",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:dust_storage",
+    "count": 1
+  }
+}

@@ -115,6 +115,7 @@ tasks.named('compileTestJava') { dependsOn checkGt6ceJars }
 dependencies {
     compileOnly "maven.modrinth:emi:${emi_version}"
     localRuntime "maven.modrinth:emi:${emi_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
     localRuntime "maven.modrinth:jade:${jade_version}"
 
     // The loader SDK and the common API are the GregTech compile dependencies. The full mod jar is

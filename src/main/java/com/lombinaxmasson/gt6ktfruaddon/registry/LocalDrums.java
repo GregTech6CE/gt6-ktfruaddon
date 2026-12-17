@@ -2,6 +2,8 @@ package com.lombinaxmasson.gt6ktfruaddon.registry;
 
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.GasDrum;
+import com.lombinaxmasson.gt6ktfruaddon.heat.ArtisanTank;
+import com.lombinaxmasson.gt6ktfruaddon.heat.CrucibleMachines;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -26,6 +28,13 @@ public final class LocalDrums {
             bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
                     Capabilities.FluidHandler.BLOCK, type.get(), (drum, side) -> drum.isRemoved() ? null : drum));
         }
+        CrucibleMachines.ARTISAN.forEach((id, material) -> {
+            var block = blocks.register(id, () -> new ArtisanTank(material));
+            items.register(id, () -> new ArtisanTank.Portable(block.get()));
+            var type = entities.register("be_" + id, () -> block.get().createType());
+            bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
+                    Capabilities.FluidHandler.BLOCK, type.get(), (tank, side) -> tank.handler()));
+        });
         blocks.register(bus);
         items.register(bus);
         entities.register(bus);

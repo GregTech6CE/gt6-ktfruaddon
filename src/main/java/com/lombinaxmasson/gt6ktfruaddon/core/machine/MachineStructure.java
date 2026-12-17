@@ -47,7 +47,7 @@ public final class MachineStructure implements StructureAccess {
     }
 
     private final MachineEntity owner;
-    private final StructureLayout layout;
+    private StructureLayout layout;
     private final Map<BlockPos, Claim> claimed = new HashMap<>();
     private List<StructureCell> cells = List.of();
     private Map<String, Integer> counts = Map.of();
@@ -59,7 +59,9 @@ public final class MachineStructure implements StructureAccess {
         this.layout = layout;
     }
 
-    public StructureLayout layout() { return layout; }
+    public StructureLayout layout() {
+        return owner.behavior() instanceof BulkStorage bulk ? bulk.selectedLayout() : layout;
+    }
 
     /** The scanner and the builder wand must resolve the same cell, including repeat layers. */
     public static BlockPos position(BlockPos origin, Direction front, LayoutCell cell, int up) {
@@ -88,6 +90,11 @@ public final class MachineStructure implements StructureAccess {
     }
 
     boolean check() {
+        StructureLayout selected = layout();
+        if (selected != layout) {
+            invalidate();
+            layout = selected;
+        }
         if (layout == null) return true;
         if (!available()) {
             invalidate();

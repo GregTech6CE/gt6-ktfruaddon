@@ -20,7 +20,7 @@ GT6CE 构建脚本和代码、资源生成脚本。生成脚本只通过 [`paths
 
 | 输入 | 环境变量 | 默认位置 | 需要它的脚本 |
 | --- | --- | --- | --- |
-| kTFRUAddon 检出，停在 `46c0949` | `KTFRU_UPSTREAM` | `<仓库>/kTFRUAddon`（git 忽略） | 有效生成脚本与 `texture_provenance.py` |
+| kTFRUAddon 检出，停在 `37c60c5` | `KTFRU_UPSTREAM` | `<仓库>/.ktfru-src`（如不存在则使用 `kTFRUAddon/`，均忽略） | 有效生成脚本与 `texture_provenance.py` |
 | GT6CE 源码，停在 `build-commit.txt` 的提交 | `GT6CE_SOURCE` | `<仓库>/.gt6ce-src` | `extract_machine_recipes.py`、`generate_structure_assets.py`、`port_block_textures.py`、`texture_provenance.py` |
 | 原版 GregTech 6（1.7.10）源码的本地副本 | `GT6_REF` | `<仓库上级>/gt6_source_code`，没有再找 `<GT6CE_SOURCE>/work/gt6-ref` | `extract_machine_recipes.py` |
 | GT6CE 运行包 jar | 无 | `libs/gt6ce/gt6ce-1.21.1-neoforge.jar` | `extract_machine_recipes.py` |
@@ -30,8 +30,8 @@ GT6CE 构建脚本和代码、资源生成脚本。生成脚本只通过 [`paths
 kTFRUAddon 检出：
 
 ```powershell
-git clone https://github.com/kuzuanpa/kTFRUAddon kTFRUAddon
-git -C kTFRUAddon checkout 46c094952164d919a3273816a68329fbcdf95320
+git clone https://github.com/kuzuanpa/kTFRUAddon .ktfru-src
+git -C .ktfru-src checkout --detach 37c60c5986164187a542ad2d4d09c3420e8434ff
 ```
 
 原版 GregTech 6 的本地副本只被 `extract_machine_recipes.py` 读一个文件：`<GT6_REF>/gregtech6/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java`，用来还原电线和电缆的数字 id。GT6CE 仓库里没有文档提到 `gt6-ref`，仓库里也没有这份副本，来源需要使用者自己提供。
@@ -72,13 +72,15 @@ CI 每次跑检查器测试和自动模式；通常缺原版 GT6 与上游检出
 
 ## WP5 评估项
 
-本轮保留 678 行配方的 Java 表达。改为随 jar 发布的数据可以缩小 Java 文件，但仍需要维护注册 id、数量、概率和来源信息的模式，引入运行时解析、错误定位与严格/宽松失败处理；不会消除 SDK 栈解析和适配规则。因此暂不引入新的运行时路径，数据化保留为后续决定。
+从 `37c60c5` 开始，提取器展开 `ResearchRecipes.add(ktfru.getItem(...))` 和六种夸克证据的辅助调用。氢、氦用每份 1000 mB 气体等量替换。`build/source-recipe-report.txt` 列出逐行结果和跳过原因。动态有机合成、提纯入口和陶瓷工匠储罐由 Java 注册，另有 14 张新增工作台配方。上游缺少 13 个新研究物品的独立图标，`generate_items.py` 的 `RESEARCH_ICONS` 复用同组图标。
+
+本轮保留 726 行配方的 Java 表达。改为随 jar 发布的数据可以缩小 Java 文件，但仍需要维护注册 id、数量、概率和来源信息的模式，引入运行时解析、错误定位与严格/宽松失败处理；不会消除 SDK 栈解析和适配规则。因此暂不引入新的运行时路径，数据化保留为后续决定。
 
 资源共享父模型可减少重复 JSON，但生成器需保持贴图、染色、状态与现有 id 契约；本轮先消除生成器之间的写入冲突，资源去重作为独立后续工作，不阻塞 M5。
 
 ## 来源核对
 
-`texture_provenance.py` 只读：PNG 按字节哈希、`.mcmeta` 统一 LF 后哈希，把 `assets/gt6ktfruaddon/textures/` 里的文件和 kTFRUAddon 检出、GT6CE core 的资源比对，按目录打印有多少文件与哪一边相同，以及哪些两边都找不到。`NOTICE` 里贴图那一行的数字出自这里（固定输入 `46c0949` 与 `4187ac55d`，975 个文件中有 633 个只匹配上游、24 个只匹配 GT6CE、308 个同时匹配、10 个未匹配）。
+`texture_provenance.py` 只读：PNG 按字节哈希、`.mcmeta` 统一 LF 后哈希，把 `assets/gt6ktfruaddon/textures/` 里的文件和 kTFRUAddon 检出、GT6CE core 的资源比对，按目录打印有多少文件与哪一边相同，以及哪些两边都找不到。`NOTICE` 里贴图那一行的数字出自这里（固定输入 `37c60c5` 与 `4187ac55d`，982 个文件中有 640 个只匹配上游、24 个只匹配 GT6CE、308 个同时匹配、10 个未匹配）。
 
 ## 历史复现性核对（2026-10-24，脚本名按当前名称列出）
 

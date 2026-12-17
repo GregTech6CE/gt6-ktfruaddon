@@ -10,26 +10,26 @@ META-INF/licenses/AGPL-3.0.txt。
 上游：kTFRUAddon
   作者：kuzuanpa
   仓库：https://github.com/kuzuanpa/kTFRUAddon
-  协议：AGPL-3.0（上游 LICENSE.txt）。上游 412 个 Java 文件里有 359 个带这样的文件头：
+  协议：AGPL-3.0（上游 LICENSE.txt）。上游 428 个 Java 文件里有 373 个带这样的文件头：
         "This class was created by <kuzuanpa>. It is distributed as part of the kTFRUAddon Mod."
         并写明按 AGPLv3 发布。
-  对照提交：46c094952164d919a3273816a68329fbcdf95320
-            ("add uni-control+state api; rename quantumGold -> quantumSilver fix some recipes;")
+  对照提交：37c60c5986164187a542ad2d4d09c3420e8434ff
+            ("unify meter&state API")
 
 从上游进来的内容，以及它们怎么进来的（脚本在 tools/，输入位置见 tools/README.md）：
 
-  配方行      SourceRecipes。上游 recipe/recipe/ 里的配方代码，涉及 29 张配方图，其中 28 张解析出 678 行，
+  配方行      SourceRecipes。上游 recipe/recipe/ 里的配方代码，涉及 31 张配方图，其中 30 张解析出 726 行，
               输入输出都能对到 GT6CE 物品和流体的写进这个文件，其余记在跳过账本里。
               tools/extract_machine_recipes.py
-  物品        KtfruItems、物品模型、语言名。上游 api/item/ItemList.java 里的普通物品，505 个，不含
+  物品        KtfruItems、物品模型、语言名。上游 api/item/ItemList.java 里的普通物品，525 个，不含
               集成类物品；显示名取自 addItem 的标签。
               tools/generate_items.py
-  材料        Materials，230 个声明。大部分由脚本从上游 api/material/materialPreInit.java 生成，
+  材料        Materials，231 个声明。大部分由脚本从上游 api/material/materialPreInit.java 生成，
               中文名取自上游 zh_CN.lang；生成之后手改过，所以不再由脚本重新生成。
               tools/gen_materials.py（已退役；当前声明和材料语言条目由人工维护）
-  多方块布局  GeneratedLayouts，32 个布局，每个的注释写着上游类和偏移。
+  多方块布局  GeneratedLayouts，37 个布局，每个的注释写着上游类和偏移。
               tools/generate_layouts.py
-  贴图        assets/gt6ktfruaddon/textures/ 下共有 975 个文件（含 .mcmeta）。其中 633 个只匹配上游，
+  贴图        assets/gt6ktfruaddon/textures/ 下共有 982 个文件（含 .mcmeta）。其中 640 个只匹配上游，
               24 个只匹配 GT6CE core，308 个同时匹配两边。PNG 按字节比对，.mcmeta 统一 LF 后比对。
               另有 10 个文件在两份固定检出中均未匹配，涉及漏斗、气桶、晶圆测试机和气体机器界面。
               tools/port_block_textures.py、tools/generate_items.py；数字由

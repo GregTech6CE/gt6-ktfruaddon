@@ -57,7 +57,7 @@ public final class KtfruAddon {
                     .displayItems((parameters, output) -> {
                         Features features = Features.get();
                         for (AddonMachine machine : features.machines())
-                            accept(output, machine.casing().id());
+                            if (!machine.casing().id().equals("dream_brain")) accept(output, machine.casing().id());
                         for (CompressedGasTankDeclaration drum : features.gasTanks())
                             accept(output, drum.id());
                         for (String id : features.derivedBlockIds()) accept(output, id);

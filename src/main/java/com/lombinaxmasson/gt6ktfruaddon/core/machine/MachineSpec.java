@@ -15,7 +15,7 @@ import gregtech.api.machine.MachineIo;
 public record MachineSpec(MachineCasing casing, EnergyInput energy, EnergyInput auxiliary,
                           EnergyOutput output, MachineIo io, int maxRange, List<String> recipeMaps,
                           String gui, int energyX, int energyY, Progress progress,
-                          List<ItemSlot> items, List<FluidSlot> fluids, List<Toggle> toggles) implements AddonMachine {
+                          List<ItemSlot> items, List<FluidSlot> fluids, List<Toggle> toggles, boolean hasBulkStorage) implements AddonMachine {
     public static final int TANK_WIDTH = 18;
     public enum SlotRole { INPUT, OUTPUT, ANY }
     public record ItemSlot(int x, int y, SlotRole role) {}
@@ -77,6 +77,8 @@ public record MachineSpec(MachineCasing casing, EnergyInput energy, EnergyInput 
         private EnergyInput auxiliary;
         private EnergyOutput output;
         private MachineIo io;
+        private boolean bulk;
+        public Builder bulkStorage() { bulk = true; return this; }
         private int range;
         private String texture;
         private int energyX = 8;
@@ -117,7 +119,7 @@ public record MachineSpec(MachineCasing casing, EnergyInput energy, EnergyInput 
 
         public MachineSpec build() {
             return new MachineSpec(casing, input, auxiliary, output, io, range, maps, texture,
-                    energyX, energyY, progress, items, fluids, toggles);
+                    energyX, energyY, progress, items, fluids, toggles, bulk);
         }
     }
 }

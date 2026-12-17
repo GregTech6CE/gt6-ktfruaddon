@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "PMP",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "gt6ce:gear_gt_small_bronze"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_table_current_control",
+    "count": 1
+  }
+}

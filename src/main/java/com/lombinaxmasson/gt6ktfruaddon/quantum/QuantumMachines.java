@@ -30,6 +30,9 @@ public final class QuantumMachines implements Feature {
     static final String QUANTUM_RELAY = "quantum_communication_relay";
 
     private static final Map<String, Supplier<MachineBehavior>> BEHAVIORS = new Behaviors()
+            .add(QuantumProcessor.ORGANIC, () -> new QuantumProcessor(QuantumProcessor.ORGANIC))
+            .add(QuantumProcessor.INTERFEROMETER, () -> new QuantumProcessor(QuantumProcessor.INTERFEROMETER))
+            .add(QuantumProcessor.COUPLER, () -> new QuantumProcessor(QuantumProcessor.COUPLER))
             .add(QUANTUM_RELAY, QuantumRelay::new)
             .build();
 
@@ -41,6 +44,9 @@ public final class QuantumMachines implements Feature {
         maps.add(RecipeMaps.table(RecipeMaps.QUANTUM_GOLD, "Quantum Gold Synthesis", "gascompressor", 4, 4, 0, 2, 2, 0, 1));
         maps.add(RecipeMaps.table(RecipeMaps.QUANTUM_OBSERVATION, "Quantum Observation", "gascompressor", 4, 4, 0, 2, 2, 0, 1));
         maps.add(RecipeMaps.table(RecipeMaps.QUANTUM_COMMUNICATION, "Quantum Communication", "gascompressor", 1, 1, 0, 0, 0, 0, 1));
+        maps.add(RecipeMaps.table(RecipeMaps.SUBQUANTUM, "Subquantum Interferometry", "gascompressor", 4, 4, 0, 1, 0, 0, 1));
+        maps.add(RecipeMaps.table(RecipeMaps.QUARK_COUPLING, "Quark Coupling", "gascompressor", 12, 3, 0, 0, 0, 0, 1));
+        maps.add(RecipeMaps.table(RecipeMaps.ORGANIC, "Quantum Organic Synthesis", "gascompressor", 5, 1, 1, 1, 0, 1, 1));
         return List.copyOf(maps);
     }
 
@@ -52,6 +58,9 @@ public final class QuantumMachines implements Feature {
         machines.add(large("quantum_gold_chamber", "Naquadria", 65536, RecipeMaps.QUANTUM_GOLD));
         machines.add(large("quantum_observation_tower", "Trinaquadalloy", 16384, RecipeMaps.QUANTUM_OBSERVATION));
         machines.add(quantumRelay());
+        machines.add(QuantumProcessor.machine(QuantumProcessor.ORGANIC, 512, 128, 2048));
+        machines.add(QuantumProcessor.machine(QuantumProcessor.INTERFEROMETER, 4096, 1024, 8192));
+        machines.add(QuantumProcessor.machine(QuantumProcessor.COUPLER, 4194304, 32768, 4194304));
         return List.copyOf(machines);
     }
 

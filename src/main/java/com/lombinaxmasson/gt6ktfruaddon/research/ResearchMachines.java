@@ -26,6 +26,8 @@ import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
  * Microscopes unlock examined items into their bound or adjacent monitor.
  */
 public final class ResearchMachines implements Feature {
+    static final String EARLY = "early_research_assembler";
+    static final String SUBQUANTUM = "subquantum_structure_analysis_station";
     static final String ASSEMBLER = "research_assembler";
     static final String REACTOR = "research_reactor";
     static final String OPTICAL = "optical_microscope";
@@ -62,6 +64,8 @@ public final class ResearchMachines implements Feature {
         machines.add(microscope(OPTICAL, "Aluminium", 128, 16, 512, 16384));
         machines.add(microscope(ELECTRON, "StainlessSteel", 512, 16, 4096, 131072));
         machines.add(analyzer(ANALYZER));
+        machines.add(analyzer(SUBQUANTUM));
+        machines.add(researchMachine(EARLY, "Bronze", RecipeMaps.RESEARCH_ASSEMBLER));
         return List.copyOf(machines);
     }
 
@@ -82,10 +86,12 @@ public final class ResearchMachines implements Feature {
         Behaviors behaviors = new Behaviors();
         for (String id : TABLES) behaviors.add(id, () -> "research_monitor".equals(id) ? new ResearchMonitor() : new ResearchTable());
         return behaviors
-                .add(ASSEMBLER, () -> new ResearchAssembler(RecipeMaps.RESEARCH_ASSEMBLER, "gt.recipe.assembler"))
-                .add(REACTOR, () -> new ResearchAssembler(RecipeMaps.RESEARCH_REACTOR))
+                .add(ASSEMBLER, () -> new ResearchAssembler(8, RecipeMaps.RESEARCH_ASSEMBLER, "gt.recipe.assembler"))
+                .add(REACTOR, () -> new ResearchAssembler(8, RecipeMaps.RESEARCH_REACTOR))
                 .add(OPTICAL, () -> new Microscope(256))
                 .add(ELECTRON, () -> new Microscope(4096))
+                .add(SUBQUANTUM, () -> new QuantumStateAnalysisStation(true))
+                .add(EARLY, () -> new ResearchAssembler(4, RecipeMaps.RESEARCH_ASSEMBLER))
                 .add(ANALYZER, QuantumStateAnalysisStation::new)
                 .build();
     }
@@ -101,27 +107,27 @@ public final class ResearchMachines implements Feature {
 
     /** EU 131072, accepted packets 64–524288 on auxiliary faces. Checks the research monitor two blocks behind. */
     private static MachineSpec researchMachine(String id, String material, String... maps) {
-        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder(EnergyType.EU, 131072).faces(MachineFace.BOTTOM).capacity(524288).build())
-                .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 131072)
-                        .range(64, 524288)
-                        .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
-                        .capacity(524288)
-                        .build())
-                .gui(Ktfru.PLACEHOLDER_GUI)
-                .energyGauge(6, 8)
-                .progress(100, 26)
-                .item(22, 8, ResearchAssembler.SLOTS.itemRole(0))
-                .item(40, 8, ResearchAssembler.SLOTS.itemRole(1))
-                .item(22, 26, ResearchAssembler.SLOTS.itemRole(2))
-                .item(40, 26, ResearchAssembler.SLOTS.itemRole(3))
-                .item(22, 44, ResearchAssembler.SLOTS.itemRole(4))
-                .item(40, 44, ResearchAssembler.SLOTS.itemRole(5))
-                .item(148, 17, ResearchAssembler.SLOTS.itemRole(6))
-                .item(148, 35, ResearchAssembler.SLOTS.itemRole(7))
-                .fluid(16_000, 60, 8, ResearchAssembler.SLOTS.fluidRole(0))
-                .fluid(16_000, 80, 8, ResearchAssembler.SLOTS.fluidRole(1))
-                .fluid(16_000, 126, 8, ResearchAssembler.SLOTS.fluidRole(2))
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build());
+        if (id.equals(EARLY)) {
+            builder.energy(EnergyInput.builder(EnergyType.RF, 64).range(8, 256)
+                    .faces(MachineFace.values()).capacity(256).build());
+        } else {
+            builder.energy(EnergyInput.builder(EnergyType.EU, 131072).faces(MachineFace.BOTTOM).capacity(524288).build())
+                    .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 131072).range(64, 524288)
+                            .faces(MachineFace.BACK, MachineFace.LEFT, MachineFace.RIGHT, MachineFace.TOP)
+                            .capacity(524288).build());
+        }
+        // Append the extra inputs after the two legacy outputs to preserve saved slot indices.
+        for (int i = 0; i < 11; i++) {
+            int input = i < 6 ? i : i - 2;
+            boolean output = i == 6 || i == 7;
+            builder.item(output ? 132 + 18 * (i - 6) : 17 + 18 * (input % 3),
+                    output ? 12 : 11 + 18 * (input / 3), ResearchAssembler.SLOTS.itemRole(i));
+        }
+        return builder.gui(Ktfru.PLACEHOLDER_GUI).energyGauge(3, 10).progress(137, 42)
+                .fluid(16_000, 72, 10, ResearchAssembler.SLOTS.fluidRole(0))
+                .fluid(16_000, 90, 10, ResearchAssembler.SLOTS.fluidRole(1))
+                .fluid(16_000, 108, 10, ResearchAssembler.SLOTS.fluidRole(2))
                 .recipeMaps(maps)
                 .build();
     }

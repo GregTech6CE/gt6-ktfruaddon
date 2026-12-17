@@ -63,16 +63,50 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
     @Override public BehaviorState state() { return state; }
     @Override MachineBehavior behavior() { return behavior; }
 
+    /** NeoForge energy is the early RF assembler's power source. Each accepted unit is stored exactly. */
+    public net.neoforged.neoforge.energy.IEnergyStorage forgeEnergy(Direction side) {
+        return new net.neoforged.neoforge.energy.IEnergyStorage() {
+            @Override public int receiveEnergy(int request, boolean simulate) {
+                int accepted = (int) Math.min(request, bufferCapacity() - mainStored());
+                if (isRemoved() || accepted < spec.energy().rangeMin()) return 0;
+                if (simulate) return accepted;
+                int stored = (int) generateMain(accepted);
+                meter.record(level.getGameTime(), false, spec.energy().type(), stored, 1);
+                return stored;
+            }
+            @Override public int extractEnergy(int request, boolean simulate) { return 0; }
+            @Override public int getEnergyStored() { return (int) mainStored(); }
+            @Override public int getMaxEnergyStored() { return (int) bufferCapacity(); }
+            @Override public boolean canReceive() { return !isRemoved(); }
+            @Override public boolean canExtract() { return false; }
+        };
+    }
+
+    public String operatingState() {
+        if (!structure.formed()) return "unformed";
+        if (state.working()) return "running";
+        String status = state.getString("status");
+        return switch (status) {
+            case "no_compute", "no_sample", "no_monitor", "research_locked", "complete",
+                    "offline", "unbound", "insufficient", "running", "no_energy", "blocked" -> status;
+            default -> "idle";
+        };
+    }
+
     public MachineSpec definition() { return spec; }
     @Override public boolean canConnectItemPipe(Direction side) {
         var io = spec.io();
+        if (behavior instanceof BulkStorage) return !isRemoved();
         return !spec.items().isEmpty() && !isRemoved() && (io == null || side == null
                 || io.itemInputs().contains(relative(side)) || io.itemOutputs().contains(relative(side)));
     }
 
     @Override public boolean canConnectFluidPipe(Direction side) { return tanks(side) != null; }
 
-    public IItemHandler items(Direction side) { return canConnectItemPipe(side) ? items.handler(side) : null; }
+    public IItemHandler items(Direction side) {
+        if (!canConnectItemPipe(side)) return null;
+        return behavior instanceof BulkStorage bulk ? bulk.automation(this) : items.handler(side);
+    }
     public IFluidHandler tanks(Direction side) { return tanks.handler(side); }
     IItemHandlerModifiable menuItems() { return items.menu(); }
 
@@ -143,6 +177,7 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.saveAdditional(tag, lookup);
+        if (behavior instanceof BulkStorage bulk) tag.put("bulk", bulk.saveStorage());
         saveEnergy(tag);
         items.save(tag, lookup);
         tanks.save(tag, lookup);
@@ -153,6 +188,7 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
+        if (behavior instanceof BulkStorage bulk) bulk.loadStorage(tag.getCompound("bulk"));
         loadEnergy(tag);
         items.load(tag, lookup);
         tanks.load(tag, lookup);

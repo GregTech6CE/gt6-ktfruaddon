@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "PGP",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "gt6ce:plate_gem_glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_monitor",
+    "count": 1
+  }
+}

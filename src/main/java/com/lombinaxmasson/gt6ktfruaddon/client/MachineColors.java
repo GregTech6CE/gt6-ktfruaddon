@@ -35,6 +35,7 @@ public final class MachineColors {
     private static void paintAll(java.util.function.BiConsumer<String, String> paint) {
         for (AddonMachine machine : Features.get().machines())
             paint.accept(machine.casing().id(), machine.casing().material());
+        Features.get().artisanTanks().forEach(paint);
         for (var drum : Features.get().gasTanks())
             paint.accept(drum.id(), drum.material());
     }

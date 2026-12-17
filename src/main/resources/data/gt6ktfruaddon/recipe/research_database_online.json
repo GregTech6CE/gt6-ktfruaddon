@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPM",
+    "PDP",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:research_monitor"
+    },
+    "D": {
+      "item": "gt6ktfruaddon:research_database_item"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_database_online",
+    "count": 1
+  }
+}

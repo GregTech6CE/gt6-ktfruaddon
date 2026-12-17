@@ -50,6 +50,7 @@ libs/gt6ce/archive/
 
 # Local upstream checkout. Its own branch stays 1.7.10.
 /kTFRUAddon/
+/.ktfru-src/
 
 ### Python ###
 __pycache__/

@@ -1,4 +1,4 @@
-"""Classify kTFRUAddon 46c0949 rows for the ten single-block recipe maps.
+"""Classify kTFRUAddon 37c60c5 rows for the ten single-block recipe maps.
 
 Writes SourceRecipes.java for rows whose inputs and outputs resolve
 through AddonItems and AddonFluids. Prints the skip ledger used by card 06.
@@ -50,6 +50,8 @@ MAPS = (
     "CosmicRadiationResearch",
     "MicrogravityCrystalGrowth",
     "QuantumSilverSynthesis",
+    "SubquantumInterferometry",
+    "QuarkCoupling",
     "QuantumObservation",
     "QuantumCommunication",
     "ResearchAssembler",
@@ -81,6 +83,8 @@ MAP_FIELD = {
     "CosmicRadiationResearch": "RecipeMaps.COSMIC_RADIATION",
     "MicrogravityCrystalGrowth": "RecipeMaps.MICROGRAVITY_CRYSTAL",
     "QuantumSilverSynthesis": "RecipeMaps.QUANTUM_GOLD",
+    "SubquantumInterferometry": "RecipeMaps.SUBQUANTUM",
+    "QuarkCoupling": "RecipeMaps.QUARK_COUPLING",
     "QuantumObservation": "RecipeMaps.QUANTUM_OBSERVATION",
     "QuantumCommunication": "RecipeMaps.QUANTUM_COMMUNICATION",
     "ResearchAssembler": "RecipeMaps.RESEARCH_ASSEMBLER",
@@ -113,6 +117,8 @@ SLOTS = {
     "CosmicRadiationResearch": (1, 3, 0, 0, 0, 0, 1),
     "MicrogravityCrystalGrowth": (1, 1, 0, 2, 0, 0, 1),
     "QuantumSilverSynthesis": (4, 4, 0, 2, 2, 0, 1),
+    "SubquantumInterferometry": (4, 4, 0, 1, 0, 0, 1),
+    "QuarkCoupling": (12, 3, 0, 0, 0, 0, 1),
     "QuantumObservation": (4, 4, 0, 2, 2, 0, 1),
     "QuantumCommunication": (1, 1, 0, 0, 0, 0, 1),
     "ResearchAssembler": (9, 6, 0, 3, 3, 0, 1),
@@ -127,6 +133,9 @@ FILES = (
     "Fusion.java",
     "QuantumEntry.java",
     "QuantumObservation.java",
+    "SubquantumStructure.java",
+    "QuarkCoupling.java",
+    "StrongMatterTheory.java",
     "CatalyticChemistry.java",
     "ResearchRecipes.java",
     "RocketBuilding.java",
@@ -354,6 +363,15 @@ TILE_ITEMS = {
     30078: "electron_microscope",
     30079: "quantum_compute_center",
     30080: "quantum_observation_tower",
+    30044: "dust_storage",
+    30045: "early_research_assembler",
+    30083: "quantum_organic_production_unit",
+    30086: "subquantum_interferometer",
+    30087: "quark_coupler",
+    30116: "subquantum_structure_analysis_station",
+    31121: "quark_phase_coil",
+    31122: "subquantum_anchor_layer",
+    31209: "dust_storage_cell",
     30081: "quantum_state_analysis_station",
     30102: "centrifugal_microgravity",
     30103: "microgravity_crystal_growth",
@@ -1505,7 +1523,7 @@ def purity_rows(world: World, file_name: str, line: int, raw: str, skips: list):
             "MT.Au", "MT.Pt", "MT.Pd", "MT.Rh", "MT.Ir", "MT.Os", "matList.Ij.mat",
             "MT.W",
             "MT.C", "MT.Si", "MT.Ge", "MT.Ga", "MT.In",
-            "MT.D", "MT.T", "MT.U_238", "MT.Th", "MT.Nq_522",
+            "MT.D", "MT.T", "MT.U_238", "MT.Th", "MT.Nq_522", "MT.N", "MT.F", "MT.Cl", "MT.S",
         )
         xe = world.parse_fluid("MT.Xe.gas(U4,T)")
         return [
@@ -1800,7 +1818,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Source rows from kTFRUAddon {{@code 46c0949}} whose inputs and outputs resolve
+ * Source rows from kTFRUAddon {{@code 37c60c5}} whose inputs and outputs resolve
  * to items and fluids already in this build. Amounts follow gregapi
  * {{@code UT.Code.units}}: one material unit of gas or chemical liquid is 1000 mB,
  * one unit of molten metal is 144 mB, and {{@code FL.make}} stays millibuckets.
@@ -1969,6 +1987,22 @@ def main():
         original = (SOURCE / file_name).read_text(encoding="utf-8")
         text = strip_comments(original)
         locals_ = dict(re.findall(r"\bItemStack\s+(\w+)\s*=\s*([^;]+);", text))
+        if file_name == "ResearchRecipes.java":
+            # The helper expands to ResearchAssembler.addRecipeX with no optimization.
+            # Only scan direct calls producing an addon block, never the generated GT machine loop.
+            for match in re.finditer(r"(?m)^\s*\b(add)\(ktfru\.getItem\(", text):
+                start = match.start(1)
+                open_at = start + len("add")
+                close_at = matching_paren(text, open_at)
+                raw = text[start:close_at + 1]
+                line = line_of(text, start)
+                output, eu, ticks, *inputs = split_args(text[open_at + 1:close_at])
+                args = ["F", eu, ticks, "ST.array(" + ", ".join(inputs) + ")", "ZL_FS", "ZL_FS", output]
+                counts["ResearchAssembler"] += 1
+                try:
+                    rows.append(parse_call(world, file_name, line, "ResearchAssembler", "X", args, raw))
+                except Skip as skip:
+                    skips.append(("ResearchAssembler", file_name, line, skip.reason, raw[:180]))
         for match in CALL_RE.finditer(text):
             map_name, arity = match.group(1), match.group(2)
             counts[map_name] += 1
@@ -2007,6 +2041,22 @@ def main():
                     special_val = eval_raw(spec_match.group(1))
                 except Skip:
                     special_val = 0
+            if file_name == "SubquantumStructure.java" and "aCalibrationMaterial" in call_body:
+                for sample in re.finditer(r"registerQuarkEvidence\((MT\.\w+),\s*(ItemList\.\w+)\);", text):
+                    body = call_body.replace("aCalibrationMaterial", sample[1]).replace("aEvidence", sample[2])
+                    source_line = line_of(text, sample.start())
+                    try:
+                        # GT6CE has no hydrogen or helium dust. One gas unit is 1000 mB.
+                        gas = {"MT.H": "Hydrogen", "MT.He": "Helium"}.get(sample[1])
+                        if gas:
+                            body = re.sub(r",\s*OP\.dust\.mat\(MT\.(?:H|He),\s*8\)", "", body)
+                        row = parse_call(world, file_name, source_line, map_name, arity, split_args(body), body)
+                        if gas:
+                            row["fluids_in"] = [("fluid", gas, 8000)]
+                        rows.append(row)
+                    except Skip as skip:
+                        skips.append((map_name, file_name, source_line, skip.reason, sample.group()))
+                continue
             args = split_args(call_body)
             try:
                 expanded = purity_rows(world, file_name, line, raw, skips)

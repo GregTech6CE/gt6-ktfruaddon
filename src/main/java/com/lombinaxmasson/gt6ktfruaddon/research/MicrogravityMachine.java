@@ -24,7 +24,8 @@ public final class MicrogravityMachine extends BehaviorBase {
     private final int fluidInputs;
 
     public MicrogravityMachine(String recipeMap, boolean multiblock, int fluidInputs) {
-        this.runner = new RecipeRunner(fluidInputs == 0 ? ASSEMBLER_SLOTS : CRYSTAL_SLOTS, List.of(recipeMap));
+        this.runner = new RecipeRunner(fluidInputs == 0 ? ASSEMBLER_SLOTS : CRYSTAL_SLOTS, List.of(recipeMap))
+                .overclock(fluidInputs == 0 ? 3 : 8, Long.MAX_VALUE);
         this.multiblock = multiblock;
         this.fluidInputs = fluidInputs;
     }

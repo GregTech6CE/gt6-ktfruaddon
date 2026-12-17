@@ -21,6 +21,6 @@ class RecipeSlotContractTest {
                 checked++;
             }
         }
-        assertEquals(10,checked);
+        assertEquals(14,checked);
     }
 }

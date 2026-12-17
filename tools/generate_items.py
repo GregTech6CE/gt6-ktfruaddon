@@ -23,6 +23,15 @@ LANGS = (
     ROOT / "src" / "main" / "resources" / "assets" / "gt6ktfruaddon" / "lang" / "zh_cn.json",
 )
 MODELS = ROOT / "src" / "main" / "resources" / "assets" / "gt6ktfruaddon" / "models" / "item"
+RESEARCH_ICONS = {
+    "subquantum_interference_data": 1020,
+    "quark_evidence_up": 1016, "quark_evidence_down": 1017,
+    "quark_evidence_strange": 1018, "quark_evidence_charm": 1019,
+    "quark_evidence_bottom": 1021, "quark_evidence_top": 1022,
+    "light_quark_coupling_sample": 1018, "heavy_quark_coupling_sample": 1019,
+    "nuclear_binding_response_data": 1021, "nuclear_scale_confinement_data": 1022,
+    "tech_research_data72": 1020, "tech_research_data73": 1021,
+}
 ICONS = ROOT / "src" / "main" / "resources" / "assets" / "gt6ktfruaddon" / "textures" / "item" / "material_icons"
 SHINY = paths.UPSTREAM / "src" / "main" / "resources" / "assets" / "ktfruaddon" / "textures" / "items" / "materialicons" / "SHINY"
 MAP_JSON = ROOT / "tools" / "own_items.json"
@@ -268,6 +277,10 @@ def main() -> None:
                     dest_png.with_name(dest_png.name + ".mcmeta").write_text(src_meta.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
                 layer0 = f"gt6ktfruaddon:item/{group_dir}/{meta}"
                 textured += 1
+        # Upstream has artwork for research samples 1016-1022 only. Reuse its
+        # sample and data icons for the related quantum research records.
+        if layer0 == "minecraft:item/paper" and path in RESEARCH_ICONS:
+            layer0 = f"gt6ktfruaddon:item/ktfru.item.research.0/{RESEARCH_ICONS[path]}"
         model = MODELS / f"{path}.json"
         model.write_text(
             f'{{\n  "parent": "minecraft:item/generated",\n  "textures": {{ "layer0": "{layer0}" }}\n}}\n',

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPK",
+    "PGP",
+    "KRI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_bronze"
+    },
+    "K": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "gt6ce:plate_gem_glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_table_identify",
+    "count": 1
+  }
+}

@@ -59,6 +59,12 @@ MACHINES = {
     "ai_flow_control": ("AI Flow Control Center", "AI 流控中心"),
     "ai_fill_planning": ("AI Fill Planning Center", "AI 装填规划中心"),
     "ai_pattern_recognition": ("AI Pattern Recognition Center", "AI 模式识别中心"),
+    "dust_storage": ("Dust Storage Controller", "粉尘仓储控制器"),
+    "early_research_assembler": ("Early Research Assembler", "早期研究装配机"),
+    "subquantum_structure_analysis_station": ("Subquantum Structure Analysis Station", "亚量子结构分析站"),
+    "quantum_organic_production_unit": ("Quantum Organic Production Unit", "量子有机物生产单元"),
+    "subquantum_interferometer": ("Subquantum Interferometer", "亚量子干涉仪"),
+    "quark_coupler": ("Quark Coupler", "夸克耦合器"),
     "quantum_state_analysis_station": ("Quantum State Analyzer", "量子态分析器"),
 }
 
@@ -122,6 +128,22 @@ STRUCTURES = {
 }
 
 MESSAGES = {
+    "gt6ktfruaddon.structure.dust_storage.1": ("5×3 base. Three cells per middle layer. Use a screwdriver to adjust the height.",
+        "底面 5×3，每个中间层放 3 个存储单元。用螺丝刀调整层数。"),
+    "gt6ktfruaddon.structure.dust_storage.2": ("16 materials per layer. Use a dust variant to toggle that output.",
+        "每层存 16 种材料。持其他规格粉尘右键切换该规格输出。"),
+    "gt6ktfruaddon.structure.early_research_assembler.1": ("Two layers with 7 bronze walls and a crafting table. Accepts RF from all sides.",
+        "两层，共 7 面青铜墙、1 个工作台。各面均可输入 RF。"),
+    "gt6ktfruaddon.structure.early_research_assembler.2": ("Place a research monitor two blocks behind or bind one with a magnifying glass.",
+        "在控制器正后方两格放研究监视器，或用放大镜绑定。"),
+    "gt6ktfruaddon.structure.quantum_organic_production_unit.1": ("3×3×4. First slot takes a T3 molecular scan. 65,536 Normal compute/t.",
+        "3×3×4。首槽放 T3 分子扫描棒，每刻需要 65,536 Normal 算力。"),
+    "gt6ktfruaddon.structure.subquantum_interferometer.1": ("5×5×5. Controller in the bottom centre. 524,288 Normal compute/t.",
+        "5×5×5。控制器在底层中央，每刻需要 524,288 Normal 算力。"),
+    "gt6ktfruaddon.structure.subquantum_structure_analysis_station.1": ("3×3×4. Up to 4 interference samples per 20 ticks. 262,144 Normal compute/t.",
+        "3×3×4。每 20 刻分析至多 4 份干涉数据，每刻需要 262,144 Normal 算力。"),
+    "gt6ktfruaddon.structure.quark_coupler.1": ("5×5×4. Controller in the bottom centre. 1,048,576 Quantum compute/t.",
+        "5×5×4。控制器在底层中央，每刻需要 1,048,576 Quantum 算力。"),
     "gt6ktfruaddon.compute.node": ("Noted %s %s", "已记下 %s %s"),
     "gt6ktfruaddon.compute.links": ("Linked nodes: %s", "已连接节点：%s"),
     "gt6ktfruaddon.compute.array": ("Formed %s. Requires %s, provides %s %s. No cluster schedule.", "成型 %s。需要 %s，提供 %s %s。不调度集群。"),
@@ -186,7 +208,8 @@ def main():
     for line in parts:
         name, title = line.split("\t", 1)
         en.append((f"block.gt6ktfruaddon.{name}", title))
-        zh.append((f"block.gt6ktfruaddon.{name}", title))
+        zh.append((f"block.gt6ktfruaddon.{name}", {"quark_phase_coil": "夸克相位线圈",
+                   "subquantum_anchor_layer": "亚量子锚定层"}.get(name, title)))
     for key, (english, chinese) in MESSAGES.items():
         en.append((key, english))
         zh.append((key, chinese))

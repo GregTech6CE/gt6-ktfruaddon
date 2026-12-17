@@ -28,18 +28,18 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * monitor, and only runs a recipe when its first item output is unlocked in that database.
  */
 public final class ResearchAssembler extends BehaviorBase {
-    static final int ITEM_IN_COUNT = 6;
+    static final int ITEM_IN_COUNT = 9;
     static final int ITEM_OUT_START = 6;
     static final int ITEM_OUT_COUNT = 2;
     static final int FLUID_IN_COUNT = 2;
     static final int FLUID_OUT_TANK = 2;
 
-    static final Slots SLOTS = new Slots(Slots.range(0, ITEM_IN_COUNT), Slots.range(ITEM_OUT_START, ITEM_OUT_COUNT),
+    static final Slots SLOTS = new Slots(List.of(0, 1, 2, 3, 4, 5, 8, 9, 10), Slots.range(ITEM_OUT_START, ITEM_OUT_COUNT),
             Slots.range(0, FLUID_IN_COUNT), List.of(FLUID_OUT_TANK));
     private final RecipeRunner runner;
 
-    public ResearchAssembler(String... maps) {
-        this.runner = new RecipeRunner(SLOTS, List.of(maps)).requires(ResearchAssembler::unlocked);
+    public ResearchAssembler(int loss, String... maps) {
+        this.runner = new RecipeRunner(SLOTS, List.of(maps)).overclock(loss, Long.MAX_VALUE).requires(ResearchAssembler::unlocked);
     }
 
     @Override
@@ -51,7 +51,7 @@ public final class ResearchAssembler extends BehaviorBase {
 
     @Override
     public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
-        return slot >= 0 && slot < ITEM_IN_COUNT && stack != null && !stack.isEmpty();
+        return SLOTS.itemsIn().contains(slot) && stack != null && !stack.isEmpty();
     }
 
     @Override
@@ -83,7 +83,11 @@ public final class ResearchAssembler extends BehaviorBase {
         if (outputs == null || outputs.length == 0 || outputs[0] == null || outputs[0].isEmpty()) return true;
         var id = BuiltInRegistries.ITEM.getKey(outputs[0].getItem());
         if (id == null) return false;
-        return ResearchNetwork.isUnlocked(context.level(), databasePos(context), id.toString());
+        var db = databasePos(context);
+        boolean ok = ResearchNetwork.isUnlocked(context.level(), db, id.toString());
+        context.state().setString("status", ok ? "" : ResearchNetwork.isMonitorOnline(context.level(), db)
+                ? "research_locked" : "no_monitor");
+        return ok;
     }
 
     private static BlockPos databasePos(MachineBehaviorContext context) {

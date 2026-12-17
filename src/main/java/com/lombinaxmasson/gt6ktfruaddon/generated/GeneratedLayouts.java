@@ -1,6 +1,6 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
- * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
+ * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 37c60c5986164187a542ad2d4d09c3420e8434ff
  * GT6CE: 4187ac55d274bef9554e8fc441062f4e18120919
  * Generate from repository root: python tools/generate_layouts.py
  * Adaptations: none in this file.
@@ -56,6 +56,11 @@ public final class GeneratedLayouts {
         layouts.add(ai_fill_planning());
         layouts.add(ai_pattern_recognition());
         layouts.add(quantum_state_analysis_station());
+        layouts.add(early_research_assembler());
+        layouts.add(subquantum_structure_analysis_station());
+        layouts.add(subquantum_interferometer());
+        layouts.add(quark_coupler());
+        layouts.add(quantum_organic_production_unit());
     }
 
     public static void addParts(List<LayoutPart> parts) {
@@ -127,6 +132,8 @@ public final class GeneratedLayouts {
         parts.add(LayoutPart.builder("topological_constraint_frame", "Naquadria").hardness(10.0F).build());
         parts.add(LayoutPart.builder("vacuum_plasma_pump", "Osmium").hardness(6.0F).build());
         parts.add(LayoutPart.builder("zero_point_compute_core", "Trinaquadalloy").hardness(18.0F).build());
+        parts.add(LayoutPart.builder("quark_phase_coil", "Trinaquadalloy").hardness(16.0F).build());
+        parts.add(LayoutPart.builder("subquantum_anchor_layer", "Trinaquadalloy").hardness(18.0F).build());
     }
 
     /** tile/multiblock/research/OpticalMicroscope.java offset 0,0,0. */
@@ -785,6 +792,95 @@ public final class GeneratedLayouts {
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
                 LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
+        );
+    }
+
+    /** tile/multiblock/research/EarlyResearchAssembler.java offset 0,0,0. */
+    public static StructureLayout early_research_assembler() {
+        return LayerLayout.build("early_research_assembler", 0, 0, 0, new String[][] {
+            new String[] {" W", "TW", "WW"},
+            new String[] {" W", " W", " W"},
+        },
+                LayerLayout.block('T', "minecraft:crafting_table", StructureRole.CASING),
+                LayerLayout.part('W', "bronze_wall", StructureRole.CASING)
+        );
+    }
+
+    /** tile/multiblock/research/SubquantumStructureAnalysisStation.java offset -1,0,-1. */
+    public static StructureLayout subquantum_structure_analysis_station() {
+        return LayerLayout.build("subquantum_structure_analysis_station", -1, 0, -1, new String[][] {
+            new String[] {"QIQ", "QKQ", "QCQ"},
+            new String[] {"QRQ", "QGQ", "QRQ"},
+            new String[] {"QQQ", "QLQ", "QQQ"},
+            new String[] {"QQQ", "QQQ", "QQQ"},
+        },
+                LayerLayout.part('Q', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('R', "quantum_readout_coil", StructureRole.CASING),
+                LayerLayout.part('G', "quantum_stabilization_substrate", StructureRole.CASING),
+                LayerLayout.part('L', "entanglement_channel_module", StructureRole.CASING),
+                LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.controller('K')
+        );
+    }
+
+    /** tile/multiblock/machine/SubquantumInterferometer.java offset -2,0,-2. */
+    public static StructureLayout subquantum_interferometer() {
+        return LayerLayout.build("subquantum_interferometer", -2, 0, -2, new String[][] {
+            new String[] {"WWWWW", "WEWIW", "WIKIW", "WWCWW", "WWWWW"},
+            new String[] {"WWWWW", "WRSRW", "WHDHW", "WRSRW", "WWWWW"},
+            new String[] {"WWWWW", "WDHDW", "WSSSW", "WDHDW", "WWWWW"},
+            new String[] {"WWWWW", "WRLRW", "WDHDW", "WRLRW", "WWWWW"},
+            new String[] {"WWWWW", "WSSSW", "WSLSW", "WSSSW", "WWWWW"},
+        },
+                LayerLayout.part('W', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('S', "quantum_stabilization_substrate", StructureRole.CASING),
+                LayerLayout.part('H', "entanglement_channel_module", StructureRole.CASING),
+                LayerLayout.part('R', "quantum_readout_coil", StructureRole.CASING),
+                LayerLayout.part('D', "quantum_gold_drive_module", StructureRole.CASING),
+                LayerLayout.part('L', "quantum_gold_lattice_stabilizer", StructureRole.CASING),
+                LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
+                LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.controller('K')
+        );
+    }
+
+    /** tile/multiblock/machine/QuarkCoupler.java offset -2,0,-2. */
+    public static StructureLayout quark_coupler() {
+        return LayerLayout.build("quark_coupler", -2, 0, -2, new String[][] {
+            new String[] {"QQQQQ", "QEQIQ", "Q K Q", "QSCSQ", "QQQQQ"},
+            new String[] {"QQQQQ", "QDMDQ", "QMQMQ", "QDMDQ", "QQQQQ"},
+            new String[] {"QQQQQ", "QMDMQ", "DQSQD", "QMDMQ", "QQQQQ"},
+            new String[] {"QQQQQ", "QQQQQ", "QQQQQ", "QQQQQ", "QQQQQ"},
+        },
+                LayerLayout.part('Q', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('D', "quark_phase_coil", StructureRole.CASING),
+                LayerLayout.part('M', "subquantum_anchor_layer", StructureRole.CASING),
+                LayerLayout.part('S', "quantum_stabilization_substrate", StructureRole.CASING),
+                LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
+                LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.controller('K')
+        );
+    }
+
+    /** tile/multiblock/machine/QuantumOrganicProductionUnit.java offset -1,0,-1. */
+    public static StructureLayout quantum_organic_production_unit() {
+        return LayerLayout.build("quantum_organic_production_unit", -1, 0, -1, new String[][] {
+            new String[] {"QEQ", "Q D", "QQQ"},
+            new String[] {"QGQ", "GLG", "QGQ"},
+            new String[] {"QSQ", "SRS", "QSQ"},
+            new String[] {"QCQ", "QQQ", "QQQ"},
+        },
+                LayerLayout.part('Q', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('G', "quantum_gold_drive_module", StructureRole.CASING),
+                LayerLayout.part('L', "quantum_gold_lattice_stabilizer", StructureRole.CASING),
+                LayerLayout.part('S', "quantum_stabilization_substrate", StructureRole.CASING),
+                LayerLayout.part('R', "entanglement_channel_module", StructureRole.CASING),
+                LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
+                LayerLayout.part('D', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111"))
         );
     }
 

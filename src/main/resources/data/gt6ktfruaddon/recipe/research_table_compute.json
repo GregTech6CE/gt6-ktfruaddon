@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "CMC",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_iron"
+    },
+    "C": {
+      "item": "gt6ce:circuit_basic"
+    },
+    "R": {
+      "item": "gt6ce:gear_gt_small_bronze"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_table_compute",
+    "count": 1
+  }
+}

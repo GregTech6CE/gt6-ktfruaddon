@@ -13,6 +13,7 @@ public final class ResearchMonitor extends BehaviorBase {
     @Override
     public void tick(MachineBehaviorContext context) {
         ResearchNetwork.update(context);
+        QuantumResearch.advance(context);
         context.panel().working(false);
     }
 
@@ -23,6 +24,7 @@ public final class ResearchMonitor extends BehaviorBase {
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
+        if (QuantumResearch.submit(context, player, hand)) return true;
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         ResearchNetwork.remember(player.getUUID(), context);
         player.displayClientMessage(Component.translatable(

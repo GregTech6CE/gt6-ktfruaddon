@@ -44,9 +44,10 @@ KNOWN = {
     18002: "tank_wall",
     18006: "titanium_wall",
     18009: "steel_wall",
+    18010: "bronze_wall",
     18041: "large_niobium_titanium_coil",
 }
-SHARED = {18002, 18006, 18009, 18041, 31000, 31200, 31040, 31041}
+SHARED = {18010, 18002, 18006, 18009, 18041, 31000, 31200, 31040, 31041}
 
 CONST = {
     "mWall": 18006,
@@ -99,6 +100,11 @@ JOBS = [
     ("ai_fill_planning", "tile/multiblock/research/ai/AiFillPlanningCenter.java", ""),
     ("ai_pattern_recognition", "tile/multiblock/research/ai/AiPatternRecognitionCenter.java", ""),
     ("quantum_state_analysis_station", "tile/multiblock/research/QuantumStateAnalysisStation.java", NORMAL),
+    ("early_research_assembler", "tile/multiblock/research/EarlyResearchAssembler.java", ""),
+    ("subquantum_structure_analysis_station", "tile/multiblock/research/SubquantumStructureAnalysisStation.java", NORMAL),
+    ("subquantum_interferometer", "tile/multiblock/machine/SubquantumInterferometer.java", NORMAL),
+    ("quark_coupler", "tile/multiblock/machine/QuarkCoupler.java", QUANTUM),
+    ("quantum_organic_production_unit", "tile/multiblock/machine/QuantumOrganicProductionUnit.java", NORMAL),
 ]
 
 
@@ -296,6 +302,8 @@ def cell(kind, args, compute, names, fields):
                               ("part", names[fallback], "CASING")], "CASING")
         return ("block", compute, "CASING")
     if kind == "BlockPredicate":
+        if args.strip() == "Blocks.crafting_table":
+            return ("block", "minecraft:crafting_table", "CASING")
         if "glass" not in args.lower():
             raise SystemExit(f"unknown block {args}")
         return ("block", "minecraft:glass", "CASING")
@@ -351,6 +359,12 @@ def main():
         for layer in layers:
             for row in layer:
                 chars.update(ch for ch in row if ch != " ")
+        if layout in ("subquantum_interferometer", "quark_coupler") and "K" not in seen:
+            # Upstream marks the controller at the offset origin without a predicate.
+            if layers[0][2][2] != "K" or sum(row.count("K") for layer in layers for row in layer) != 1:
+                raise SystemExit("unexpected quantum controller")
+            specs.append(("K", "controller"))
+            seen.add("K")
         missing = chars - seen
         if missing:
             raise SystemExit(f"{layout} missing where for {missing}")
@@ -414,7 +428,8 @@ def main():
     a("    }")
     a("")
     a("    public static void addParts(List<LayoutPart> parts) {")
-    for name in sorted(parts):
+    # GT numbers parts by position. Append new parts after the 46c0949 sequence.
+    for name in sorted(parts, key=lambda key: (key in {"quark_phase_coil", "subquantum_anchor_layer"}, key)):
         material, hardness, _ = parts[name]
         a(f'        parts.add(LayoutPart.builder("{name}", "{material}").hardness({hardness:.1f}F).build());')
     a("    }")

@@ -23,6 +23,8 @@ import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
  * Card 19. The crucible heats a known iron charge. Item composition stays unread.
  */
 public final class CrucibleMachines implements Feature {
+    public static final Map<String, String> ARTISAN = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.of(
+            "artisan_tank_ceramic", "Ceramic", "artisan_tank_chrome", "Chromium", "artisan_tank_iridium", "Iridium")));
     static final String CRUCIBLE = "electromagnet_crucible";
 
     private static final Map<String, Supplier<MachineBehavior>> BEHAVIORS = new Behaviors()
@@ -39,6 +41,8 @@ public final class CrucibleMachines implements Feature {
                 .build());
         return List.copyOf(machines);
     }
+
+    @Override public List<String> derivedBlockIds() { return List.copyOf(ARTISAN.keySet()); }
 
     @Override
     public List<StructureLayout> layouts() {

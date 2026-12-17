@@ -404,7 +404,7 @@ def spec_for(stem: str):
         return turbine_icon()
     if stem in ("fusion_tokamak_exp", "fusion_tokamak_t1"):
         return tokamak()
-    if stem in ("mask_aligner_uv", "mask_aligner_duv", "mask_aligner_euv", "research_assembler", "research_reactor", "optical_microscope"):
+    if stem in ("mask_aligner_uv", "mask_aligner_duv", "mask_aligner_euv", "early_research_assembler", "research_assembler", "research_reactor", "optical_microscope"):
         return mask_zero()
     if stem == "mask_aligner_uv_plus":
         return mask_one()
@@ -433,6 +433,11 @@ def spec_for(stem: str):
         "quantum_gold_chamber",
         "quantum_observation_tower",
         "quantum_state_analysis_station",
+        "subquantum_structure_analysis_station",
+        "quantum_organic_production_unit",
+        "subquantum_interferometer",
+        "quark_coupler",
+        "dust_storage",
         "quantum_communication_relay",
         "quantum_compute_center",
         "compute_user",
@@ -473,6 +478,7 @@ def write_json(path: Path, data: dict) -> None:
 def retarget_item(stem: str, parent: str) -> None:
     path = ITEMS / f"{stem}.json"
     if not path.is_file():
+        write_json(path, {"parent": parent})
         return
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     current = data.get("parent", "")
@@ -520,7 +526,9 @@ def main() -> None:
         placeholder_file.unlink()
     mapped = []
     skipped = []
-    for state in sorted(BLOCKSTATES.glob("*.json")):
+    from generate_structure_assets import MACHINES
+    targets = set(BLOCKSTATES.glob("*.json")) | {BLOCKSTATES / f"{name}.json" for name in MACHINES}
+    for state in sorted(targets):
         stem = state.stem
         before = len(MISSING)
         states = spec_for(stem)

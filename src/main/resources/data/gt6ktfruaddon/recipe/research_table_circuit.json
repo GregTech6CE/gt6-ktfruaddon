@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "PMP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:plate_iron"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "M": {
+      "item": "gt6ce:gear_gt_small_bronze"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_table_circuit",
+    "count": 1
+  }
+}

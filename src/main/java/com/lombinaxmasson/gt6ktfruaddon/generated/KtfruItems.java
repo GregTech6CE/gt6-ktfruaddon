@@ -1,6 +1,6 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
- * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
+ * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 37c60c5986164187a542ad2d4d09c3420e8434ff
  * GT6CE: 4187ac55d274bef9554e8fc441062f4e18120919
  * Generate from repository root: python tools/generate_items.py
  * Adaptations: none in this file.
@@ -467,6 +467,24 @@ public final class KtfruItems {
             "tokamak_neutron_data",
             "laser_fusion_compression_data",
             "laser_fusion_neutron_data",
+            "subquantum_interference_data",
+            "quark_evidence_up",
+            "quark_evidence_down",
+            "quark_evidence_strange",
+            "quark_evidence_charm",
+            "quark_evidence_bottom",
+            "quark_evidence_top",
+            "light_quark_coupling_sample",
+            "heavy_quark_coupling_sample",
+            "etched_gold_marked_sample",
+            "etched_gold_retention_sample",
+            "etched_gold_addressed_sample",
+            "etched_gold_verified_sample",
+            "etched_gold_retention_data",
+            "etched_gold_addressing_data",
+            "etched_gold_isolation_data",
+            "nuclear_binding_response_data",
+            "nuclear_scale_confinement_data",
             "tech_research_data",
             "tech_research_data0",
             "tech_research_data1",
@@ -540,6 +558,8 @@ public final class KtfruItems {
             "tech_research_data69",
             "tech_research_data70",
             "tech_research_data71",
+            "tech_research_data72",
+            "tech_research_data73",
             "properties_filter");
 
     public static final Map<String, DeferredHolder<Item, Item>> BY_PATH;

@@ -4,7 +4,7 @@ Every location can be overridden with an environment variable, so the scripts do
 the repositories were cloned. A missing or mismatched input stops the script with one message that
 says what to provide.
 
-  KTFRU_UPSTREAM         kTFRUAddon checkout          default <repo>/kTFRUAddon (git-ignored)
+  KTFRU_UPSTREAM         kTFRUAddon checkout          default <repo>/.ktfru-src or <repo>/kTFRUAddon (git-ignored)
   GT6CE_SOURCE           GT6CE source tree            default <repo>/.gt6ce-src (tools/build-gt6ce.ps1)
   GT6_REF                original GregTech 6 sources  default <repo>/../gt6_source_code, else <GT6CE_SOURCE>/work/gt6-ref
   ALLOW_INPUT_MISMATCH=1 run even when a checkout is not at the pinned commit
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # The kTFRUAddon commit the committed generated files were taken from (docs/porting-strategy.md).
 UPSTREAM_URL = "https://github.com/kuzuanpa/kTFRUAddon"
-UPSTREAM_COMMIT = "46c094952164d919a3273816a68329fbcdf95320"
+UPSTREAM_COMMIT = "37c60c5986164187a542ad2d4d09c3420e8434ff"
 
 # The GT6CE commit the addon is built against; tools/build-gt6ce.ps1 checks it out into .gt6ce-src.
 PIN_FILE = ROOT / "libs" / "gt6ce" / "build-commit.txt"
@@ -32,7 +32,7 @@ def _from_env(name: str, default: Path) -> Path:
     return Path(value).expanduser().resolve() if value else default
 
 
-UPSTREAM = _from_env("KTFRU_UPSTREAM", ROOT / "kTFRUAddon")
+UPSTREAM = _from_env("KTFRU_UPSTREAM", ROOT / (".ktfru-src" if (ROOT / ".ktfru-src").is_dir() else "kTFRUAddon"))
 GT6_ROOT = _from_env("GT6CE_SOURCE", ROOT / ".gt6ce-src")
 
 

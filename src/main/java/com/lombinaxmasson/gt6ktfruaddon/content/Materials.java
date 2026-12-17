@@ -166,6 +166,7 @@ public final class Materials implements AddonMaterialContributor {
                 MaterialDeclaration.builder("Iridiumoxide").displayName("Iridiumoxide").color(0x5B504A).chemicalFormula("IrO₂").meltingPointKelvin(1473).boilingPointKelvin(1973).density(1F).dust().build(),
                 MaterialDeclaration.builder("Palladiumoxide").displayName("Palladiumoxide").color(0x3B3734).chemicalFormula("PdO₄").meltingPointKelvin(1143).boilingPointKelvin(1873).density(1F).dust().build(),
                 MaterialDeclaration.builder("MirrorGold").displayName("Mirror Gold").color(0xE6DC80).chemicalFormula("Mg").meltingPointKelvin(1337).boilingPointKelvin(3129).density(1F).metal().build(),
+                MaterialDeclaration.builder("EtchedGold").displayName("Etched Gold").color(0xEECC56).chemicalFormula("Eg").meltingPointKelvin(3800).boilingPointKelvin(6200).density(1F).metal().build(),
                 MaterialDeclaration.builder("QuantumGold").displayName("Quantum Gold").color(0xB460FF).chemicalFormula("Qg").meltingPointKelvin(1553).boilingPointKelvin(4369).density(1F).metal().build(),
                 MaterialDeclaration.builder("Fluorobenzene").displayName("Fluorobenzene").color(0xDCEBF5).chemicalFormula("C₆H₅F").meltingPointKelvin(232).boilingPointKelvin(358).density(1F).liquid().build(),
                 MaterialDeclaration.builder("Fluorotoluene").displayName("4-Fluorotoluene").color(0xE1F0F5).chemicalFormula("C₇H₇F").meltingPointKelvin(178).boilingPointKelvin(389).density(1F).liquid().build(),
@@ -306,7 +307,7 @@ public final class Materials implements AddonMaterialContributor {
                 "Gold", "Platinum", "Palladium", "Rhodium", "Iridium", "OsmiumElemental", "intellite",
                 "Tungsten", "Molybdenum",
                 "Carbon", "Silicon", "Germanium", "Gallium", "Indium",
-                "Deuterium", "Tritium", "Uranium", "Thorium", "Naquadria");
+                "Deuterium", "Tritium", "Uranium", "Thorium", "Naquadria", "Nitrogen", "Fluorine", "Chlorine", "Sulfur");
         return List.of(
                 prefix("flywheel", "", " Flywheel", 8, "item/material_icons/flywheel", List.of(), tool, flywheelExcluded),
                 prefix("bladeLargeTurbine", "Large ", " Turbine Blade", 2, "item/material_icons/blade_large_turbine", turbineMaterials, turbine, turbineExcluded),

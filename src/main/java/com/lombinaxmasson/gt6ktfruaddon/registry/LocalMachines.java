@@ -35,7 +35,9 @@ public final class LocalMachines {
                 return machine.bindType(BlockEntityType.Builder.of(machine::newBlockEntity, machine).build(null));
             });
             bus.addListener((RegisterCapabilitiesEvent event) -> {
-                if (!spec.items().isEmpty())
+                if (spec.energy().type().equals(gregtech.api.energy.EnergyType.RF))
+                    event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, entity.get(), MachineEntity::forgeEnergy);
+                if (!spec.items().isEmpty() || spec.hasBulkStorage())
                     event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, entity.get(), MachineEntity::items);
                 if (!spec.fluids().isEmpty())
                     event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, entity.get(), MachineEntity::tanks);

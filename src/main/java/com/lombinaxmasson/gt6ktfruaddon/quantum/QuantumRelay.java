@@ -45,7 +45,7 @@ public final class QuantumRelay extends BehaviorBase {
 
     static final Slots SLOTS = new Slots(List.of(0), List.of(1), List.of(), List.of());
     private final RecipeRunner runner = new RecipeRunner(SLOTS, List.of(RecipeMaps.QUANTUM_COMMUNICATION))
-            .energy("EU").after(context -> context.energy().generateMain(QU_PER_RECIPE));
+            .energy("EU").overclock(5, 1).after(context -> context.energy().generateMain(QU_PER_RECIPE));
 
     @Override
     public void tick(MachineBehaviorContext context) {

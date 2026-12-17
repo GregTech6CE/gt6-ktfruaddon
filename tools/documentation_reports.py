@@ -69,6 +69,9 @@ def reports():
             block = aliases.get(block, block)
             if block in hits:
                 hits[block].append(args[0].strip('"'))
+    handwritten = (JAVA / 'registry/Recipes.java').read_text(encoding='utf-8-sig')
+    for block in re.findall(r'\bblockOutput\("([^"]+)"\)', handwritten):
+        hits[block].append('registry/Recipes.java')
     for path in sorted((ROOT / 'src/main/resources/data').glob('*/recipe/**/*.json')):
         recipe = json.loads(path.read_text(encoding='utf-8-sig'))
         result = recipe.get('result', {})
@@ -79,7 +82,7 @@ def reports():
     availability = ['# 方块生存配方产物清单', '',
         '先执行 `gradlew documentationInventory`，再由 `python tools/documentation_reports.py` 生成。方块全集由 `gradlew documentationInventory` 从 Features.blockIds() 导出；机器、零件、气罐和管道均包含（包括 GT6CE 动态生成资源的方块）。', '',
         f'共 {len(blocks)} 个方块；{found} 个出现在所扫描配方产物，{len(blocks)-found} 个未发现。扫描 {count} 行生成源配方及 data/*/recipe/**/*.json。', '',
-        '这是静态直接产物索引，不证明输入、能源、研究条件或整条生存链可达。未发现也不等于创造专属：不扫描 GT6CE 自动生成配方、数据包覆盖、掉落或玩家操作产物。手写 registry/Recipes.java 当前没有自有方块输出；新增此类输出时需扩展扫描器。', '',
+        '这是静态直接产物索引，不证明输入、能源、研究条件或整条生存链可达。未发现也不等于创造专属：不扫描 GT6CE 自动生成配方、数据包覆盖、掉落或玩家操作产物。手写 registry/Recipes.java 通过 `blockOutput` 标出的方块也已计入。', '',
         '| 方块 id（命名空间 gt6ktfruaddon） | 直接配方产物 | 来源 |', '| --- | --- | --- |']
     for block, refs in hits.items():
         availability.append(f'| `{block}` | {"有" if refs else "未发现"} | {"；".join(sorted(set(refs))) or "—"} |')

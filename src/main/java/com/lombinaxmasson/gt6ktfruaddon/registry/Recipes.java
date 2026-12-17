@@ -8,6 +8,7 @@ import gregtech.api.addon.platform.AddonRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.generated.KtfruItems;
 import com.lombinaxmasson.gt6ktfruaddon.generated.SourceRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
+import com.lombinaxmasson.gt6ktfruaddon.quantum.OrganicSynthesis;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeTiming;
 
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +26,12 @@ public final class Recipes {
 
     public static void register() {
         SourceRecipes.register();
+        OrganicSynthesis.register();
+        organicFeedstocks();
+        // Four double plates plus two single plates. GT6CE has no double ceramic plate.
+        require(AddonRecipes.map("gt.recipe.assembler").add(AddonRecipes.Line.builder()
+                .itemInputs(prefix("plate", "Ceramic", 10)).itemOutputs(blockOutput("artisan_tank_ceramic"))
+                .energyPerTick(16).duration(100).build()), "ceramic artisan tank");
         fuelBattery();
         fuelDeburn();
         lightMixer();
@@ -176,10 +183,33 @@ public final class Recipes {
                 timing.duration(), timing.euPerTick(), 1_048_576L)), RecipeMaps.FUSION_TOKAMAK);
     }
 
+    /** PurityRefining.java:101–115. The final laser step is extracted by the generator. */
+    private static void organicFeedstocks() {
+        for (String material : List.of("Nitrogen", "Fluorine", "Chlorine", "Sulfur")) {
+            boolean solid = material.equals("Sulfur");
+            String gas = material.equals("Nitrogen") ? material : "GenGas_" + material;
+            var input = solid ? dust(material, 4) : AddonItems.selectorTag(0);
+            var row = AddonRecipes.Line.builder().itemInputs(input)
+                    .fluidInputs(solid ? fluid("Water", 1000) : fluid(gas, 250))
+                    .itemOutputs(prefix("dustCommercialPure", material, 3)).energyPerTick(512).duration(400);
+            if (!solid) row.keptInputs(0);
+            require(AddonRecipes.map(solid ? "gt.recipe.centrifuge" : "gt.recipe.freezer").add(row.build()), material);
+            add("gt.recipe.centrifuge", new ItemStack[]{prefix("dustCommercialPure", material, 4)},
+                    new ItemStack[]{prefix("dustAnalyticalPure", material, 3)}, one("DistW", 1000),
+                    new FluidStack[0], RecipeTiming.ticks(800).euPerTick(512));
+        }
+    }
+
     private static void add(String map, ItemStack[] itemsIn, ItemStack[] itemsOut,
             FluidStack[] fluidsIn, FluidStack[] fluidsOut, RecipeTiming timing) {
         require(AddonRecipes.map(map).add(new AddonRecipes.Line(
                 itemsIn, itemsOut, fluidsIn, fluidsOut, timing.duration(), timing.euPerTick(), 0)), map);
+    }
+
+    private static ItemStack blockOutput(String id) {
+        var key = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                com.lombinaxmasson.gt6ktfruaddon.Ktfru.MODID, id);
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(key).orElseThrow());
     }
 
     private static ItemStack dust(String material, int count) {

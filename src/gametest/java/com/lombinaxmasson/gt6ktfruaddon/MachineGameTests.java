@@ -3,6 +3,14 @@ package com.lombinaxmasson.gt6ktfruaddon;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE;
 
+import java.util.List;
+
+import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
+import com.lombinaxmasson.gt6ktfruaddon.generated.KtfruItems;
+import com.lombinaxmasson.gt6ktfruaddon.heat.ArtisanTank;
+import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
+import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.addon.platform.AddonRecipes;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineEntity;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineMenu;
 import com.lombinaxmasson.gt6ktfruaddon.gas.GasMachines;
@@ -10,6 +18,9 @@ import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 import gregtech.api.addon.platform.AddonFluids;
 import gregtech.api.addon.platform.EnergyBlock;
 import gregtech.api.energy.EnergyType;
+import gregtech.api.machine.BlockFace;
+import gregtech.api.material.GTValues;
+import gregtech.api.material.MaterialKey;
 
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
@@ -23,6 +34,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -251,6 +263,165 @@ public final class MachineGameTests {
             test.assertTrue(valve.structure().formed(), "repaired shell failed to rebind");
             test.succeed();
         });
+    }
+
+    @GameTest(template = ROOM)
+    public static void dustStorageConservesMaterialAcrossReload(GameTestHelper test) {
+        var machine = place(test, CENTER, "dust_storage");
+        var pos = machine.pos();
+        var level = test.getLevel();
+        var wall = BuiltInRegistries.BLOCK.getOptional(Gt6ce.id("tank_wall")).orElseThrow();
+        for (int x = -2; x <= 2; x++) for (int y = 0; y <= 2; y++) for (int z = 0; z <= 2; z++) {
+            if (x == 0 && y == 0 && z == 0) continue;
+            boolean cell = y == 1 && z == 1 && Math.abs(x) <= 1;
+            level.setBlockAndUpdate(pos.offset(x, y, z), (cell ? local("dust_storage_cell") : wall).defaultBlockState());
+        }
+        test.runAfterDelay(4, () -> {
+            test.assertTrue(machine.structure().formed(), "dust storage structure");
+            var io = machine.items(Direction.NORTH);
+            var copper = AddonItems.stack("dust", "Copper");
+            test.assertTrue(io.insertItem(0, copper, false).isEmpty(), "copper dust");
+            var small = AddonItems.stack("dustSmall", "Iron", 4);
+            test.assertTrue(io.insertItem(0, small, true).isEmpty(), "small dust simulation");
+            test.assertTrue(io.extractItem(7, 64, true).isEmpty(), "simulation created inventory");
+            test.assertTrue(io.insertItem(0, small, false).isEmpty(), "small dust insert");
+            test.assertValueEqual(io.extractItem(7, 64, true).getCount(), 1, "one full dust");
+            test.assertTrue(ItemStack.matches(io.extractItem(2, 64, false), copper), "clear first material");
+            reload(test, pos);
+            test.assertTrue(io.extractItem(7, 64, false).isEmpty(), "detached storage");
+        });
+        test.runAfterDelay(9, () -> {
+            var io = ((MachineEntity) level.getBlockEntity(pos)).items(Direction.NORTH);
+            var out = io.extractItem(7, 64, false);
+            test.assertTrue(ItemStack.matches(out, AddonItems.stack("dust", "Iron")), "restored dust");
+            test.assertTrue(io.extractItem(7, 64, false).isEmpty(), "duplicate dust");
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM)
+    public static void artisanTankRetainsHeatAndFluid(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(CENTER);
+        for (var id : Features.get().artisanTanks().keySet()) {
+            level.setBlockAndUpdate(pos, local(id).defaultBlockState());
+            var tank = (ArtisanTank.Vessel) level.getBlockEntity(pos);
+            var io = fluids(level, pos);
+            var water = AddonFluids.still("Water", 15000);
+            test.assertValueEqual(io.fill(water, SIMULATE), 14400, id);
+            test.assertValueEqual(io.fill(water, EXECUTE), 14400, id);
+            long initial = tank.temperature();
+            tank.doInject(EnergyType.HU, Direction.UP, 1, 100, true);
+            long hot = tank.temperature();
+            test.assertTrue(hot > initial, "HU input");
+            reload(test, pos);
+            var restored = (ArtisanTank.Vessel) level.getBlockEntity(pos);
+            test.assertValueEqual(restored.temperature(), hot, "saved heat");
+            test.assertValueEqual(restored.handler().drain(15000, SIMULATE).getAmount(), 14400, id);
+            test.assertValueEqual(restored.handler().drain(15000, EXECUTE).getAmount(), 14400, id);
+            test.assertTrue(io.drain(1, EXECUTE).isEmpty(), "detached tank");
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = ROOM)
+    public static void organicSynthesisRequiresMatchingScan(GameTestHelper test) {
+        var stick = new ItemStack(BuiltInRegistries.ITEM.get(Gt6ce.id("usb3_stick")));
+        var inputs = List.of(stick, AddonItems.stack("dustAbsolutelyPure", "Carbon"),
+                AddonItems.stack("dustAbsolutelyPure", "Nitrogen"), AddonItems.stack("dustAbsolutelyPure", "Sulfur"));
+        var water = List.of(AddonFluids.still("Water", 1000));
+        var map = AddonRecipes.map(RecipeMaps.ORGANIC);
+        test.assertTrue(map.find(inputs, water, true, 5, 1) == null, "blank stick");
+        Gt6ce.writeScan(stick, "PVC");
+        test.assertTrue(map.find(inputs, water, true, 5, 1) == null, "missing chlorine");
+        Gt6ce.writeScan(stick, "Plastic");
+        var line = map.find(inputs, water, true, 5, 1);
+        test.assertTrue(line != null && line.keptInputs().length == 1 && line.keptInputs()[0] == 0, "keep plastic scan");
+        test.succeed();
+    }
+
+    @GameTest(template = ROOM)
+    public static void earlyAssemblerUsesForgeEnergy(GameTestHelper test) {
+        var machine = place(test, CENTER, "early_research_assembler");
+        var wall = BuiltInRegistries.BLOCK.getOptional(Gt6ce.id("bronze_wall")).orElseThrow();
+        for (int x = 0; x < 3; x++) for (int y = 0; y < 2; y++)
+            test.getLevel().setBlockAndUpdate(machine.pos().offset(-x, y, 1), wall.defaultBlockState());
+        test.getLevel().setBlockAndUpdate(machine.pos().west(), Blocks.CRAFTING_TABLE.defaultBlockState());
+        test.getLevel().setBlockAndUpdate(machine.pos().west(2), wall.defaultBlockState());
+        var energy = test.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, machine.pos(), Direction.EAST);
+        test.assertTrue(energy != null && energy.canReceive() && !energy.canExtract(), "RF input");
+        test.assertValueEqual(energy.receiveEnergy(64, true), 64, "simulation");
+        test.assertValueEqual(machine.mainStored(), 0L, "simulation charged machine");
+        test.assertValueEqual(energy.receiveEnergy(64, false), 64, "accepted FE");
+        test.assertValueEqual(machine.mainStored(), 64L, "RF stored");
+        test.runAfterDelay(1, () -> {
+            var flows = machine.readings();
+            test.assertValueEqual(flows.size(), 1, "RF meter");
+            var packet = flows.keySet().iterator().next();
+            test.assertTrue(!packet.output() && packet.size() == 64 && flows.get(packet) == 1L, "accepted FE only");
+        });
+        test.runAfterDelay(2, () -> {
+            test.assertTrue(machine.readings().isEmpty(), "expired RF reading");
+            test.assertTrue(machine.structure().formed(), "early assembler structure");
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM)
+    public static void interferometerDistinguishesGases(GameTestHelper test) {
+        var map = AddonRecipes.map(RecipeMaps.SUBQUANTUM);
+        var inputs = List.of(KtfruItems.stack("subquantum_interference_data", 1),
+                KtfruItems.stack("quantum_control_element", 1), AddonItems.stack("dustAbsolutelyPure", "intellite", 4));
+        for (var gas : List.of("Hydrogen", "Helium")) {
+            var line = map.find(inputs, List.of(AddonFluids.still(gas, 8000)), true, 4, 4);
+            var evidence = KtfruItems.stack(gas.equals("Hydrogen") ? "quark_evidence_up" : "quark_evidence_down", 8);
+            test.assertTrue(line != null && ItemStack.matches(line.itemOutputs()[0], evidence), gas);
+            test.assertTrue(map.find(inputs, List.of(AddonFluids.still(gas, 7999)), true, 4, 4) == null, "short " + gas);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 90)
+    public static void monitorKeepsQuantumResearch(GameTestHelper test) {
+        var machine = place(test, CENTER, "research_monitor");
+        var player = test.makeMockPlayer(GameType.SURVIVAL);
+        var monitor = Features.get().createBehavior("research_monitor");
+        for (var stack : List.of(AddonItems.stack("nugget", "intellite", 28), AddonItems.stack("dustTiny", "Naquadria", 4))) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            test.assertTrue(monitor.onUse(machine, player, InteractionHand.MAIN_HAND), "unrecognized material " + stack);
+            test.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() || player.isCreative(),
+                    "unconsumed material " + stack);
+        }
+        machine.state().setLong("analysis", 64);
+        test.runAfterDelay(25, () -> {
+            String tree = machine.state().getString("tree");
+            test.assertTrue(tree.contains("quantum_state_analysis_station") && tree.contains("quantum_compute_t1"), tree);
+            test.assertTrue(!tree.contains("subquantum_interferometer"), "premature unlock");
+            com.lombinaxmasson.gt6ktfruaddon.research.ResearchNetwork.addAnalysis(test.getLevel(), machine.pos(), 128);
+        });
+        test.runAfterDelay(50, () -> {
+            reload(test, machine.pos());
+            var restored = (MachineEntity) test.getLevel().getBlockEntity(machine.pos());
+            test.assertTrue(restored.state().getString("tree").contains("subquantum_interferometer"), "lost unlock");
+            test.assertValueEqual(restored.state().getLong("analysis"), 192L, "analysis count");
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM)
+    public static void artisanTankAcceptsMoltenMetalFromAbove(GameTestHelper test) {
+        var pos = test.absolutePos(CENTER);
+        test.getLevel().setBlockAndUpdate(pos, local("artisan_tank_iridium").defaultBlockState());
+        var tank = (ArtisanTank.Vessel) test.getLevel().getBlockEntity(pos);
+        var iron = new MaterialKey("Iron");
+        test.assertValueEqual(tank.fillMold(iron, GTValues.U, 1900, BlockFace.DOWN), 0L, "wrong mold side");
+        test.assertValueEqual(tank.fillMold(iron, GTValues.U, 1900, BlockFace.UP), GTValues.U, "molten iron");
+        test.assertValueEqual(tank.handler().getFluidInTank(0).getAmount(), 144, "one ingot");
+        tank.doInject(EnergyType.CU, Direction.UP, 1, 1600, true);
+        test.assertTrue(tank.handler().drain(144, EXECUTE).isEmpty(), "cold iron");
+        tank.doInject(EnergyType.HU, Direction.UP, 1, 1600, true);
+        test.assertValueEqual(tank.handler().drain(144, EXECUTE).getAmount(), 144, "reheated iron");
+        test.succeed();
     }
 
     private static Block local(String id) {

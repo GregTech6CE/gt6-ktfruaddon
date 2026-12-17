@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "RMR",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_bronze"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_small_bronze"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_bronze"
+    },
+    "R": {
+      "item": "gt6ce:wire_fine_redalloy"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:early_research_assembler",
+    "count": 1
+  }
+}

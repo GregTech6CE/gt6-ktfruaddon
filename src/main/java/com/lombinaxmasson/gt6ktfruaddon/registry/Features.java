@@ -34,6 +34,7 @@ import com.lombinaxmasson.gt6ktfruaddon.power.Turbines;
 import com.lombinaxmasson.gt6ktfruaddon.processing.CatalyticMachines;
 import com.lombinaxmasson.gt6ktfruaddon.processing.DistillationMachines;
 import com.lombinaxmasson.gt6ktfruaddon.processing.OreProcessing;
+import com.lombinaxmasson.gt6ktfruaddon.processing.DustSilo;
 import com.lombinaxmasson.gt6ktfruaddon.processing.SingleBlockMachines;
 import com.lombinaxmasson.gt6ktfruaddon.quantum.QuantumMachines;
 import com.lombinaxmasson.gt6ktfruaddon.research.AiCenters;
@@ -92,7 +93,8 @@ public final class Features {
                     new MicrogravityMachines(),
                     new AiCenters(),
                     new CrucibleMachines(),
-                    new GeneratedStructures()));
+                    new GeneratedStructures(),
+                    new DustSilo()));
         }
         return instance;
     }
@@ -148,6 +150,8 @@ public final class Features {
         if (parts == null) parts = merged(Feature::parts);
         return parts;
     }
+
+    public Map<String, String> artisanTanks() { return CrucibleMachines.ARTISAN; }
 
     public synchronized List<CompressedGasTankDeclaration> gasTanks() {
         if (gasTanks == null) gasTanks = merged(Feature::gasTanks);

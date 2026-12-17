@@ -36,6 +36,9 @@ public final class RecipeMaps {
     public static final String MIRROR_GOLD_QUANTUMIZATION = "gt6ktfruaddon.recipe.mirror_gold_quantumization";
     public static final String COSMIC_RADIATION = "gt6ktfruaddon.recipe.cosmic_radiation";
     public static final String MICROGRAVITY_CRYSTAL = "gt6ktfruaddon.recipe.microgravity_crystal";
+    public static final String ORGANIC = "gt6ktfruaddon.recipe.quantum_organic";
+    public static final String SUBQUANTUM = "gt6ktfruaddon.recipe.subquantum_interferometry";
+    public static final String QUARK_COUPLING = "gt6ktfruaddon.recipe.quark_coupling";
     public static final String QUANTUM_GOLD = "gt6ktfruaddon.recipe.quantum_gold";
     public static final String QUANTUM_OBSERVATION = "gt6ktfruaddon.recipe.quantum_observation";
     public static final String QUANTUM_COMMUNICATION = "gt6ktfruaddon.recipe.quantum_communication";

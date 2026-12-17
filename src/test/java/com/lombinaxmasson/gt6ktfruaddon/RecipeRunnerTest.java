@@ -7,6 +7,31 @@ import com.lombinaxmasson.gt6ktfruaddon.core.behavior.*;
 class RecipeRunnerTest {
     static final Slots EMPTY = new Slots(List.of(),List.of(),List.of(),List.of());
     static AddonRecipes.Line line(long duration,long eu) { return new AddonRecipes.Line(null,null,null,null,duration,eu,0); }
+    @Test void overclockFreezesPenaltyAndOnlyBillsRemainingSteps() {
+        var machine = new FakeMachine();
+        machine.energy = 16;
+        var runner = new RecipeRunner(EMPTY, c -> line(3, 4)).overclock(8, Long.MAX_VALUE);
+        runner.tick(machine.context);
+        assertEquals(4, machine.longs.get("progress"));
+        assertEquals(6, machine.longs.get("runningDuration"));
+        assertEquals(0, machine.energy);
+        machine.energy = 12;
+        runner.tick(machine.context);
+        assertEquals(0, machine.longs.get("progress"));
+        assertEquals(4, machine.energy);
+    }
+    @Test void overclockRoundsUpLimitsSpeedAndSaturates() {
+        var machine = new FakeMachine();
+        machine.energy = 16;
+        new RecipeRunner(EMPTY, c -> line(5, 4)).overclock(5, 1).tick(machine.context);
+        assertEquals(7, machine.longs.get("runningDuration"));
+        assertEquals(1, machine.longs.get("progress"));
+        assertEquals(12, machine.energy);
+        machine.energy = Long.MAX_VALUE;
+        new RecipeRunner(EMPTY, c -> line(Long.MAX_VALUE, 1)).overclock(8, 2).tick(machine.context);
+        assertEquals(Long.MAX_VALUE, machine.longs.get("runningDuration"));
+        assertEquals(2, machine.longs.get("progress"));
+    }
     @Test void progressesAndPaysOncePerTickThenCompletes() {
         var machine=new FakeMachine();machine.energy=20;int[] completed={0};
         var runner=new RecipeRunner(EMPTY,c->line(2,3)).after(c->completed[0]++);
