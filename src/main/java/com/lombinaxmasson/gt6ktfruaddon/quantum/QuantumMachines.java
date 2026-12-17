@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -83,8 +83,8 @@ public final class QuantumMachines implements Feature {
                 .build();
     }
 
-    private static BehaviorMachine quantumRelay() {
-        return BehaviorMachine.builder(MachineCasing.builder(QUANTUM_RELAY, "Iridium")
+    private static MachineSpec quantumRelay() {
+        return MachineSpec.builder(MachineCasing.builder(QUANTUM_RELAY, "Iridium")
                         .machineType(QUANTUM_RELAY).build())
                 .energy(EnergyInput.builder(EnergyType.QU, QuantumRelay.QU_PER_TICK)
                         .faces(MachineFace.BOTTOM)

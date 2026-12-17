@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -98,7 +98,7 @@ public final class ComputeMachines implements Feature {
     }
 
     private static void emitter(List<AddonMachine> machines, String id) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
@@ -107,7 +107,7 @@ public final class ComputeMachines implements Feature {
 
     /** The source emits 512 EU. The bottom input keeps the behavior block able to form a structure. */
     private static void wireless(List<AddonMachine> machines, String id) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
@@ -115,24 +115,24 @@ public final class ComputeMachines implements Feature {
     }
 
     private static void array(List<AddonMachine> machines, String id, String material) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build());
     }
 
     private static void node(List<AddonMachine> machines, String id, String material, int slots) {
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI);
         for (int slot = 0; slot < slots; slot++) {
-            builder.item(GuiGrid.INPUT_X + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT);
+            builder.item(GuiGrid.INPUT_X + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, MachineSpec.SlotRole.INPUT);
         }
         machines.add(builder.build());
     }
 
     private static void computeNode(List<AddonMachine> machines, String id, String material) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build());

@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -48,8 +48,8 @@ public final class WirelessMachines implements Feature {
     }
 
     /** Nominal 4096 accepts 2048–8192 on the main input. */
-    private static BehaviorMachine inductiveTower() {
-        return BehaviorMachine.builder(MachineCasing.builder(INDUCTIVE, "Tungstensteel").machineType(INDUCTIVE).build())
+    private static MachineSpec inductiveTower() {
+        return MachineSpec.builder(MachineCasing.builder(INDUCTIVE, "Tungstensteel").machineType(INDUCTIVE).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 4096).faces(MachineFace.BOTTOM).capacity(WirelessTower.INDUCTIVE_CAPACITY).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .toggle("gt6ktfruaddon.wireless_battery.sealed", GuiGrid.TOGGLE_X, 64, true)
@@ -60,8 +60,8 @@ public final class WirelessMachines implements Feature {
      * Quantum hub accepts 1–32768 EU via auxiliary energy and 8192–32768 EU on the bottom.
      * The main buffer locks its type from the first packet, as the source does.
      */
-    private static BehaviorMachine quantumTower() {
-        return BehaviorMachine.builder(MachineCasing.builder(QUANTUM, "Naquadria").machineType(QUANTUM).build())
+    private static MachineSpec quantumTower() {
+        return MachineSpec.builder(MachineCasing.builder(QUANTUM, "Naquadria").machineType(QUANTUM).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 16384).anyType().faces(MachineFace.BOTTOM)
                         .capacity(WirelessTower.QUANTUM_CAPACITY).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 16384)
@@ -74,8 +74,8 @@ public final class WirelessMachines implements Feature {
                 .build();
     }
 
-    private static BehaviorMachine receiver(String id, String material, long voltage, long ampere) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+    private static MachineSpec receiver(String id, String material, long voltage, long ampere) {
+        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(voltage * ampere).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.EU, voltage, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)

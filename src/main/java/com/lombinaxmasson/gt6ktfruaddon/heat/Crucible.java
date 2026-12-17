@@ -1,6 +1,7 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.material.GregTechMaterials;
+import gregtech.api.material.property.MaterialProperties;
 import gregtech.api.addon.platform.AddonTools;
 import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
@@ -64,7 +65,8 @@ public final class Crucible extends BehaviorBase {
     }
 
     private static int melting() {
-        var iron = GregTechMaterials.find("Iron");
-        return iron.valid() ? iron.meltingPoint() : Integer.MAX_VALUE;
+        return GregTechMaterials.find("Iron")
+                .flatMap(iron -> iron.property(MaterialProperties.MELTING_POINT))
+                .orElse(Integer.MAX_VALUE);
     }
 }

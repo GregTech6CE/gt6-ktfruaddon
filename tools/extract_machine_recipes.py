@@ -150,19 +150,19 @@ DATA_TIERS = {
 U = 648_648_000
 CORE_PREFIX_FLAGS = {
     "dust": ("DUSTS",), "dustSmall": ("DUSTS",), "dustTiny": ("DUSTS",), "dustDiv72": ("DUSTS",),
-    "plate": ("PLATES", "MULTIPLATES"), "plateTiny": ("PLATES",), "plateCurved": ("PLATES",),
-    "plateDouble": ("MULTIPLATES", "PLATES"), "plateTriple": ("MULTIPLATES", "PLATES"),
-    "plateQuadruple": ("MULTIPLATES", "PLATES"), "plateQuintuple": ("MULTIPLATES", "PLATES"),
+    "plate": ("PLATES",), "plateTiny": ("PLATES", "plateTiny"), "plateCurved": ("PLATES",),
+    "plateDouble": ("MULTIPLATES",), "plateTriple": ("MULTIPLATES",),
+    "plateQuadruple": ("MULTIPLATES",), "plateQuintuple": ("MULTIPLATES",),
     "plateDense": ("DENSEPLATES",), "foil": ("FOILS",),
     "stick": ("STICKS",), "stickLong": ("STICKS",),
     "ingot": ("INGOTS",), "ingotHot": ("INGOTS_HOT", "INGOTS"),
-    "ingotDouble": ("MULTIINGOTS", "INGOTS"), "ingotTriple": ("MULTIINGOTS", "INGOTS"),
-    "ingotQuadruple": ("MULTIINGOTS", "INGOTS"), "ingotQuintuple": ("MULTIINGOTS", "INGOTS"),
-    "nugget": ("INGOTS",), "gem": ("GEMS",),
+    "ingotDouble": ("MULTIINGOTS",), "ingotTriple": ("MULTIINGOTS",),
+    "ingotQuadruple": ("MULTIINGOTS",), "ingotQuintuple": ("MULTIINGOTS",),
+    "nugget": ("INGOTS",), "gem": ("GEMS", "gem"), "plateGem": ("plateGem",),
     "gearGt": ("PARTS",), "gearGtSmall": ("PARTS",), "ring": ("PARTS",), "rotor": ("PARTS",),
     # OP.java:205-208: stick = STICKS, bolt = stick, screw = bolt.
     "bolt": ("STICKS",), "screw": ("STICKS",), "spring": ("PARTS",), "springSmall": ("PARTS",),
-    "itemCasing": ("PARTS",), "round": ("PARTS",),
+    "itemCasing": ("PARTS",), "round": ("round",), "lens": ("LENSES", "lens"),
 }
 # prefixList field to the registry name passed to PrefixDeclaration.
 PREFIX_FIELDS = {
@@ -672,7 +672,7 @@ def snake(name: str) -> str:
     return text.lower()
 
 
-def load_gt6_items() -> set[str]:
+def load_gt6_items(props: dict) -> set[str]:
     """Registered gt6ce block and item ids; dynamically registered items have no model file."""
     models = GT / "core" / "src" / "main" / "resources" / "assets" / "gt6ce" / "models" / "item"
     items = {path.stem for path in models.glob("*.json")} if models.is_dir() else set()
@@ -684,14 +684,16 @@ def load_gt6_items() -> set[str]:
             for key in keys
             if (match := re.fullmatch(r"(?:block|item)\.gt6ce\.(.+)", key))
         }
-    if items:
-        return items
-    with zipfile.ZipFile(RUNTIME_JAR) as jar:
-        return {
-            Path(name).stem
-            for name in jar.namelist()
-            if name.startswith("assets/gt6ce/models/item/") and name.endswith(".json")
-        }
+    if not items:
+        with zipfile.ZipFile(RUNTIME_JAR) as jar:
+            items.update(Path(name).stem for name in jar.namelist()
+                         if name.startswith("assets/gt6ce/models/item/") and name.endswith(".json"))
+    # MaterialPrefixes gates all four casing grades on MACHINE_CASINGS. BlockMaterialPrefix
+    # appends the lower-case material name to the snake-case prefix at registration time.
+    for material, data in props.items():
+        if "MACHINE_CASINGS" in data["flags"] and not data["hidden"]:
+            items.update(f"casing_machine_{grade}{material.lower()}" for grade in CASING_PREFIX.values())
+    return items
 
 
 def load_gt_electric_ids(symbols: dict[str, str]) -> dict[int, str]:
@@ -715,20 +717,34 @@ def load_gt_electric_ids(symbols: dict[str, str]) -> dict[int, str]:
 
 
 def load_materials():
+    # 1.0.10 stores form groups and tool data on the catalog definition. The
+    # generated classes now only map Java symbols to installed material names.
+    root = GT / "core/src/main/java/gregtech/content/material"
+    props = {}
+    definition = re.compile(r'MaterialDefinition\.builder\(\d+,\s*"([^"]+)"\)(.*?)\.build\(\)', re.S)
+    for path in (root / "catalog").glob("*.java"):
+        for name, body in definition.findall(path.read_text(encoding="utf-8")):
+            flags = {flag for group in re.findall(r'\.forms\(([^)]*)\)', body)
+                     for flag in re.findall(r'"([A-Za-z0-9_]+)"', group)}
+            properties = set(re.findall(r'MaterialProperty\.(\w+)', body))
+            registry = sanitize(name)
+            props[registry] = {
+                "gas": "GAS" in properties or "GASES" in flags,
+                "liquid": "LIQUID" in properties or "LIQUID" in flags,
+                "molten": "MOLTEN" in properties or "MOLTEN" in flags or "METAL" in properties,
+                "hidden": "HIDDEN" in properties,
+                "flags": flags,
+            }
+            tool = re.search(r'\.tools\([^,]+,[^,]+,\s*(\d+)L?,\s*(\d+)\)', body)
+            if tool:
+                props[registry].update(toolDurability=int(tool[1]), toolQuality=int(tool[2]))
     names = {}
-    kinds = {}
-    ids = {}
-    generated = GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "material" / "generated"
-    factory = re.compile(
-        r"public static final GTMaterial\s+(\w+)\s*=\s*(\w+)\(\s*(\d+)\s*,\s*\"([^\"]+)\""
-    )
-    for path in generated.glob("*.java"):
-        for match in factory.finditer(path.read_text(encoding="utf-8")):
-            field, kind, material_id, raw_name = match.groups()
-            registry = sanitize(raw_name)
-            names[field] = registry
-            kinds[registry] = kind
-            ids[registry] = material_id
+    for path in (root / "generated").glob("*.java"):
+        for field, name in re.findall(r'GTMaterial\s+(\w+)\s*=\s*GTMaterialRegistry\.requireInstalled\("([^"]+)"\)',
+                                      path.read_text(encoding="utf-8")):
+            names[field] = sanitize(name)
+    if not props or not names:
+        raise ValueError("missing GT6CE material definitions or symbols")
     symbols = dict(names)
     gt6 = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "generated" / "GT6Materials.java").read_text(encoding="utf-8")
     for match in re.finditer(
@@ -741,44 +757,13 @@ def load_materials():
     for alias, target in (("CrO2", "ChromiumDioxide"),):
         if target in names:
             symbols[alias] = names[target]
-    forms = {}
-    forms_text = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "generated" / "MaterialForms.java").read_text(encoding="utf-8")
-    for match in re.finditer(r"\"(\d+)\|([A-Z0-9_,]+)\"", forms_text):
-        forms[match.group(1)] = set(match.group(2).split(","))
-    props = {}
-    for registry, kind in kinds.items():
-        flags = forms.get(ids.get(registry, ""), set())
-        props[registry] = {
-            "gas": kind == "gas" or "GASES" in flags,
-            "liquid": kind == "liquid" or "LIQUID" in flags,
-            "molten": kind == "metal" or "MOLTEN" in flags or "METAL" in flags,
-            "kind": kind,
-            "flags": flags,
-        }
-    for path in generated.glob("*.java"):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            match = re.search(r"GTMaterial\s+(\w+)\s*=.*?setToolStats\(([^)]*)\)", line)
-            if not match:
-                continue
-            parts = split_args(match.group(2))
-            if len(parts) < 4:
-                continue
-            registry = names.get(match.group(1))
-            if not registry:
-                continue
-            try:
-                durability = int(re.sub(r"[LlFf]$", "", parts[2].strip()))
-                quality = int(re.sub(r"[LlFf]$", "", parts[3].strip()))
-            except ValueError:
-                continue
-            props[registry]["toolQuality"] = quality
-            props[registry]["toolDurability"] = durability
     return symbols, props
 
 
 def load_fluids():
     text = (GT / "core" / "src" / "main" / "java" / "gregtech" / "content" / "data" / "FluidCatalog.java").read_text(encoding="utf-8")
-    fields = {}
+    # GT6CE 1.0.10 resolves AddonFluids.still("Water", ...) to vanilla water directly.
+    fields = {"Water": "minecraft:water"}
     by_registry = {}
     for match in re.finditer(r"fluid\(\s*\"([^\"]+)\"\s*,\s*\"([^\"]+)\"", text):
         field, registry = match.groups()
@@ -804,9 +789,9 @@ def load_addon():
             if re.search(rf"\.{flag}\(\)", body):
                 flags.add(flag)
         addon[name] = flags
-    for match in re.finditer(r'new MaterialFormRequest\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)', text):
-        mat, form = match.groups()
-        addon.setdefault(mat, set()).add(form)
+    for group, body in re.findall(r'for \(String polymer : List\.of\(([^)]+)\)\) \{([^}]+)\}', text):
+        for mat in re.findall(r'"([^"]+)"', group):
+            addon.setdefault(mat, set()).update(re.findall(r'registerForm\(polymer, "([^"]+)"\)', body))
     return addon
 
 
@@ -830,7 +815,10 @@ class World:
         self.item_prefixes, self.block_prefixes = load_prefixes()
         self.addon = load_addon()
         self.own_items = json.loads((ROOT / "tools" / "own_items.json").read_text(encoding="utf-8"))
-        self.gt_items = load_gt6_items()
+        self.gt_items = load_gt6_items(self.props)
+        self.form_substitutions = {
+            (row["prefix"], row["material"]) for row in generated.load_mappings()["form_substitutions"]
+        }
         self.gt_electric = load_gt_electric_ids(self.symbols)
 
     def material_name(self, expr: str) -> str:
@@ -866,7 +854,7 @@ class World:
         raise Skip(f"材料 {expr}")
 
     def form_allowed(self, prefix: str, material: str) -> None:
-        if prefix in OWN_PREFIXES:
+        if prefix in OWN_PREFIXES or (prefix, material) in self.form_substitutions:
             return
         if prefix in self.block_prefixes or prefix not in self.item_prefixes:
             raise Skip(f"前缀没有物品 {prefix}")
@@ -874,12 +862,6 @@ class World:
             flags = self.props.get(material, {}).get("flags", set())
             if not flags:
                 return
-            # The port generates fine wire from GENERATE_WIRE, not from the GT6 WIRES form flag.
-            if prefix == "wireFine":
-                kind = self.props.get(material, {}).get("kind", "")
-                if "WIRES" in flags or kind in ("metal", "alloy") or {"PARTS", "INGOTS"} <= flags:
-                    return
-                raise Skip(f"材料没有{prefix} {material}")
             needed = CORE_PREFIX_FLAGS.get(prefix)
             if prefix.startswith("wire") or prefix.startswith("cable"):
                 needed = ("WIRES",)
@@ -1420,7 +1402,7 @@ def purity_row(world: World, line: int, material: str, prefix_in: str, prefix_ou
     }
 
 
-def purity_rows(world: World, file_name: str, line: int, raw: str):
+def purity_rows(world: World, file_name: str, line: int, raw: str, skips: list):
     """PurityRefining and recipePrefixItems keep the material in a variable."""
     compact = re.sub(r"\s+", "", raw)
     if file_name.endswith("recipePrefixItems.java"):
@@ -1437,12 +1419,14 @@ def purity_rows(world: World, file_name: str, line: int, raw: str):
                     quality = props.get("toolQuality", 0)
                     durability = props.get("toolDurability", 0)
                     duration = max(quality, 1) * durability // 2
+                    if duration <= 0:
+                        raise Skip(f"缺少工具耐久 {registry}")
                     rows.append({
                         "file": "recipePrefixItems.java",
                         "line": line,
                         "map": "CNC",
                         "eu": 32,
-                        "duration": max(1, duration),
+                        "duration": duration,
                         "special": 0,
                         "items_in": [
                             ("circuit", 1, 1),
@@ -1459,8 +1443,8 @@ def purity_rows(world: World, file_name: str, line: int, raw: str):
                         "kept": None,
                         "d_tier": False,
                     })
-                except Skip:
-                    continue
+                except Skip as skip:
+                    skips.append(("CNC", file_name, line, skip.reason, compact[:180]))
             return rows
         if "turbineLargeSteam.mat(" in compact and "FlawDetector" in compact:
             return [
@@ -1790,6 +1774,10 @@ def emit(rows: list[dict]) -> str:
         body.append("    }")
         methods.append("\n".join(body))
     mappings = generated.load_mappings()
+    java_mappings = generated.java_mappings(mappings)
+    gt_id = "path"
+    if mappings["gt_substitutions"]:
+        gt_id = "switch (path) {\n" + java_mappings["gt_substitutions"] + "\n            default -> path;\n        }"
     return generated.header("extract_machine_recipes.py", mappings) + """package com.lombinaxmasson.gt6ktfruaddon.generated;
 
 import java.util.LinkedHashSet;
@@ -1917,10 +1905,7 @@ public final class SourceRecipes {{
     }}
 
     private static ItemStack gt(String path, int count) {{
-        String id = switch (path) {{
-{gt_substitutions}
-            default -> path;
-        }};
+        String id = {gt_id};
         Item item = BuiltInRegistries.ITEM.get(Gt6ce.id(id));
         if (item == null || item == Items.AIR) {{
             PROBLEMS.add("gt6ce " + path);
@@ -1955,7 +1940,7 @@ public final class SourceRecipes {{
         return stack;
     }}
 }}
-""".format(calls="\n".join(calls), methods="\n\n".join(methods), **generated.java_mappings(mappings))
+""".format(calls="\n".join(calls), methods="\n\n".join(methods), gt_id=gt_id, **java_mappings)
 
 
 def recipe_text(row: dict) -> str:
@@ -2024,7 +2009,7 @@ def main():
                     special_val = 0
             args = split_args(call_body)
             try:
-                expanded = purity_rows(world, file_name, line, raw)
+                expanded = purity_rows(world, file_name, line, raw, skips)
                 if expanded is not None:
                     rows.extend(expanded)
                     continue

@@ -1,9 +1,9 @@
 package com.lombinaxmasson.gt6ktfruaddon.kinetic;
 
-import gregtech.api.addon.machine.BehaviorRangeRules;
 import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Tiers;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineWorld;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -92,6 +92,7 @@ public final class Miner extends BehaviorBase {
                 break;
             }
             BlockPos target = origin.offset(x, y, z);
+            if (!level.hasChunkAt(target)) break;
             BlockState block = level.getBlockState(target);
             float hardness = block.getDestroySpeed(level, target);
             float dig = tool.getDestroySpeed(block);
@@ -125,6 +126,7 @@ public final class Miner extends BehaviorBase {
         }
         BlockPos origin = context.pos();
         BlockPos target = origin.offset(state.getInt("x"), state.getInt("y"), state.getInt("z"));
+        if (!context.level().hasChunkAt(target)) return;
         BlockState block = context.level().getBlockState(target);
         if (block.isAir() || context.world().breakBlock(target)) {
             int[] next = advance(origin, state.getInt("x"), state.getInt("y"), state.getInt("z"), range(context));
@@ -153,7 +155,7 @@ public final class Miner extends BehaviorBase {
     }
 
     private static boolean finishedAt(BlockPos origin, int x, int y, int z) {
-        return origin.getY() + y < 1 || !BehaviorRangeRules.inside(DIG_RANGE, x, y, z);
+        return origin.getY() + y < 1 || !MachineWorld.inside(DIG_RANGE, x, y, z);
     }
 
     private static int index(MachineBehaviorContext context) {

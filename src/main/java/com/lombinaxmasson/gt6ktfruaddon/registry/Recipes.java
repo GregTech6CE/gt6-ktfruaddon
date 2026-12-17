@@ -153,18 +153,18 @@ public final class Recipes {
     }
 
     /**
-     * Chemistry.java:107–109. Ocean water into bittern, distilled water and a small salt dust.
+     * Chemistry.java:107–109. GT6CE retired Ocean. Saltwater keeps salt in the input.
      * The three towers use the same row at 20, 30 and 40 ticks.
      */
     private static void distillationTower(String map, long duration) {
         add(map, NO_ITEMS,
                 new ItemStack[] {prefix("dustSmall", "Salt", 1)},
-                new FluidStack[] {fluid("Ocean", 1000)},
+                new FluidStack[] {fluid("Saltwater", 1000)},
                 new FluidStack[] {fluid("GenLiquid_Bittern", 100), fluid("DistW", 500)},
                 RecipeTiming.ticks(duration).euPerTick(64));
         require(AddonRecipes.map(map).find(
-                List.of(), List.of(fluid("Ocean", 1000)), true, 1, 3),
-                map + " ocean row");
+                List.of(), List.of(fluid("Saltwater", 1000)), true, 1, 3),
+                map + " saltwater row");
     }
 
     private static void fusionTokamak() {

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds the two GT6CE jars this addon compiles and runs against.
+Builds the three GT6CE jars this addon compiles and runs against.
 
 .DESCRIPTION
 Mirrors the "Build GT6CE" step of .github/workflows/build.yml for the commit pinned in
@@ -12,7 +12,7 @@ libs/gt6ce/build-commit.txt:
      with libs/gt6ce/gt6ce-1.21.1-neoforge.jar.sha256.
 
 The source repository is only read. The build runs in the working copy, so a GregTech6 checkout
-you are working in is never modified. Both jars are git-ignored and replaced on every run.
+you are working in is never modified. All three jars are git-ignored and replaced on every run.
 
 Requirements: git, JDK 17 and JDK 21. JDKs are looked up in the parameters, JAVA17_HOME /
 JAVA21_HOME, JAVA_HOME, the usual install folders and the Gradle JDK cache (~/.gradle/jdks).
@@ -212,7 +212,8 @@ if ($NoBuild) { Write-Step "Working copy ready at $Commit (-NoBuild)."; return }
 
 # 2. Build, with the same toolchain wiring as CI.
 $nodeBuild = Join-Path $WorkDir "minecraft\versions\$Node\build"
-foreach ($stale in @((Join-Path $nodeBuild 'libs'), (Join-Path $nodeBuild 'addon-sdk'))) {
+foreach ($stale in @((Join-Path $nodeBuild 'libs'), (Join-Path $nodeBuild 'addon-sdk'),
+        (Join-Path $WorkDir 'api\common\build\libs'))) {
     if (Test-Path $stale) { Get-ChildItem $stale -Filter '*.jar' -ErrorAction SilentlyContinue | Remove-Item -Force }
 }
 

@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.addon.machine.FuelGenerator;
@@ -25,7 +25,7 @@ import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
 
 /**
  * Card 13. Gas turbines and expanded motors are fuel multiblocks: the fuel map
- * burns and RU leaves. Steam turbines, dynamos and the boiler are behavior machines.
+ * burns and RU leaves. The addon runs steam turbines, dynamos and the boiler.
  * A fuel declaration has no structure-hint key; the layout name is the machine type
  * and the description is in the language file.
  */
@@ -155,11 +155,11 @@ public final class Turbines implements Feature {
 
     /**
      * Nominal RU is twice the minimum, so the fixed half-to-double window is the
-     * registered minimum and maximum. EU leaves the back face.
+     * registered minimum and maximum. EU leaves the back-center output hatch.
      */
     private static void dynamo(List<AddonMachine> machines, String id, String material,
             long inputMin, long inputMax, long outputMax) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.RU, inputMin * 2)
                         .faces(MachineFace.FRONT)
                         .capacity(inputMax * AMPERE * 2)
@@ -170,11 +170,11 @@ public final class Turbines implements Feature {
     }
 
     /**
-     * RU on the front, EU out the back. The 5 EU excite input cannot share the front,
+     * RU on the front, EU out the rear hatch. The 5 EU excite input cannot share the front,
      * so it sits on the top.
      */
-    private static BehaviorMachine excite() {
-        return BehaviorMachine.builder(MachineCasing.builder(EXCITE, "Steel").machineType(EXCITE).build())
+    private static MachineSpec excite() {
+        return MachineSpec.builder(MachineCasing.builder(EXCITE, "Steel").machineType(EXCITE).build())
                 .energy(EnergyInput.builder(EnergyType.RU, 512).faces(MachineFace.FRONT).capacity(1024 * AMPERE * 2).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 5).anyPacket()
                         .faces(MachineFace.TOP).capacity(1024).build())
@@ -183,16 +183,16 @@ public final class Turbines implements Feature {
                 .build();
     }
 
-    /** Bottom RU is the required input. Steam enters the first tank and RU leaves the front. */
+    /** Bottom RU is the required input. Steam enters the first tank and RU leaves the rear hatch. */
     private static void steam(List<AddonMachine> machines, String id, String material, long rate) {
         int steamTank = Math.toIntExact(Math.min(1_024_000_000L, rate * 200));
         int waterTank = Math.toIntExact(Math.min(1_024_000_000L, rate * 4));
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.RU, 1).faces(MachineFace.BOTTOM).capacity(rate).build())
-                .energyOutput(EnergyOutput.builder(EnergyType.RU, rate, 1).faces(MachineFace.FRONT).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.RU, rate, 1).faces(MachineFace.BACK).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .fluid(steamTank, 32, 8, BehaviorMachine.SlotRole.INPUT)
-                .fluid(waterTank, 56, 8, BehaviorMachine.SlotRole.OUTPUT)
+                .fluid(steamTank, 32, 8, MachineSpec.SlotRole.INPUT)
+                .fluid(waterTank, 56, 8, MachineSpec.SlotRole.OUTPUT)
                 .build());
     }
 
@@ -200,16 +200,16 @@ public final class Turbines implements Feature {
      * No energy type in the registration. Bottom HU of 1 only satisfies the behavior machine.
      * Tanks are hot fuel, distilled water, steam and one exhaust.
      */
-    private static BehaviorMachine boiler() {
+    private static MachineSpec boiler() {
         long rate = FluidBoiler.RATE;
-        return BehaviorMachine.builder(MachineCasing.builder(BOILER, "Invar").machineType(BOILER).build())
+        return MachineSpec.builder(MachineCasing.builder(BOILER, "Invar").machineType(BOILER).build())
                 .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(78, 8)
-                .fluid(Math.toIntExact(rate * 4), 28, 8, BehaviorMachine.SlotRole.INPUT)
-                .fluid(Math.toIntExact(rate * 16), 50, 8, BehaviorMachine.SlotRole.INPUT)
-                .fluid(Math.toIntExact(rate * 640), 108, 8, BehaviorMachine.SlotRole.OUTPUT)
-                .fluid(Math.toIntExact(rate * 16), 130, 8, BehaviorMachine.SlotRole.OUTPUT)
+                .fluid(Math.toIntExact(rate * 4), 28, 8, MachineSpec.SlotRole.INPUT)
+                .fluid(Math.toIntExact(rate * 16), 50, 8, MachineSpec.SlotRole.INPUT)
+                .fluid(Math.toIntExact(rate * 640), 108, 8, MachineSpec.SlotRole.OUTPUT)
+                .fluid(Math.toIntExact(rate * 16), 130, 8, MachineSpec.SlotRole.OUTPUT)
                 .build();
     }
 

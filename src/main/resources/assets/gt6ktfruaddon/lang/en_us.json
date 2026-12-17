@@ -130,6 +130,8 @@
   "block.gt6ktfruaddon.manasteel_gas_drum": "Manasteel Compress Gas Drum",
   "block.gt6ktfruaddon.netherite_gas_drum": "Netherite Compress Gas Drum",
   "block.gt6ktfruaddon.tungstensteel_gas_drum": "Tungstensteel Compress Gas Drum",
+  "gt6ktfruaddon.gas_drum.usage": "Stores %s mB of compressed gas. Fill with a gas compressor and drain with pipes or containers.",
+  "gt6ktfruaddon.gas_drum.contents": "%s  %s / %s mB",
   "block.gt6ktfruaddon.pipe_tiny_teflon": "Tiny Teflon Fluid Pipe",
   "block.gt6ktfruaddon.pipe_small_teflon": "Small Teflon Fluid Pipe",
   "block.gt6ktfruaddon.pipe_medium_teflon": "Medium Teflon Fluid Pipe",

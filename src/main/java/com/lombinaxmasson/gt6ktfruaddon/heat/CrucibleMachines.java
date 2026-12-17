@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.addon.machine.LayoutPart;
 import gregtech.api.machine.MachineCasing;
@@ -32,7 +32,7 @@ public final class CrucibleMachines implements Feature {
     @Override
     public List<AddonMachine> machines() {
         List<AddonMachine> machines = new ArrayList<>();
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(CRUCIBLE, "Titanium").machineType(CRUCIBLE).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(CRUCIBLE, "Titanium").machineType(CRUCIBLE).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(8192).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .toggle("gt6ktfruaddon.crucible.stopped", GuiGrid.TOGGLE_X, 64, false)

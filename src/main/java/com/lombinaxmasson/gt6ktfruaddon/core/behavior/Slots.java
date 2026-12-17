@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import gregtech.api.addon.machine.BehaviorMachine.SlotRole;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec.SlotRole;
 
 /** Inventory indexes shared by declarations and behavior; inputs and outputs must be disjoint. */
 public record Slots(List<Integer> itemsIn, List<Integer> itemsOut, List<Integer> fluidsIn, List<Integer> fluidsOut) {

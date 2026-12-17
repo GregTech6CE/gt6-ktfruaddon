@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.addon.machine.LayoutPart;
@@ -100,8 +100,8 @@ public final class HeatMachines implements Feature {
      * One absorb layer. The front is the open face; the block under the controller is a wall.
      * Nominal 640 HU accepts 320 to 1280.
      */
-    private static BehaviorMachine sunHeater() {
-        return BehaviorMachine.builder(MachineCasing.builder(SUN_HEATER, "StainlessSteel")
+    private static MachineSpec sunHeater() {
+        return MachineSpec.builder(MachineCasing.builder(SUN_HEATER, "StainlessSteel")
                         .machineType(SUN_HEATER).tier(3).build())
                 .energy(EnergyInput.builder(EnergyType.HU, 640).faces(MachineFace.FRONT)
                         .capacity(SunHeater.capacity()).build())
@@ -110,8 +110,8 @@ public final class HeatMachines implements Feature {
     }
 
     /** No energy in the source. The bottom is the only open face. */
-    private static BehaviorMachine sunMirror() {
-        return BehaviorMachine.builder(MachineCasing.builder(SUN_MIRROR, "StainlessSteel")
+    private static MachineSpec sunMirror() {
+        return MachineSpec.builder(MachineCasing.builder(SUN_MIRROR, "StainlessSteel")
                         .machineType(SUN_MIRROR).tier(3).build())
                 .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
@@ -122,8 +122,8 @@ public final class HeatMachines implements Feature {
      * RU leaves the top. The back is the required input: bottom, front and both sides
      * are structure cells. Capacity holds the largest positive sine result, 224.
      */
-    private static BehaviorMachine tidal() {
-        return BehaviorMachine.builder(MachineCasing.builder(TIDAL, "StainlessSteel")
+    private static MachineSpec tidal() {
+        return MachineSpec.builder(MachineCasing.builder(TIDAL, "StainlessSteel")
                         .machineType(TIDAL).tier(3).build())
                 .energy(EnergyInput.builder(EnergyType.RU, 1).faces(MachineFace.BACK)
                         .capacity(TidalGenerator.MAX_RATE).build())
@@ -134,14 +134,14 @@ public final class HeatMachines implements Feature {
     }
 
     /** KU 128 on the open bottom. The source window is 16 to 1024; this input accepts 64 to 256. */
-    private static BehaviorMachine oilMiner() {
-        return BehaviorMachine.builder(MachineCasing.builder(OIL_MINER, "StainlessSteel")
+    private static MachineSpec oilMiner() {
+        return MachineSpec.builder(MachineCasing.builder(OIL_MINER, "StainlessSteel")
                         .machineType(OIL_MINER).tier(3).build())
                 .energy(EnergyInput.builder(EnergyType.KU, 128).faces(MachineFace.BOTTOM).capacity(1024).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(70, 8)
-                .fluid(32000, 26, 8, BehaviorMachine.SlotRole.INPUT)
-                .fluid(32000, 44, 8, BehaviorMachine.SlotRole.OUTPUT)
+                .fluid(32000, 26, 8, MachineSpec.SlotRole.INPUT)
+                .fluid(32000, 44, 8, MachineSpec.SlotRole.OUTPUT)
                 .build();
     }
 
@@ -150,8 +150,8 @@ public final class HeatMachines implements Feature {
      * The bottom is a wall, so that face only satisfies the required input.
      * RU on the open front is the drill progress.
      */
-    private static BehaviorMachine mantle() {
-        return BehaviorMachine.builder(MachineCasing.builder(MANTLE, "Tungsten")
+    private static MachineSpec mantle() {
+        return MachineSpec.builder(MachineCasing.builder(MANTLE, "Tungsten")
                         .machineType(MANTLE).tier(5).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1024).faces(MachineFace.BOTTOM).capacity(16384).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.RU, 1).anyPacket()
@@ -165,8 +165,8 @@ public final class HeatMachines implements Feature {
      * HU is the second input and can be any packet. Tanks cover the five source rows:
      * at most three fluids in and one recycled-fuel out. The map still says 6 and 6.
      */
-    private static BehaviorMachine fuelDeburn() {
-        return BehaviorMachine.builder(MachineCasing.builder(FUEL_DEBURN_TYPE, "Tungsten")
+    private static MachineSpec fuelDeburn() {
+        return MachineSpec.builder(MachineCasing.builder(FUEL_DEBURN_TYPE, "Tungsten")
                         .machineType(FUEL_DEBURN_TYPE).tier(5).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(8192).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.HU, 1).anyPacket()

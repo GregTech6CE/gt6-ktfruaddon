@@ -29,6 +29,12 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Only the dedicated test run needs the in-world fixtures.
+if (providers.gradleProperty('machineGameTests').isPresent()) {
+    sourceSets.main.java.srcDir 'src/gametest/java'
+    sourceSets.main.resources.srcDir 'src/gametest/resources'
+}
+
 neoForge {
     version = project.neo_version
 
@@ -107,6 +113,7 @@ tasks.named('compileJava') { dependsOn checkGt6ceJars }
 tasks.named('compileTestJava') { dependsOn checkGt6ceJars }
 
 dependencies {
+    compileOnly "maven.modrinth:emi:${emi_version}"
     localRuntime "maven.modrinth:emi:${emi_version}"
     localRuntime "maven.modrinth:jade:${jade_version}"
 

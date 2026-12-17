@@ -1,0 +1,4 @@
+{
+  "parent": "gt6ce:block/machine/tank_drum_item",
+  "textures": { "particle": "gt6ce:block/machines/tanks/drum/colored/side" }
+}

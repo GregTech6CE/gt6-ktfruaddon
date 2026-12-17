@@ -1,7 +1,8 @@
 package com.lombinaxmasson.gt6ktfruaddon.client;
 
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.material.GregTechMaterials;
+import gregtech.api.material.Material;
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 
@@ -34,6 +35,8 @@ public final class MachineColors {
     private static void paintAll(java.util.function.BiConsumer<String, String> paint) {
         for (AddonMachine machine : Features.get().machines())
             paint.accept(machine.casing().id(), machine.casing().material());
+        for (var drum : Features.get().gasTanks())
+            paint.accept(drum.id(), drum.material());
     }
 
     private static void paint(RegisterColorHandlersEvent.Block event, String id, String material) {
@@ -57,8 +60,6 @@ public final class MachineColors {
     }
 
     private static int color(String material) {
-        GregTechMaterials.Material found = GregTechMaterials.find(material);
-        if (found == null || !found.valid()) return 0xFFFFFF;
-        return found.color() & 0xFFFFFF;
+        return GregTechMaterials.find(material).map(Material::color).orElse(0xFFFFFF);
     }
 }

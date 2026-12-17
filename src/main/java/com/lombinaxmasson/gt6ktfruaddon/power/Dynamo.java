@@ -41,13 +41,14 @@ public final class Dynamo extends BehaviorBase {
             context.panel().working(false);
             return;
         }
-        long sent = context.energy().emitFromFaces(voltage, packets).transferredUnits();
+        long sent = context.energy().emitFromPorts(voltage, packets).transferredUnits();
         if (sent < 1) {
             context.panel().working(false);
             return;
         }
-        long spent = voltage * sent * 10_000L / efficiency;
-        long extra = spent - voltage * sent;
+        // The endpoint has already debited the transferred units, including the voltage.
+        long spent = Math.ceilDiv(sent * 10_000L, efficiency);
+        long extra = spent - sent;
         if (extra > 0) context.energy().consumeMain(Math.min(extra, context.energy().mainStored()));
         context.panel().working(true);
     }

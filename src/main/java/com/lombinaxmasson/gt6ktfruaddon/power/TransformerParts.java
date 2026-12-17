@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -80,10 +80,10 @@ public final class TransformerParts implements Feature {
         }
     }
 
-    private static BehaviorMachine transformerPart(String id, String material, String type, int tier,
+    private static MachineSpec transformerPart(String id, String material, String type, int tier,
                                                    String energy, int ampere) {
         long packet = TransformerPart.packet(tier);
-        return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(type).tier(tier).build())
+        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(type).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.of(energy), packet).faces(MachineFace.BACK)
                         .capacity(packet * ampere).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.of(energy), packet, ampere).faces(MachineFace.FRONT).build())

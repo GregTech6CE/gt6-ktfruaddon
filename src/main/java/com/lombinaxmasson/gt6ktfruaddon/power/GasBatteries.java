@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -56,10 +56,10 @@ public final class GasBatteries implements Feature {
      * is exactly the required amount. Toggle 0 stops processing. Toggle 1
      * opens the electrolyte tank.
      */
-    private static BehaviorMachine gasBattery(String id, String material, int tier) {
+    private static MachineSpec gasBattery(String id, String material, int tier) {
         long rate = FuelBattery.rate(tier);
         int electrolyte = FuelBattery.electrolyte(tier);
-        return BehaviorMachine.builder(MachineCasing.builder(id, material)
+        return MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType(GAS_BATTERY).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.EU, rate).faces(MachineFace.BOTTOM)
                         .capacity(FuelBattery.capacity(rate)).build())

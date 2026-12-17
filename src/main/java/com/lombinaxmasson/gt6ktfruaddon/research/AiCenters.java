@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.machine.MachineCasing;
 import gregtech.api.machine.MachineFace;
@@ -46,8 +46,8 @@ public final class AiCenters implements Feature {
         return BEHAVIORS;
     }
 
-    private static BehaviorMachine ai(String id) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, "Tungstensteel").machineType(id).build())
+    private static MachineSpec ai(String id) {
+        return MachineSpec.builder(MachineCasing.builder(id, "Tungstensteel").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();

@@ -1,14 +1,15 @@
 package com.lombinaxmasson.gt6ktfruaddon;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
+import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
 class RecipeSlotContractTest {
     @Test void runtimeTransactionSlotsMatchEveryDeclaredInventoryRole() throws Exception {
         int checked=0;
         for(var declaration:Declarations.machines()) {
-            if(!(declaration instanceof BehaviorMachine machine)) continue;
-            var behavior=Declarations.machineContributor().create(machine.casing().machineType());
+            if(!(declaration instanceof MachineSpec machine)) continue;
+            var behavior=Features.get().createBehavior(machine.casing().machineType());
             for(var field:behavior.getClass().getDeclaredFields()) {
                 if(field.getType()!=RecipeRunner.class) continue;
                 field.setAccessible(true);var slots=((RecipeRunner)field.get(behavior)).slots();

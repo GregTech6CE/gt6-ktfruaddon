@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import gregtech.api.addon.machine.AddonMachineContributor;
 import gregtech.api.addon.material.AddonMaterialContributor;
-import gregtech.api.addon.platform.BehaviorMachineContributor;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Machines;
 
@@ -20,12 +19,6 @@ class ServiceRegistrationTest {
     @Test
     void machineContributorIsRegistered() {
         assertTrue(ServiceLoader.load(AddonMachineContributor.class).stream()
-                .anyMatch(provider -> provider.type() == Machines.class));
-    }
-
-    @Test
-    void behaviorContributorIsRegistered() {
-        assertTrue(ServiceLoader.load(BehaviorMachineContributor.class).stream()
                 .anyMatch(provider -> provider.type() == Machines.class));
     }
 

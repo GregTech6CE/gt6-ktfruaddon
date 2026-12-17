@@ -130,6 +130,8 @@
   "block.gt6ktfruaddon.manasteel_gas_drum": "魔力钢压缩气罐",
   "block.gt6ktfruaddon.netherite_gas_drum": "下界合金压缩气罐",
   "block.gt6ktfruaddon.tungstensteel_gas_drum": "钨钢压缩气罐",
+  "gt6ktfruaddon.gas_drum.usage": "可储存 %s mB 压缩气体。用气体压缩机充气，通过管道或容器取气。",
+  "gt6ktfruaddon.gas_drum.contents": "%s  %s / %s mB",
   "block.gt6ktfruaddon.pipe_tiny_teflon": "特氟龙流体管（极小）",
   "block.gt6ktfruaddon.pipe_small_teflon": "特氟龙流体管（小）",
   "block.gt6ktfruaddon.pipe_medium_teflon": "特氟龙流体管（中）",

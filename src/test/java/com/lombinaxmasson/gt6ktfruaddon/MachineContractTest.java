@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -23,7 +24,7 @@ import java.util.zip.ZipFile;
 import org.junit.jupiter.api.Test;
 
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.multiblock.CellMatch;
 import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.addon.machine.FuelGenerator;
@@ -87,22 +88,41 @@ class MachineContractTest {
     }
 
     @Test
-    void behaviorMachineTypesAndTheFactoryAgree() {
+    void localDefinitionsAndTheFactoryAgree() {
         Set<String> used = Declarations.machines().stream()
-                .filter(machine -> machine instanceof BehaviorMachine)
+                .filter(machine -> machine instanceof MachineSpec)
                 .map(MachineContractTest::typeOf)
                 .collect(Collectors.toCollection(TreeSet::new));
-        Set<String> listed = new TreeSet<>(Declarations.machineContributor().machineTypes());
+        Set<String> listed = new TreeSet<>(Features.get().machineTypes());
         assertEquals(Set.of(), difference(used, listed), "behavior machine types the factory does not list");
         assertEquals(Set.of(), difference(listed, used), "factory types that no behavior machine uses");
     }
 
     @Test
+    void hostAndLocalRegistriesPartitionEveryMachineExactlyOnce() {
+        var features = Features.get();
+        var ids = new TreeSet<String>();
+        for (var declaration : Declarations.boundMachines()) {
+            var controller = declaration instanceof MultiblockMachine multi ? multi.controller() : declaration;
+            assertTrue(controller instanceof RecipeMachine || controller instanceof FuelGenerator);
+            ids.add(controller.casing().id());
+        }
+        for (var entry : features.localMachines().entrySet()) {
+            var spec = entry.getKey();
+            ids.add(spec.casing().id());
+            assertEquals("be_" + spec.casing().id().replace('/', '_'), spec.blockEntityPath());
+            if (entry.getValue() != null) assertEquals(spec.casing().machineType(), entry.getValue().name());
+        }
+        assertEquals(Declarations.machines().size(), ids.size());
+        assertEquals(ids.size(), features.localMachines().size() + Declarations.boundMachines().size());
+    }
+
+    @Test
     void factoryBuildsABehaviorForEveryListedType() {
         List<String> failures = new ArrayList<>();
-        for (String type : new TreeSet<>(Declarations.machineContributor().machineTypes())) {
+        for (String type : new TreeSet<>(Features.get().machineTypes())) {
             try {
-                assertNotNull(Declarations.machineContributor().create(type), "null behavior");
+                assertNotNull(Features.get().createBehavior(type), "null behavior");
             } catch (Throwable problem) {
                 failures.add(type + ": " + problem);
             }
@@ -114,8 +134,8 @@ class MachineContractTest {
     @Test
     void everyBehaviorExtendsTheAddonBase() {
         List<String> others = new ArrayList<>();
-        for (String type : new TreeSet<>(Declarations.machineContributor().machineTypes())) {
-            MachineBehavior behavior = Declarations.machineContributor().create(type);
+        for (String type : new TreeSet<>(Features.get().machineTypes())) {
+            MachineBehavior behavior = Features.get().createBehavior(type);
             if (!(behavior instanceof BehaviorBase)) others.add(type + ": " + behavior.getClass().getName());
         }
         assertEquals(List.of(), others);
@@ -124,7 +144,7 @@ class MachineContractTest {
     @Test
     void factoryRejectsUnknownTypes() {
         assertThrows(IllegalArgumentException.class,
-                () -> Declarations.machineContributor().create("no_such_machine"));
+                () -> Features.get().createBehavior("no_such_machine"));
     }
 
     @Test
@@ -148,7 +168,7 @@ class MachineContractTest {
             switch (machine) {
                 case RecipeMachine recipe -> checkMap(unknown, declared, id, recipe.recipeMap());
                 case FuelGenerator fuel -> checkMap(unknown, declared, id, fuel.fuelMap());
-                case BehaviorMachine behavior ->
+                case MachineSpec behavior ->
                         behavior.recipeMaps().forEach(map -> checkMap(unknown, declared, id, map));
                 default -> {}
             }
@@ -176,6 +196,8 @@ class MachineContractTest {
                 .filter(declaration -> declaration instanceof MultiblockMachine)
                 .map(declaration -> ((MultiblockMachine) declaration).structure().name())
                 .collect(Collectors.toCollection(TreeSet::new));
+        Features.get().localMachines().values().stream().filter(java.util.Objects::nonNull)
+                .map(StructureLayout::name).forEach(bound::add);
         Set<String> declared = Declarations.layouts().stream()
                 .map(StructureLayout::name)
                 .collect(Collectors.toCollection(TreeSet::new));
@@ -231,7 +253,7 @@ class MachineContractTest {
     private static String mainEnergyType(AddonMachine machine) {
         return switch (machine) {
             case RecipeMachine recipe -> recipe.energy().type().name();
-            case BehaviorMachine behavior -> behavior.energy() == null ? null : behavior.energy().type().name();
+            case MachineSpec behavior -> behavior.energy() == null ? null : behavior.energy().type().name();
             case FuelGenerator fuel -> fuel.output().type().name();
             default -> null;
         };

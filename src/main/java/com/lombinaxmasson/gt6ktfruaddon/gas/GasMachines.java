@@ -7,8 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
-import gregtech.api.addon.platform.BehaviorMachineGui;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.multiblock.CellMatch;
 import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.energy.EnergyInput;
@@ -152,18 +151,18 @@ public final class GasMachines implements Feature {
      * so an ordinary EU cable is below the accepted window and is ignored.
      * Seven tanks sum to {@link #GAS_TANK_CAPACITY}.
      */
-    private static BehaviorMachine gasTank(String id, String material) {
+    private static MachineSpec gasTank(String id, String material) {
         int[] capacity = {
                 1_024_000_000, 1_024_000_000, 1_024_000_000, 1_024_000_000,
                 1_024_000_000, 1_024_000_000, 768_000_000
         };
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).tier(1).build())
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).tier(1).build())
                 .energy(EnergyInput.builder(EnergyType.EU, GAS_VALVE_INPUT).faces(MachineFace.BOTTOM).build())
                 .gui("gt6ktfruaddon:textures/gui/machines/gastank.png")
                 .energyGauge(8, 8)
                 .progress(148, 64);
         for (int tank = 0; tank < capacity.length; tank++) {
-            builder.fluid(capacity[tank], 20 + tank * BehaviorMachineGui.TANK_WIDTH, 8, BehaviorMachine.SlotRole.ANY);
+            builder.fluid(capacity[tank], 20 + tank * MachineSpec.TANK_WIDTH, 8, MachineSpec.SlotRole.ANY);
         }
         return builder.build();
     }
@@ -173,12 +172,12 @@ public final class GasMachines implements Feature {
      * holds up to twice the rated KU and the tick spends whatever arrived.
      * The tank is an input: pipes can fill it and cannot pull from it.
      */
-    private static BehaviorMachine compressor(String id, String material, int tier, long ku, int tank) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material)
+    private static MachineSpec compressor(String id, String material, int tier, long ku, int tank) {
+        return MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType(GAS_COMPRESSOR).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.KU, ku).faces(MachineFace.BOTTOM).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .fluid(tank, 152, 8, BehaviorMachine.SlotRole.INPUT)
+                .fluid(tank, 152, 8, MachineSpec.SlotRole.INPUT)
                 .build();
     }
 

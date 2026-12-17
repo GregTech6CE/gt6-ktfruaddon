@@ -3,17 +3,17 @@
 Boots the addon next to GT6CE and checks that GT6CE accepted it.
 
 .DESCRIPTION
-Runs `gradlew runGameTestServer`: a NeoForge run that goes through mod loading and stops by itself.
+Runs `gradlew runGameTestServer -PmachineGameTests`: a NeoForge run that stops by itself.
 GT6CE dispatches onRecipesReady to the addon during common setup, so every unknown part, duplicate
 registry key, unresolved recipe stack and failed self-check shows up here. A GameTestServer needs no
-EULA. The addon has no game tests, so the server stops right after mod loading with "No test
-functions were given!". That error is expected; the checks below are about mod loading.
+EULA. The machine tests exercise real placed block entities in an isolated test level.
 
 (`runData` does not work for this: a data run never fires the common setup event, so it passes
 without GT6CE ever dispatching the addon.)
 
 The check passes when
   - Gradle exits with 0,
+  - all required GameTests pass,
   - the log has the addon's "gt6ktfruaddon: ready on" line,
   - the log has GT6CE's "GT addon API <n> ready: [...]" line naming gt6ktfruaddon, which GT6CE
     prints only after every addon's onRecipesReady returned,
@@ -49,8 +49,8 @@ $errPath = $LogPath + '.err'
 Remove-Item $LogPath, $errPath -ErrorAction SilentlyContinue
 
 $process = Start-Process -FilePath (Join-Path $repoRoot 'gradlew.bat') `
-    -ArgumentList @('runGameTestServer', '--console=plain') -WorkingDirectory $repoRoot `
-    -RedirectStandardOutput $LogPath -RedirectStandardError $errPath -NoNewWindow -PassThru
+    -ArgumentList @('runGameTestServer', '-PmachineGameTests', '--console=plain') -WorkingDirectory $repoRoot `
+    -RedirectStandardOutput $LogPath -RedirectStandardError $errPath -WindowStyle Hidden -PassThru
 $null = $process.Handle   # keeps the exit code readable after the process ends
 if (-not $process.WaitForExit($TimeoutMinutes * 60 * 1000)) {
     & taskkill /PID $process.Id /T /F | Out-Null
@@ -65,7 +65,10 @@ function Test-Log([string] $Pattern, [switch] $Regex) {
 $problems = New-Object System.Collections.Generic.List[string]
 if ($process.ExitCode -ne 0) { $problems.Add("Gradle exited with $($process.ExitCode)") }
 if (-not (Test-Log 'gt6ktfruaddon: ready on')) { $problems.Add("the addon's 'ready on' line is missing") }
-if (-not (Test-Log 'GT addon API \d+ ready: \[.*gt6ktfruaddon' -Regex)) {
+if (-not (Test-Log 'All [1-9]\d* required tests passed' -Regex)) {
+    $problems.Add("missing successful GameTest run")
+}
+if (-not (Test-Log 'GT addon API \d+(?:\.\d+)* ready: \[.*gt6ktfruaddon' -Regex)) {
     $problems.Add("GT6CE's 'GT addon API ... ready' line naming gt6ktfruaddon is missing")
 }
 foreach ($bad in 'Loading errors encountered', 'GT addon recipes failed', 'source stacks did not resolve',

@@ -5,7 +5,7 @@ import java.util.Set;
 
 import gregtech.api.addon.material.AddonMaterialContributor;
 import gregtech.api.addon.material.MaterialDeclaration;
-import gregtech.api.addon.material.MaterialFormRequest;
+import gregtech.api.addon.material.MaterialRegistrar;
 import gregtech.api.addon.material.PrefixCondition;
 import gregtech.api.addon.material.PrefixDeclaration;
 import gregtech.api.material.GTValues;
@@ -15,8 +15,7 @@ import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
  * Chemical materials from kTFRUAddon materialPreInit at 6404ab69. Bittern is the
  * one extra liquid: it is an flList fluid the tiny distillation recipe outputs.
  * Temperatures follow the source: Celsius entries are stored as Celsius plus 273. Density is 1
- * because that list does not carry one. Plate, foil and ore requests stay empty:
- * a form the material flags do not allow fails startup, and ore is not a generated prefix.
+ * because that list does not carry one. Only the three polymers below request plates and foil.
  */
 public final class Materials implements AddonMaterialContributor {
     @Override public String addonId() { return Ktfru.MODID; }
@@ -120,7 +119,7 @@ public final class Materials implements AddonMaterialContributor {
                 MaterialDeclaration.builder("Nitroacenaphthene").displayName("5-Nitroacenaphthene").color(0xFFFFFF).chemicalFormula("C₁₂H₉NO₂").meltingPointKelvin(373).boilingPointKelvin(552).density(1F).dust().build(),
                 MaterialDeclaration.builder("PMMAPhotoresist").displayName("PMMAPhotoresist").color(0xFFFFFF).chemicalFormula("").meltingPointKelvin(501).boilingPointKelvin(594).density(1F).dust().liquid().build(),
                 MaterialDeclaration.builder("AmmoniumNitrate").displayName("AmmoniumNitrate").color(0xFFFFFF).chemicalFormula("NH4NO₃").meltingPointKelvin(442).boilingPointKelvin(483).density(1F).dust().build(),
-                MaterialDeclaration.builder("PotassiumSodium").displayName("Potassium Sodium").color(0xB4E640).chemicalFormula("NaK₃").meltingPointKelvin(280).boilingPointKelvin(1086).density(1F).metal().liquid().build(),
+                MaterialDeclaration.builder("PotassiumSodium").displayName("Potassium Sodium").color(0xB4E640).chemicalFormula("NaK₃").meltingPointKelvin(280).boilingPointKelvin(1086).density(1F).metal().build(),
                 MaterialDeclaration.builder("HotPotassiumSodium").displayName("Hot Potassium Sodium").color(0xB4E640).chemicalFormula("NaK₃").meltingPointKelvin(800).boilingPointKelvin(1086).density(1F).liquid().build(),
                 MaterialDeclaration.builder("UraniumNitrateHexahydrate").displayName("UraniumNitrateHexahydrate").color(0x32F032).chemicalFormula("H₄N₂O₉U").meltingPointKelvin(330).boilingPointKelvin(365).density(1F).dust().build(),
                 MaterialDeclaration.builder("TributylPhosphate").displayName("TributylPhosphate").color(0xFFFFFF).chemicalFormula("C₁₂H₂₇O₄P").meltingPointKelvin(194).boilingPointKelvin(561).density(1F).liquid().build(),
@@ -139,7 +138,7 @@ public final class Materials implements AddonMaterialContributor {
                 MaterialDeclaration.builder("intellite").displayName("Intellite").color(0xD5DDFF).chemicalFormula("Ij").meltingPointKelvin(391).boilingPointKelvin(405).density(1F).metal().build(),
                 MaterialDeclaration.builder("MagnesiumDihydroxide").displayName("Magnesium Dihydroxide").color(0xFFFFFF).chemicalFormula("Mg(OH)₂").meltingPointKelvin(623).boilingPointKelvin(3077).density(1F).metal().build(),
                 MaterialDeclaration.builder("BariumTitanate").displayName("Barium Titanate").color(0xE6FFB4).chemicalFormula("BaTiO₃").meltingPointKelvin(2373).boilingPointKelvin(3478).density(1F).metal().build(),
-                MaterialDeclaration.builder("MolybdenumOxide").displayName("Molybdenum Oxide").color(0xE165EB).chemicalFormula("MoO₂").meltingPointKelvin(1963).boilingPointKelvin(2713).density(1F).metal().liquid().build(),
+                MaterialDeclaration.builder("MolybdenumOxide").displayName("Molybdenum Oxide").color(0xE165EB).chemicalFormula("MoO₂").meltingPointKelvin(1963).boilingPointKelvin(2713).density(1F).metal().build(),
                 MaterialDeclaration.builder("NanoBariumTitanate").displayName("Nano Barium Titanate").color(0x8CAF6E).chemicalFormula("BaTiO₃").meltingPointKelvin(2673).boilingPointKelvin(4078).density(1F).metal().build(),
                 MaterialDeclaration.builder("AluminumChloride").displayName("Aluminum Chloride").color(0x8CAF6E).chemicalFormula("AlCl₃").meltingPointKelvin(457).boilingPointKelvin(465).density(1F).dust().build(),
                 MaterialDeclaration.builder("BariumAcetate").displayName("Sodium Sulfate").color(0xD3DFD3).chemicalFormula("(CH₃COO)₂Ba").meltingPointKelvin(703).boilingPointKelvin(927).density(1F).dust().liquid().build(),
@@ -276,14 +275,11 @@ public final class Materials implements AddonMaterialContributor {
         );
     }
 
-    @Override public List<MaterialFormRequest> forms() {
-        return List.of(
-                new MaterialFormRequest("SiliconeRubber", "plate"),
-                new MaterialFormRequest("SiliconeRubber", "foil"),
-                new MaterialFormRequest("SBR", "plate"),
-                new MaterialFormRequest("SBR", "foil"),
-                new MaterialFormRequest("PEEK", "plate"),
-                new MaterialFormRequest("PEEK", "foil"));
+    @Override public void materialInfo(MaterialRegistrar registrar) {
+        for (String polymer : List.of("SiliconeRubber", "SBR", "PEEK")) {
+            registrar.registerForm(polymer, "plate");
+            registrar.registerForm(polymer, "foil");
+        }
     }
 
     /**

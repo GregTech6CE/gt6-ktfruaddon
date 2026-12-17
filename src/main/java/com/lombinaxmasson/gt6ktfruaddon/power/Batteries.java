@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.addon.machine.LayoutPart;
@@ -86,7 +86,7 @@ public final class Batteries implements Feature {
 
     private static void liquid(List<AddonMachine> machines, String id, String material,
             long inputMax, long outputMin, long outputMax, long ampere) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.RU, 64).range(64, inputMax)
                         .faces(MachineFace.LEFT, MachineFace.RIGHT, MachineFace.BACK, MachineFace.TOP)
@@ -94,13 +94,13 @@ public final class Batteries implements Feature {
                         .build())
                 .energyOutput(EnergyOutput.builder(EnergyType.RU, outputMax, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .fluid(LiquidBattery.TANK, 28, 8, BehaviorMachine.SlotRole.ANY)
+                .fluid(LiquidBattery.TANK, 28, 8, MachineSpec.SlotRole.ANY)
                 .build());
     }
 
-    private static BehaviorMachine transform(String id, String material, String energy,
+    private static MachineSpec transform(String id, String material, String energy,
             long inputMax, long ampere, boolean light) {
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.of(energy), 64).range(64, inputMax)
                         .faces(MachineFace.LEFT, MachineFace.RIGHT, MachineFace.BACK, MachineFace.TOP)
@@ -109,7 +109,7 @@ public final class Batteries implements Feature {
                 .gui(Ktfru.PLACEHOLDER_GUI);
         if (!light) {
             for (int slot = 0; slot < 8; slot++) {
-                builder.item(GuiGrid.INPUT_X + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, BehaviorMachine.SlotRole.ANY);
+                builder.item(GuiGrid.INPUT_X + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, MachineSpec.SlotRole.ANY);
             }
             builder.toggle("gt6ktfruaddon.transform_battery.sealed", GuiGrid.TOGGLE_X, 64, false);
         }

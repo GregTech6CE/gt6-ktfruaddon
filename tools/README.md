@@ -4,7 +4,7 @@ GT6CE 构建脚本和代码、资源生成脚本。生成脚本只通过 [`paths
 
 ## 构建 GT6CE
 
-`build-gt6ce.ps1`（Windows PowerShell 5.1）按 `libs/gt6ce/build-commit.txt` 里的提交，把附属编译和运行用的两个 jar 打进 `libs/gt6ce/`。步骤和 `.github/workflows/build.yml` 的 "Build GT6CE" 一致。开关见 `Get-Help .\tools\build-gt6ce.ps1 -Full`。
+`build-gt6ce.ps1`（Windows PowerShell 5.1）按 `libs/gt6ce/build-commit.txt` 里的提交，把公共 API、附属 SDK 和运行包三个 jar 放进 `libs/gt6ce/`。步骤和 `.github/workflows/build.yml` 的 "Build GT6CE" 一致。开关见 `Get-Help .\tools\build-gt6ce.ps1 -Full`。
 
 - 脚本只读取源仓库，构建发生在 git 忽略的 `.gt6ce-src` 里。
 - `-NoBuild` 只把 `.gt6ce-src` 检出到固定提交，不构建。生成脚本读的 GT6CE 源码就是这份。
@@ -12,12 +12,9 @@ GT6CE 构建脚本和代码、资源生成脚本。生成脚本只通过 [`paths
 
 ## 冒烟启动
 
-`smoke-boot.ps1` 跑 `gradlew runGameTestServer`，把整个模组栈（GT6CE 加附属）加载到通用初始化结束。GT6CE 在这一步把 `onRecipesReady` 派发给附属，所以未知零件、注册表重复键、解析不了的配方栈、启动自检失败都会在这里暴露。附属没有 GameTest，所以起来之后服务器会报 `No test functions were given!`，这条错误是预期的。
+`smoke-boot.ps1` 运行 `gradlew runGameTestServer -PmachineGameTests`。该选项加入 `src/gametest` 下的用例和场景，普通构建不包含这些文件。GameTestServer 自行退出，无需写 `eula.txt`。
 
-- 通过的判据是日志里同时有附属的 `gt6ktfruaddon: ready on` 和 GT6CE 的 `GT addon API <n> ready: [...gt6ktfruaddon...]`（后者只在所有附属的 `onRecipesReady` 都返回之后才打印），而且没有失败标记。模组加载失败时 Gradle 也可能以 0 退出（缺 `.polymer()` 的材料就是这样），所以以日志为准，退出码只是附加检查。没通过时脚本会打印日志里第一处加载错误。
-- 不用 `runData`：数据生成运行不触发通用初始化事件，会在 GT6CE 根本没派发的情况下"通过"。
-- GameTestServer 不需要 EULA，不用写 `eula.txt`。
-- Gradle 的输出留在 `build/smoke-boot.log`。
+脚本同时检查 Gradle 退出码、附属初始化、GT6CE 的 `onRecipesReady` 完成标记和必需测试的通过记录，并检查是否出现加载或注册失败。日志保存在 `build/smoke-boot.log`。测试覆盖自有机器放置、菜单创建与方块替换、手摇传动、发电机后部输出、压缩供气、矿机保护、气罐结构与旧数据读取。客户端显示和真实存档仍需单独核对。
 
 ## 生成脚本的输入
 
@@ -71,17 +68,17 @@ CI 每次跑检查器测试和自动模式；通常缺原版 GT6 与上游检出
 
 结构资源脚本通过贴图脚本的只读 `owns()` 判定跳过真实贴图模型，不再先写占位再覆盖；探测不复制贴图或污染缺失报告。语言文件由不同脚本按键维护，不是整份文件的独占生成物。`content/Materials.java` 和 `assets/gt6ce/lang/` 由人工维护，`gen_materials.py` 已退役，包含 `--force` 的调用也只报错退出；历史实现保留在 Git 历史。
 
-三个生成 Java 文件头记录上游完整提交、GT6CE 固定提交、根目录生成命令及勿手改标记；不包含时间戳或本机路径。配方文件头另列 `tools/mappings.json` 的 14 条方块别名、2 条 GT 替代、3 条原版形态替代，供缺口账本引用。改适配规则须改映射并重生成，不能手改 Java。生成文本统一 LF，相关产物用 `.gitattributes` 保持跨平台换行。
+三个生成 Java 文件头记录上游完整提交、GT6CE 固定提交、根目录生成命令及勿手改标记；不包含时间戳或本机路径。配方文件头另列 `tools/mappings.json` 的 14 条方块别名和 4 条原版形态替代，供缺口账本引用。改适配规则须改映射并重生成，不能手改 Java。生成文本统一 LF，相关产物用 `.gitattributes` 保持跨平台换行。
 
 ## WP5 评估项
 
-本轮保留 689 行配方的 Java 表达。改为随 jar 发布的数据可以缩小 Java 文件，但仍需要维护注册 id、数量、概率和来源信息的模式，引入运行时解析、错误定位与严格/宽松失败处理；不会消除 SDK 栈解析和适配规则。因此暂不引入新的运行时路径，数据化保留为后续决定。
+本轮保留 678 行配方的 Java 表达。改为随 jar 发布的数据可以缩小 Java 文件，但仍需要维护注册 id、数量、概率和来源信息的模式，引入运行时解析、错误定位与严格/宽松失败处理；不会消除 SDK 栈解析和适配规则。因此暂不引入新的运行时路径，数据化保留为后续决定。
 
 资源共享父模型可减少重复 JSON，但生成器需保持贴图、染色、状态与现有 id 契约；本轮先消除生成器之间的写入冲突，资源去重作为独立后续工作，不阻塞 M5。
 
 ## 来源核对
 
-`texture_provenance.py` 只读：PNG 按字节哈希、`.mcmeta` 统一 LF 后哈希，把 `assets/gt6ktfruaddon/textures/` 里的文件和 kTFRUAddon 检出、GT6CE core 的资源比对，按目录打印有多少文件与哪一边相同，以及哪些两边都找不到。`NOTICE` 里贴图那一行的数字出自这里（2026-10-24：974 个文件，940 个在上游，其中 384 个同时在 GT6CE core，28 个只在 GT6CE core，6 个两边都没有）。
+`texture_provenance.py` 只读：PNG 按字节哈希、`.mcmeta` 统一 LF 后哈希，把 `assets/gt6ktfruaddon/textures/` 里的文件和 kTFRUAddon 检出、GT6CE core 的资源比对，按目录打印有多少文件与哪一边相同，以及哪些两边都找不到。`NOTICE` 里贴图那一行的数字出自这里（固定输入 `46c0949` 与 `4187ac55d`，975 个文件中有 633 个只匹配上游、24 个只匹配 GT6CE、308 个同时匹配、10 个未匹配）。
 
 ## 历史复现性核对（2026-10-24，脚本名按当前名称列出）
 

@@ -5,7 +5,6 @@ import java.util.List;
 import gregtech.api.addon.machine.AddonMachine;
 import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.addon.machine.LayoutPart;
-import gregtech.api.addon.machine.MultiblockMachine;
 import gregtech.api.addon.material.MaterialDeclaration;
 import gregtech.api.addon.material.PrefixDeclaration;
 import gregtech.api.addon.recipe.RecipeTable;
@@ -23,7 +22,6 @@ final class Declarations {
     private static final Machines MACHINE_CONTRIBUTOR = new Machines();
     private static final Materials MATERIAL_CONTRIBUTOR = new Materials();
 
-    private static List<AddonMachine> machines;
     private static List<RecipeTable> recipeTables;
     private static List<StructureLayout> layouts;
     private static List<LayoutPart> parts;
@@ -33,20 +31,9 @@ final class Declarations {
 
     private Declarations() {}
 
-    static Machines machineContributor() {
-        return MACHINE_CONTRIBUTOR;
-    }
-
-    /** The controllers themselves; multiblock declarations are unwrapped from their structure binding. */
-    static synchronized List<AddonMachine> machines() {
-        if (machines == null) {
-            machines = MACHINE_CONTRIBUTOR.addonMachines().stream()
-                    .map(declaration -> declaration instanceof MultiblockMachine multiblock
-                            ? multiblock.controller()
-                            : declaration)
-                    .toList();
-        }
-        return machines;
+    /** Both local machines and host controllers, before binding. */
+    static List<AddonMachine> machines() {
+        return Features.get().machines();
     }
 
     static synchronized List<RecipeTable> recipeTables() {
@@ -71,7 +58,7 @@ final class Declarations {
     }
 
     static synchronized List<CompressedGasTankDeclaration> gasTanks() {
-        if (gasTanks == null) gasTanks = MACHINE_CONTRIBUTOR.compressedGasTanks();
+        if (gasTanks == null) gasTanks = Features.get().gasTanks();
         return gasTanks;
     }
 

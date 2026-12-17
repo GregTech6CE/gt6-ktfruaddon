@@ -9,14 +9,15 @@ import gregtech.api.addon.machine.AddonMachine;
 import gregtech.api.addon.machine.CompressedGasTankDeclaration;
 import gregtech.api.addon.GregTechAddon;
 import gregtech.api.addon.GregTechAddons;
-import gregtech.api.addon.material.GregTechMaterials;
 import gregtech.api.addon.material.MaterialDeclaration;
 import gregtech.api.addon.platform.AddonFluids;
 import gregtech.api.addon.platform.AddonItems;
+import gregtech.api.material.GregTechMaterials;
 import com.lombinaxmasson.gt6ktfruaddon.core.Gt6ce;
 import com.lombinaxmasson.gt6ktfruaddon.content.Materials;
 import com.lombinaxmasson.gt6ktfruaddon.generated.KtfruItems;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Features;
+import com.lombinaxmasson.gt6ktfruaddon.registry.LocalMachines;
 import com.lombinaxmasson.gt6ktfruaddon.registry.Recipes;
 import com.mojang.logging.LogUtils;
 
@@ -37,8 +38,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Probe entry. Materials and machines arrive through ServiceLoader. Recipes are added once GT
- * calls {@code onRecipesReady}.
+ * Registers the addon's own machines directly. GT discovers materials and the other
+ * machine declarations through ServiceLoader and calls {@code onRecipesReady} for recipes.
  */
 @Mod(Ktfru.MODID)
 public final class KtfruAddon {
@@ -80,6 +81,7 @@ public final class KtfruAddon {
     public KtfruAddon(IEventBus modEventBus, ModContainer modContainer) {
         CREATIVE_MODE_TABS.register(modEventBus);
         KtfruItems.ITEMS.register(modEventBus);
+        LocalMachines.register(modEventBus);
         GregTechAddons.register(new GregTechAddon() {
             @Override
             public String id() {
@@ -88,12 +90,11 @@ public final class KtfruAddon {
 
             @Override
             public void onRecipesReady(Context context) {
-                LOGGER.info("gt6ktfruaddon: ready on {} {} (GT6CE addon API {})",
-                        context.platform(), context.minecraftVersion(), context.apiVersion());
-                if (!GregTechMaterials.find("AmmoniumDichromate").valid()
+                LOGGER.info("gt6ktfruaddon: ready on {} {}", context.platform(), context.minecraftVersion());
+                if (GregTechMaterials.find("AmmoniumDichromate").isEmpty()
                         || AddonItems.stack("dust", "AmmoniumDichromate", 1).isEmpty())
                     throw new IllegalStateException("ammonium dichromate dust is missing");
-                if (!GregTechMaterials.find("Methanol").valid() || !GregTechMaterials.find("Acetylene").valid())
+                if (GregTechMaterials.find("Methanol").isEmpty() || GregTechMaterials.find("Acetylene").isEmpty())
                     throw new IllegalStateException("surface fluid materials are missing");
                 FluidStack methanol = AddonFluids.still("GenLiquid_Methanol", 250);
                 if (methanol == null || methanol.isEmpty())

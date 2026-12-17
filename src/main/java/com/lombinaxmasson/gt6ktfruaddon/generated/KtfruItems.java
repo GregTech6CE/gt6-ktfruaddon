@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
  * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
- * GT6CE: fb2465851fc6ea3d375b6f9968c4aa52927ec3f6
+ * GT6CE: 4187ac55d274bef9554e8fc441062f4e18120919
  * Generate from repository root: python tools/generate_items.py
  * Adaptations: none in this file.
  */

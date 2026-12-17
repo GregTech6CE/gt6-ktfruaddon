@@ -36,6 +36,10 @@ def use(rel: str) -> str | None:
     src = SRC / f"{rel}.png"
     if not src.is_file():
         src = GT_SRC / f"{rel}.png"
+    # The 1.0.10 atlas deduplicates mixer/fusion casing layers. Keep the
+    # original artwork vendored with the addon for the missing layers.
+    if not src.is_file() and rel.startswith(("basicmachines/mixer/", "basicmachines/fusionreactor/")):
+        src = DEST / f"{rel}.png"
     if not src.is_file():
         MISSING.append(rel)
         return None
@@ -44,7 +48,8 @@ def use(rel: str) -> str | None:
     if rel not in COPIED:
         dest = DEST / f"{rel}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, dest)
+        if src != dest:
+            shutil.copyfile(src, dest)
         meta = src.with_name(src.name + ".mcmeta")
         if meta.is_file():
             dest.with_name(dest.name + ".mcmeta").write_text(meta.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")

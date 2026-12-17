@@ -18,21 +18,20 @@ META-INF/licenses/AGPL-3.0.txt。
 
 从上游进来的内容，以及它们怎么进来的（脚本在 tools/，输入位置见 tools/README.md）：
 
-  配方行      SourceRecipes。上游 recipe/recipe/ 里的配方代码，按 29 张配方图归类，解析出 689 行；
+  配方行      SourceRecipes。上游 recipe/recipe/ 里的配方代码，涉及 29 张配方图，其中 28 张解析出 678 行，
               输入输出都能对到 GT6CE 物品和流体的写进这个文件，其余记在跳过账本里。
               tools/extract_machine_recipes.py
-  物品        KtfruItems、物品模型、语言名。上游 api/item/ItemList.java 里的普通物品，504 个，不含
+  物品        KtfruItems、物品模型、语言名。上游 api/item/ItemList.java 里的普通物品，505 个，不含
               集成类物品；显示名取自 addItem 的标签。
               tools/generate_items.py
   材料        Materials，230 个声明。大部分由脚本从上游 api/material/materialPreInit.java 生成，
               中文名取自上游 zh_CN.lang；生成之后手改过，所以不再由脚本重新生成。
               tools/gen_materials.py（已退役；当前声明和材料语言条目由人工维护）
-  多方块布局  GeneratedLayouts，31 个布局，每个的注释写着上游类和偏移。
+  多方块布局  GeneratedLayouts，32 个布局，每个的注释写着上游类和偏移。
               tools/generate_layouts.py
-  贴图        assets/gt6ktfruaddon/textures/ 下的 974 个文件（含 .mcmeta）：940 个与上游检出里的文件
-              相同（PNG 按字节，.mcmeta 统一 LF 后比较），其中 384 个同时也与 GT6CE core 里的文件相同；28 个只与 GT6CE core 里的文件
-              相同；6 个两边都找不到（wafertester 的两张覆盖层，gascompressor 和 gastank 的界面图），
-              来源没有记录。
+  贴图        assets/gt6ktfruaddon/textures/ 下共有 975 个文件（含 .mcmeta）。其中 633 个只匹配上游，
+              24 个只匹配 GT6CE core，308 个同时匹配两边。PNG 按字节比对，.mcmeta 统一 LF 后比对。
+              另有 10 个文件在两份固定检出中均未匹配，涉及漏斗、气桶、晶圆测试机和气体机器界面。
               tools/port_block_textures.py、tools/generate_items.py；数字由
               tools/texture_provenance.py 复算。
   语言        物品名和材料的中文名见上。其余机器名、零件名是移植时手写的（一部分写在
@@ -45,10 +44,10 @@ META-INF/licenses/AGPL-3.0.txt。
   记录。上游资源里哪些是 kuzuanpa 自己画的，哪些来自 GregTech 6 的默认资源，也没有核对。
 
 GT6CE
-  仓库：https://github.com/GregTech6CE/GregTech6，固定提交 1d1f69fbb267ad31548b1fcb1ec1168435b67bf3
+  仓库：https://github.com/GregTech6CE/GregTech6，固定提交 4187ac55d274bef9554e8fc441062f4e18120919
   协议：代码 LGPL-3.0-or-later。它的 NOTICE 写着：GT6 默认资源是 CC0-1.0（另有说明的除外），
         GregTech 标志及衍生物是 CC-BY-NC-4.0。
-  编译只用 GT6CE 的加载器 SDK jar，开发运行用它的运行包 jar；两个 jar 都不进本仓库，也不打进成品。
+  编译使用 GT6CE 公共 API 和加载器 SDK，开发运行用它的运行包。三个 jar 都不进本仓库，也不打进成品。
   上面贴图里与 GT6CE core 相同的文件来自这个固定提交；逐文件的许可证以 GT6CE 的记录为准，没有逐个
   核对。
 

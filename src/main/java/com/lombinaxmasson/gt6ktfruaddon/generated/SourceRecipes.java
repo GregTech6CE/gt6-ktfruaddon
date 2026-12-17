@@ -1,7 +1,7 @@
 /*
  * GENERATED FILE - DO NOT EDIT. 勿手改。
  * Upstream: https://github.com/kuzuanpa/kTFRUAddon @ 46c094952164d919a3273816a68329fbcdf95320
- * GT6CE: fb2465851fc6ea3d375b6f9968c4aa52927ec3f6
+ * GT6CE: 4187ac55d274bef9554e8fc441062f4e18120919
  * Generate from repository root: python tools/extract_machine_recipes.py
  * Adaptations from tools/mappings.json (aliases and substitutions):
  * block_aliases: adamantium_turbine_shell -> turbine_shell_adamantium
@@ -18,8 +18,6 @@
  * block_aliases: titanium_turbine_shell -> turbine_shell_titanium
  * block_aliases: trinaquadalloy_turbine_shell -> turbine_shell_trinaquadalloy
  * block_aliases: tungstensteel_turbine_shell -> turbine_shell_tungstensteel
- * gt_substitutions: casing_machine_double_naquadria -> casing_machine_double_tungstensteel
- * gt_substitutions: casing_machine_naquadria -> casing_machine_trinaquadalloy
  * form_substitutions: paneGlass Black -> minecraft:black_stained_glass_pane
  * form_substitutions: paneGlass DyeBlack -> minecraft:black_stained_glass_pane
  * form_substitutions: plate Glass -> minecraft:glass
@@ -545,12 +543,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("plateTiny", "Gallium", 4), form("dust", "Arsenic", 2), form("dust", "Aluminium", 1), form("foil", "Silver", 4)},
                 new ItemStack[] {own("led_set", 2)},
                 new FluidStack[] {field("GenLiquid_MoltenTeflon", 144)},
-                NO_FLUIDS);
-        // CompactItem.java:44
-        add("CompactItem.java:44", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(16384L).euPerTick(16384L),
-                new ItemStack[] {form("nugget", "DraconiumAwakened", 2), form("plateTiny", "Adamantium", 2), form("wireFine", "Terrasteel", 64), form("plate", "VibraniumSteel", 1), form("plateGem", "NetherStar", 1)},
-                new ItemStack[] {vanilla(Items.PLAYER_HEAD, 1)},
-                NO_FLUIDS,
                 NO_FLUIDS);
         // ComputerBuilding.java:423
         add("ComputerBuilding.java:423", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(7800L).euPerTick(700L),
@@ -1285,6 +1277,12 @@ public final class SourceRecipes {
         add("Chemistry.java:54", RecipeMaps.LASER_CUTTER, RecipeTiming.ticks(480L).euPerTick(300L),
                 new ItemStack[] {form("plate", "Nickel", 8)},
                 new ItemStack[] {own("ktfru.item.battery.pole.nickel", 1)},
+                NO_FLUIDS,
+                NO_FLUIDS);
+        // Chemistry.java:55
+        add("Chemistry.java:55", RecipeMaps.LASER_CUTTER, RecipeTiming.ticks(480L).euPerTick(300L),
+                new ItemStack[] {form("plate", "Graphite", 8)},
+                new ItemStack[] {own("ktfru.item.battery.pole.carbon", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
         // Chemistry.java:56
@@ -2173,16 +2171,6 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dust", "Carbon", 1)},
                 new ItemStack[] {form("dustTiny", "Sugar", 2)},
                 new FluidStack[] {field("Vinegar_Cane", 100)},
-                new FluidStack[] {field("GenLiquid_GlacialAceticAcid", 20), field("Water", 70)},
-                0L,
-                null,
-                new int[] {0},
-                null);
-        // Chemistry.java:46
-        add("Chemistry.java:46", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(20L).euPerTick(32L),
-                new ItemStack[] {form("dust", "Carbon", 1)},
-                new ItemStack[] {form("dustTiny", "Sugar", 1)},
-                new FluidStack[] {field("Vinegar_Grape", 100)},
                 new FluidStack[] {field("GenLiquid_GlacialAceticAcid", 20), field("Water", 70)},
                 0L,
                 null,
@@ -4831,6 +4819,12 @@ public final class SourceRecipes {
                 new ItemStack[] {block("quantum_gold_drive_module", 1)},
                 new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
                 NO_FLUIDS);
+        // QuantumEntry.java:103
+        add("QuantumEntry.java:103", RecipeMaps.MIRROR_GOLD_QUANTUMIZATION, RecipeTiming.ticks(2400L).euPerTick(16384L),
+                new ItemStack[] {form("foil", "MirrorGold", 4), form("dustAbsolutelyPure", "Naquadria", 4), block("quantum_stabilization_substrate", 1), form("wireFine", "Naquadria", 16), gt("circuit_ultimate", 1)},
+                new ItemStack[] {block("quantum_gold_lattice_stabilizer", 1)},
+                new FluidStack[] {field("GenMolten_SolderingAlloy", 36)},
+                NO_FLUIDS);
     }
 
     private static void cosmicRadiationResearch() {
@@ -5193,11 +5187,7 @@ public final class SourceRecipes {
     }
 
     private static ItemStack gt(String path, int count) {
-        String id = switch (path) {
-            case "casing_machine_double_naquadria" -> "casing_machine_double_tungstensteel";
-            case "casing_machine_naquadria" -> "casing_machine_trinaquadalloy";
-            default -> path;
-        };
+        String id = path;
         Item item = BuiltInRegistries.ITEM.get(Gt6ce.id(id));
         if (item == null || item == Items.AIR) {
             PROBLEMS.add("gt6ce " + path);

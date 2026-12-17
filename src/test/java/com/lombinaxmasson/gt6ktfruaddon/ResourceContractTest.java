@@ -31,22 +31,22 @@ class ResourceContractTest {
     }
 
     @Test
-    void everyMachineHasABlockstateAnItemModelAndANameInBothLanguages() {
+    void everyMachineAndDrumHasABlockstateAnItemModelAndANameInBothLanguages() {
         List<String> missing = new ArrayList<>();
         for (AddonMachine machine : Declarations.machines()) {
             requireBlockResources(missing, machine.casing().id(), true);
+        }
+        for (CompressedGasTankDeclaration tank : Declarations.gasTanks()) {
+            requireBlockResources(missing, tank.id(), true);
         }
         assertEquals(List.of(), missing);
     }
 
     @Test
-    void everyLayoutPartAndGasDrumHasANameInBothLanguages() {
+    void everyLayoutPartHasANameInBothLanguages() {
         List<String> missing = new ArrayList<>();
         for (LayoutPart part : Declarations.parts()) {
             requireBlockResources(missing, part.name(), false);
-        }
-        for (CompressedGasTankDeclaration tank : Declarations.gasTanks()) {
-            requireBlockResources(missing, tank.id(), false);
         }
         assertEquals(List.of(), missing);
     }

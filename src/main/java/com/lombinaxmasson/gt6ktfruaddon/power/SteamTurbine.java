@@ -41,7 +41,7 @@ public final class SteamTurbine extends BehaviorBase {
         condense(context, drained.getAmount());
         long ru = Math.min(rate, drained.getAmount() / 2L);
         if (context.energy().mainStored() < ru) context.energy().generateMain(ru - context.energy().mainStored());
-        long sent = context.energy().mainStored() >= ru ? context.energy().emitFromFaces(ru, 1).transferredUnits() : 0;
+        long sent = context.energy().mainStored() >= ru ? context.energy().emitFromPorts(ru, 1).transferredUnits() : 0;
         if (sent == 0 && context.energy().mainStored() > 0) context.energy().consumeMain(context.energy().mainStored());
         context.panel().working(sent > 0);
     }

@@ -1,26 +1,33 @@
 # gt6-ktfruaddon
 
-这是 [kuzuanpa](https://github.com/kuzuanpa) 的 [kTFRUAddon](https://github.com/kuzuanpa/kTFRUAddon) 在 GT6CE（NeoForge 1.21.1）上的适配，同时是 GT6CE 附属接口的探针：用来试现在的附属接口能接住多少。上游协议是 AGPL-3.0，本项目同样是 AGPL-3.0-only；对照的上游提交是 `46c0949`。从上游搬过来的有配方行、物品条目、材料表、多方块布局、物品名和材料中文名、贴图；机器行为是在 GT6CE 的附属接口上写的，不是 1.7.10 源码的逐类移植。每一类的来源、数量和许可证见 [`NOTICE`](NOTICE)。
+这是 [kuzuanpa 的 kTFRUAddon](https://github.com/kuzuanpa/kTFRUAddon) 在 GT6CE 1.0.10（NeoForge 1.21.1）上的适配，模组 id 为 `gt6ktfruaddon`。数据源固定在 [46c0949](https://github.com/kuzuanpa/kTFRUAddon/commit/46c094952164d919a3273816a68329fbcdf95320)。目前提取了 678 行配方和 505 个自有物品，材料、布局和贴图来源见 [NOTICE](NOTICE)。
 
-仓库名和显示名是 gt6-ktfruaddon，游戏里的模组 id 是 `gt6ktfruaddon`（模组 id 不能带连字符）。上游检出在仓库根的 `kTFRUAddon/`，git 忽略，不进版本库，生成脚本从那里读数据。
+## 机器与存档
 
-当前内容已覆盖卡 01–23 的代码落地；689 行源配方、504 个自有物品及多种配方机、行为机和多方块。卡片关闭表示代码范围收尾，游戏内验收单独跟踪。
+- 原先使用 `BehaviorMachine` 的 172 台机器全部由附属注册和运行，包含 55 台多方块控制器。方块、实体、存储、菜单、能量和结构检查在 `core/machine`，各领域保留自己的算法。5 种压缩气桶也由附属管理，可接受自有压缩机供气。
+- 107 台配方机和燃料机仍交给 GT6CE。宿主还负责配方图、材料、结构零件和管道。
+- 迁移保留了方块、物品和方块实体的注册名，支持读取旧机器数据。真实旧存档尚未验收，升级前请备份世界。
 
-构建、架构、重新生成、范围清单、阶段卡和缺口账本按维护决定只保留在本地 `docs/`，`GAP.md` 同样不入库；公开克隆中没有这些文件。
+自有机器可通过公开的 `EnergyBlock` 相互传能，也能接收宿主的主动供能。GT6CE 1.0.10 没有公开向原生电缆或机器主动送能的入口。多方块能量输入接控制器，发电机和蒸汽轮机从结构后部的输出口供能。外壳可按角色转发物品和流体。自有控制器之间会检查零件占用，与宿主控制器之间还不能互斥。超限能量包会被拒绝。
+
+本次适配将三条海水蒸馏配方的输入改为 `Saltwater`。源配方恢复了石墨板和 Naquadria 细线相关的两行，因宿主缺少 `DraconiumAwakened` 和 `Vinegar_Grape` 跳过了另两行。完整提取记录在生成后的 `build/source-recipe-report.txt`。
 
 ## 开发
 
-需要 git 和 JDK 21；构建 GT6CE 还要 JDK 17。编译只依赖 GT6CE 的公共 API（`libs/gt6ce/gt6ce-api-*.jar`）和加载器 SDK（`libs/gt6ce/gt6ce-addon-sdk-1.21.1-neoforge-*.jar`）。机器声明通过 `AddonMachine.withStructure(...)` 显式绑定结构，不再使用已弃用的 `structureLayouts()`。`runClient` 和 `runServer` 使用同一份源码打出来的 `gt6ce-1.21.1-neoforge.jar`（模组版本 1.0.4）。这些 jar 都不进 git，也不打进成品；`tools\build-gt6ce.ps1` 按 `libs/gt6ce/build-commit.txt` 里的提交把它们打出来。
-
-依赖模组是 `gt6ce`，`versionRange` 取自 `gradle.properties` 的 `gt6ce_version_range`，当前为 `[1.0.4,)`。
+需要 Git、JDK 21 和 Python 3.11+。从源码构建 GT6CE 还需要 JDK 17。
 
 ```powershell
-.\tools\build-gt6ce.ps1   # 第一次，或者 build-commit.txt 变了之后
+.\tools\build-gt6ce.ps1   # 首次构建或宿主固定提交变更后运行
 .\gradlew.bat build
+.\tools\smoke-boot.ps1    # 在 NeoForge GameTest 服务器验证加载与机器行为
 .\gradlew.bat runClient
 ```
 
-脚本只读取源仓库：默认用旁边的 `..\GregTech6`（要包含固定提交），没有就从 GitHub 克隆；构建发生在 git 忽略的 `.gt6ce-src` 里，不会动你正在用的 GregTech6 检出。JDK 17 和 21 会在 `JAVA17_HOME`、`JAVA21_HOME`、常见安装目录和 `~/.gradle/jdks` 里找，缺 17 时加 `-AutoDownloadJdk` 让 Gradle 下载；`-DryRun` 只打印会用到什么。`libs/gt6ce/build-commit.txt` 钉住的是 GT6CE `master` 上的 `ef990f92d`（API 1.3.0，模组版本 1.0.4），CI 和脚本按同一个提交构建。`.sha256` 记的是一次本地构建的运行包，换机器重打不一定逐字节相同，CI 只警告；换了 `build-commit.txt` 之后用 `-UpdateChecksum` 更新它。
+[固定提交](libs/gt6ce/build-commit.txt) 对应 GT6CE `v1.0.10` 的 `4187ac55d`，公共 API 和 NeoForge 附属 SDK 均为 `1.17.0`。`gradle.properties` 声明的宿主版本范围是 `[1.0.10,)`。编译使用公共 API 和 SDK，开发运行使用同一提交的完整宿主。三个 jar 放在 `libs/gt6ce/`，均不提交，也不打进附属成品。
+
+构建脚本只读取相邻的 `..\GregTech6` 或 `..\GregTech6CommunityEdition\GregTech6`，找不到时从 GitHub 克隆。实际构建在忽略目录 `.gt6ce-src` 中进行。可以用 `-DryRun` 核对路径，缺 JDK 17 时可传 `-AutoDownloadJdk`。切换宿主后，用 `-UpdateChecksum` 更新本地运行包校验值。不同环境打出的 jar 可能有字节差异，CI 只警告。
+
+上游检出 `kTFRUAddon/` 只用于生成。输入、脚本和校验方法见 [工具说明](tools/README.md)。本地 `docs/` 和 `GAP.md` 不入库，卡片关闭只表示代码收尾。
 
 ## 许可
 

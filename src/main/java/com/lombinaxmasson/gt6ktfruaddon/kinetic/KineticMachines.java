@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -115,32 +115,32 @@ public final class KineticMachines implements Feature {
         }
     }
 
-    private static BehaviorMachine voidHopper(String id, String material, int tier, long input, int range) {
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
+    private static MachineSpec voidHopper(String id, String material, int tier, long input, int range) {
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType(VOID_HOPPER).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.RU, input).capacity(input * 2).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .item(GuiGrid.INPUT_X, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT)
+                .item(GuiGrid.INPUT_X, GuiGrid.TOP, MachineSpec.SlotRole.INPUT)
                 .toggle("gt6ktfruaddon.void_hopper.blacklist", GuiGrid.TOGGLE_X, 8, false)
                 .toggle("gt6ktfruaddon.void_hopper.clear", GuiGrid.TOGGLE_X, 28, false)
                 .maxRange(range);
         for (int slot = 0; slot < 9; slot++) {
-            builder.item(GuiGrid.LEFT + slot * GuiGrid.SLOT_PITCH, GuiGrid.OUTPUT_Y, BehaviorMachine.SlotRole.OUTPUT);
+            builder.item(GuiGrid.LEFT + slot * GuiGrid.SLOT_PITCH, GuiGrid.OUTPUT_Y, MachineSpec.SlotRole.OUTPUT);
         }
         return builder.build();
     }
 
     /** Horizontal square stays on the tier. The declared cube is 32 so the dig can go down. */
-    private static BehaviorMachine miner(String id, String material, int tier, String energy, long input) {
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
+    private static MachineSpec miner(String id, String material, int tier, String energy, long input) {
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType("RF".equals(energy) ? MINER_RF : MINER).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.of(energy), input).capacity(input * 2).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .item(GuiGrid.INPUT_X, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT)
+                .item(GuiGrid.INPUT_X, GuiGrid.TOP, MachineSpec.SlotRole.INPUT)
                 .toggle("gt6ktfruaddon.miner.reset", GuiGrid.TOGGLE_X, 8, false)
                 .maxRange(32);
         for (int slot = 0; slot < 9; slot++) {
-            builder.item(GuiGrid.LEFT + slot * GuiGrid.SLOT_PITCH, GuiGrid.OUTPUT_Y, BehaviorMachine.SlotRole.OUTPUT);
+            builder.item(GuiGrid.LEFT + slot * GuiGrid.SLOT_PITCH, GuiGrid.OUTPUT_Y, MachineSpec.SlotRole.OUTPUT);
         }
         return builder.build();
     }
@@ -149,8 +149,8 @@ public final class KineticMachines implements Feature {
      * No energy in the source row. The top face is the required input, nominal 2 RU.
      * Output is a packet of 2, one or two amps, front then back.
      */
-    private static BehaviorMachine waterMill() {
-        return BehaviorMachine.builder(MachineCasing.builder(WATER_MILL, "WoodTreated")
+    private static MachineSpec waterMill() {
+        return MachineSpec.builder(MachineCasing.builder(WATER_MILL, "WoodTreated")
                         .machineType(WATER_MILL).tier(1).build())
                 .energy(EnergyInput.builder(EnergyType.RU, 2).faces(MachineFace.TOP).capacity(4).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.RU, 2, 2)
@@ -160,8 +160,8 @@ public final class KineticMachines implements Feature {
     }
 
     /** Bottom input is required by the behavior machine. The crank emits on the front. */
-    private static BehaviorMachine manualMotor(String id, String material, int tier, String energy, long outputMax) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material)
+    private static MachineSpec manualMotor(String id, String material, int tier, String energy, long outputMax) {
+        return MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType("KU".equals(energy) ? MANUAL_KINETIC_MOTOR : MANUAL_MOTOR).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.of(energy), outputMax).faces(MachineFace.BOTTOM)
                         .capacity(outputMax).build())
@@ -171,16 +171,16 @@ public final class KineticMachines implements Feature {
     }
 
     /** Back in, front out, up to {@code vmax}. The behavior sets capacity from installed wheels. */
-    private static BehaviorMachine flywheel(String id, String material, String type, int tier,
+    private static MachineSpec flywheel(String id, String material, String type, int tier,
             long vmax, int slots, int ampere) {
-        var builder = BehaviorMachine.builder(MachineCasing.builder(id, material)
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material)
                         .machineType(type).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.RU, vmax).faces(MachineFace.BACK).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.RU, vmax, ampere).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI);
         int x0 = slots == 1 ? 80 : 44;
         for (int slot = 0; slot < slots; slot++) {
-            builder.item(x0 + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, BehaviorMachine.SlotRole.INPUT);
+            builder.item(x0 + slot * GuiGrid.SLOT_PITCH, GuiGrid.TOP, MachineSpec.SlotRole.INPUT);
         }
         return builder.build();
     }

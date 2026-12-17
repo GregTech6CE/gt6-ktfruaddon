@@ -2,7 +2,8 @@ package com.lombinaxmasson.gt6ktfruaddon.core.behavior;
 
 import java.util.List;
 
-import gregtech.api.addon.material.GregTechMaterials;
+import gregtech.api.material.GregTechMaterials;
+import gregtech.api.material.property.MaterialProperties;
 import gregtech.api.addon.platform.AddonItems;
 import gregtech.api.addon.platform.MachineBehaviorContext;
 
@@ -27,9 +28,11 @@ public final class FlywheelStorage {
         var composition = AddonItems.composition(stack);
         String name = materialName(composition);
         if (name.isEmpty()) return EMPTY;
-        var material = GregTechMaterials.find(name);
-        return material == null || !material.valid() ? EMPTY
-                : wheel(material.mass(), material.toolQuality(), material.toolSpeed());
+        return GregTechMaterials.find(name)
+                .flatMap(material -> GregTechMaterials.tool(material.key())
+                        .map(tool -> wheel(material.property(MaterialProperties.MASS).orElse(0L),
+                                tool.quality(), tool.speed())))
+                .orElse(EMPTY);
     }
 
     public static String materialName(GregTechMaterials.StackComposition composition) {

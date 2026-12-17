@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
@@ -92,7 +92,7 @@ public final class ResearchMachines implements Feature {
 
     /** Bottom EU satisfies the required behavior input; front emits one 512 EU packet. */
     private static void table(List<AddonMachine> machines, String id) {
-        machines.add(BehaviorMachine.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
+        machines.add(MachineSpec.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
@@ -100,8 +100,8 @@ public final class ResearchMachines implements Feature {
     }
 
     /** EU 131072, accepted packets 64–524288 on auxiliary faces. Checks the research monitor two blocks behind. */
-    private static BehaviorMachine researchMachine(String id, String material, String... maps) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+    private static MachineSpec researchMachine(String id, String material, String... maps) {
+        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 131072).faces(MachineFace.BOTTOM).capacity(524288).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 131072)
                         .range(64, 524288)
@@ -127,16 +127,16 @@ public final class ResearchMachines implements Feature {
     }
 
     /** The source machine has no energy demand; 512 EU keeps the behavior machine constructible. */
-    private static BehaviorMachine analyzer(String id) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, "Platinum").machineType(id).build())
+    private static MachineSpec analyzer(String id) {
+        return MachineSpec.builder(MachineCasing.builder(id, "Platinum").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .item(44, 26, BehaviorMachine.SlotRole.INPUT)
+                .item(44, 26, MachineSpec.SlotRole.INPUT)
                 .build();
     }
 
-    private static BehaviorMachine microscope(String id, String material, long eu, long min, long max, long capacity) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+    private static MachineSpec microscope(String id, String material, long eu, long min, long max, long capacity) {
+        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, eu).faces(MachineFace.BOTTOM).capacity(capacity).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, eu)
                         .range(min, max)
@@ -144,8 +144,8 @@ public final class ResearchMachines implements Feature {
                         .capacity(capacity)
                         .build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
-                .item(44, 26, BehaviorMachine.SlotRole.INPUT)
-                .item(112, 26, BehaviorMachine.SlotRole.OUTPUT)
+                .item(44, 26, MachineSpec.SlotRole.INPUT)
+                .item(112, 26, MachineSpec.SlotRole.OUTPUT)
                 .build();
     }
 }

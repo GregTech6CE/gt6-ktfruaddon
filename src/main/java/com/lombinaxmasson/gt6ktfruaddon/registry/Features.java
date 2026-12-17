@@ -18,6 +18,7 @@ import gregtech.api.addon.recipe.RecipeTable;
 import gregtech.api.multiblock.StructureLayout;
 import gregtech.api.addon.platform.MachineBehavior;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import com.lombinaxmasson.gt6ktfruaddon.fusion.FusionMachines;
 import com.lombinaxmasson.gt6ktfruaddon.gas.GasMachines;
 import com.lombinaxmasson.gt6ktfruaddon.heat.CrucibleMachines;
@@ -53,6 +54,7 @@ public final class Features {
     private List<RecipeTable> recipeTables;
     private List<AddonMachine> machines;
     private List<AddonMachine> boundMachines;
+    private Map<MachineSpec, StructureLayout> localMachines;
     private List<StructureLayout> layouts;
     private List<LayoutPart> parts;
     private List<CompressedGasTankDeclaration> gasTanks;
@@ -110,23 +112,31 @@ public final class Features {
         return machines;
     }
 
-    /**
-     * The controllers with their structure attached, in the order of {@link #machines()}. A layout
-     * binds to the controller whose machine type equals the layout name; controllers without one
-     * stay single-block declarations.
-     */
+    /** GT6CE only accepts its own recipe and fuel controllers. */
     public synchronized List<AddonMachine> boundMachines() {
-        if (boundMachines == null) {
-            Map<String, StructureLayout> byType = new LinkedHashMap<>();
-            for (StructureLayout layout : layouts()) byType.put(layout.name(), layout);
-            List<AddonMachine> bound = new ArrayList<>();
-            for (AddonMachine machine : machines()) {
-                StructureLayout layout = byType.get(machine.casing().machineType());
-                bound.add(layout == null ? machine : machine.withStructure(layout));
-            }
-            boundMachines = List.copyOf(bound);
-        }
+        bindLayouts();
         return boundMachines;
+    }
+
+    /** Local machines in registration order. Single blocks have a null layout. */
+    public synchronized Map<MachineSpec, StructureLayout> localMachines() {
+        bindLayouts();
+        return localMachines;
+    }
+
+    private void bindLayouts() {
+        if (boundMachines != null) return;
+        Map<String, StructureLayout> byType = new LinkedHashMap<>();
+        for (StructureLayout layout : layouts()) byType.put(layout.name(), layout);
+        List<AddonMachine> bound = new ArrayList<>();
+        Map<MachineSpec, StructureLayout> local = new LinkedHashMap<>();
+        for (AddonMachine machine : machines()) {
+            StructureLayout layout = byType.get(machine.casing().machineType());
+            if (machine instanceof MachineSpec spec) local.put(spec, layout);
+            else bound.add(layout == null ? machine : machine.withStructure(layout));
+        }
+        localMachines = Collections.unmodifiableMap(local);
+        boundMachines = List.copyOf(bound);
     }
 
     public synchronized List<StructureLayout> layouts() {
@@ -160,7 +170,7 @@ public final class Features {
         return derivedBlockIds;
     }
 
-    /** The id of every block GT6CE registers for this addon: machines, structure parts, drums and pipes. */
+    /** The id of every block registered for this addon: machines, structure parts, drums and pipes. */
     public List<String> blockIds() {
         List<String> ids = new ArrayList<>();
         for (AddonMachine machine : machines()) ids.add(machine.casing().id());

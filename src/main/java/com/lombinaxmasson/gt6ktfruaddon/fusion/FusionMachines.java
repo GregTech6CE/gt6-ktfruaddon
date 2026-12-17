@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.machine.MachineCasing;
 import gregtech.api.machine.MachineFace;
@@ -76,8 +76,8 @@ public final class FusionMachines implements Feature {
                 .build();
     }
 
-    private static BehaviorMachine laser(String id, String map, String material, long maxPacket, long pulseCapacity) {
-        return BehaviorMachine.builder(MachineCasing.builder(id, material).machineType(id).build())
+    private static MachineSpec laser(String id, String map, String material, long maxPacket, long pulseCapacity) {
+        return MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.LU, maxPacket / 2)
                         .faces(MachineFace.TOP)
                         .capacity(pulseCapacity)

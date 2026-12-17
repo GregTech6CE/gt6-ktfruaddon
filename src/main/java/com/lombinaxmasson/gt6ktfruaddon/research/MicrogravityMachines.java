@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
-import gregtech.api.addon.machine.BehaviorMachine;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
 import gregtech.api.machine.MachineCasing;
 import gregtech.api.machine.MachineFace;
@@ -58,8 +58,8 @@ public final class MicrogravityMachines implements Feature {
         return BEHAVIORS;
     }
 
-    private static BehaviorMachine microgravityAssembler() {
-        return BehaviorMachine.builder(MachineCasing.builder(MICROGRAVITY_ASSEMBLER, "Tungstensteel")
+    private static MachineSpec microgravityAssembler() {
+        return MachineSpec.builder(MachineCasing.builder(MICROGRAVITY_ASSEMBLER, "Tungstensteel")
                         .machineType(MICROGRAVITY_ASSEMBLER).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 8192).faces(MachineFace.BACK).capacity(65536).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 8192)
@@ -77,8 +77,8 @@ public final class MicrogravityMachines implements Feature {
                 .build();
     }
 
-    private static BehaviorMachine microgravityCrystal() {
-        return BehaviorMachine.builder(MachineCasing.builder(MICROGRAVITY_CRYSTAL, "Titanium")
+    private static MachineSpec microgravityCrystal() {
+        return MachineSpec.builder(MachineCasing.builder(MICROGRAVITY_CRYSTAL, "Titanium")
                         .machineType(MICROGRAVITY_CRYSTAL).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 8192).faces(MachineFace.BOTTOM).capacity(65536).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.EU, 8192)
@@ -110,8 +110,8 @@ public final class MicrogravityMachines implements Feature {
     }
 
     /** Nominal 4096 accepts 2048–8192 EU on the bottom. */
-    private static BehaviorMachine room() {
-        return BehaviorMachine.builder(MachineCasing.builder(ROOM, "Tungstensteel").machineType(ROOM).build())
+    private static MachineSpec room() {
+        return MachineSpec.builder(MachineCasing.builder(ROOM, "Tungstensteel").machineType(ROOM).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 4096).faces(MachineFace.BOTTOM).capacity(65536).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();

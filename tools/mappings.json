@@ -15,10 +15,7 @@
     "adamantium_turbine_shell": "turbine_shell_adamantium",
     "trinaquadalloy_turbine_shell": "turbine_shell_trinaquadalloy"
   },
-  "gt_substitutions": {
-    "casing_machine_naquadria": "casing_machine_trinaquadalloy",
-    "casing_machine_double_naquadria": "casing_machine_double_tungstensteel"
-  },
+  "gt_substitutions": {},
   "form_substitutions": [
     {
       "prefix": "plate",

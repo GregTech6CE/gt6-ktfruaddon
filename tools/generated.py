@@ -10,8 +10,8 @@ def load_mappings():
     if set(data) != {"block_aliases", "gt_substitutions", "form_substitutions"}:
         raise ValueError("mappings.json: unexpected or missing sections")
     for section in ("block_aliases", "gt_substitutions"):
-        if not isinstance(data[section], dict) or not data[section]:
-            raise ValueError(f"{section}: expected nonempty object")
+        if not isinstance(data[section], dict) or (section == "block_aliases" and not data[section]):
+            raise ValueError(f"{section}: expected a mapping of registry paths")
         for source, target in data[section].items():
             if not all(isinstance(x, str) and re.fullmatch(r"[a-z0-9_]+", x) for x in (source, target)):
                 raise ValueError(f"{section}: invalid registry path")
