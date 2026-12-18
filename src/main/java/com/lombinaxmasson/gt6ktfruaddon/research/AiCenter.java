@@ -65,6 +65,15 @@ public final class AiCenter extends BehaviorBase {
             context.panel().working(false);
             return;
         }
+        String task = points == 8 ? "MiniGameCurrentControlTask" : points == 4 ? "MiniGameFillTask" : "MiniGameIdentifyTask";
+        var work = ResearchNetwork.work(context.level(), monitor, task);
+        if (work == null) {
+            ComputeNetwork.release(context);
+            StateChanges.setString(context.state(), "status", STATUS_IDLE);
+            context.panel().working(false);
+            return;
+        }
+        long amount = Math.min(points, work.remaining());
         BlockPos controller = PosCodec.parse(context.state().getString("controller"));
         if (controller == null) {
             StateChanges.setString(context.state(), "status", STATUS_UNBOUND);
@@ -76,12 +85,12 @@ public final class AiCenter extends BehaviorBase {
             context.panel().working(false);
             return;
         }
-        if (!ComputeNetwork.allocate(context.level(), controller, "Normal", AI_COMPUTE_PER_TICK)) {
+        if (!ComputeNetwork.request(context, controller, "Normal", amount * (AI_COMPUTE_PER_TICK / points))) {
             StateChanges.setString(context.state(), "status", STATUS_INSUFFICIENT);
             context.panel().working(false);
             return;
         }
-        ResearchNetwork.addPoints(context.level(), monitor, points);
+        work.accept(amount);
         StateChanges.setString(context.state(), "status", STATUS_RUNNING);
         context.panel().working(true);
     }

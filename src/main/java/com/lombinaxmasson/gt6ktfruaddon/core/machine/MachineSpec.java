@@ -17,6 +17,7 @@ public record MachineSpec(MachineCasing casing, EnergyInput energy, EnergyInput 
                           String gui, int energyX, int energyY, Progress progress,
                           List<ItemSlot> items, List<FluidSlot> fluids, List<Toggle> toggles, boolean hasBulkStorage) implements AddonMachine {
     public static final int TANK_WIDTH = 18;
+    public int tankHeight() { return fluids.size() > 8 ? 26 : 54; }
     public enum SlotRole { INPUT, OUTPUT, ANY }
     public record ItemSlot(int x, int y, SlotRole role) {}
     public record FluidSlot(int capacity, int x, int y, SlotRole role) {}
@@ -43,7 +44,7 @@ public record MachineSpec(MachineCasing casing, EnergyInput energy, EnergyInput 
         widgets.add(new Widget(energyX, energyY, 10, 54));
         widgets.add(new Widget(progress.x(), progress.y(), 24, 17));
         for (ItemSlot item : items) widgets.add(new Widget(item.x() - 1, item.y() - 1, 18, 18));
-        for (FluidSlot tank : fluids) widgets.add(new Widget(tank.x(), tank.y(), TANK_WIDTH, 54));
+        for (FluidSlot tank : fluids) widgets.add(new Widget(tank.x(), tank.y(), TANK_WIDTH, fluids.size() > 8 ? 26 : 54));
         for (Toggle toggle : toggles) widgets.add(new Widget(toggle.x(), toggle.y(), 18, 18));
         for (int i = 0; i < widgets.size(); i++) {
             Widget w = widgets.get(i);

@@ -1,0 +1,36 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:203 #10106",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "YYL",
+    "RwM",
+    "YYO"
+  ],
+  "key": {
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_tungstensteel"
+    },
+    "O": {
+      "item": "gt6ce:pipe_medium_tungsten_steel"
+    },
+    "R": {
+      "item": "gt6ktfruaddon:engine_crank_shaft_manual7"
+    },
+    "Y": {
+      "item": "gt6ktfruaddon:engine_cylinder_manual7"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:diesel_tungstensteel",
+    "count": 1
+  },
+  "_upstream_condition": "isGregtechTFRU"
+}

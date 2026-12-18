@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:483 #30033",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "wMh",
+    "SRS"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_3_plus"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_stainlesssteel"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:gear_gt_small_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:tidal_wave_generator",
+    "count": 1
+  }
+}

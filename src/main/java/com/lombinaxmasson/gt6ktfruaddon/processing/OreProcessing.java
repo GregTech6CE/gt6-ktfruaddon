@@ -61,7 +61,7 @@ public final class OreProcessing implements Feature {
 
     /**
      * Source 30041. Titanium controller, 2048 EU, packet range 1024 to 16384,
-     * parallel 64. Crushed-ore rows are 128 EU. Those rows are not on this map yet.
+     * parallel 64. Crushed-ore rows are 128 EU.
      * Controller item and fluid outputs are closed; the output wall carries them.
      */
     private static RecipeMachine oreProcessingSystem() {

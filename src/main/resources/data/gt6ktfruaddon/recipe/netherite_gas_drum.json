@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:186 #10053",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " h ",
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_dense_netherite"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_netherite"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:netherite_gas_drum",
+    "count": 1
+  }
+}

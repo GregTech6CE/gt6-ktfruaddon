@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 CompactItem.java:154",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "hR ",
+    "RBR",
+    " Rw"
+  ],
+  "key": {
+    "B": {
+      "item": "gt6ce:nugget_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:ring_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:vibrate_detector",
+    "count": 1
+  }
+}

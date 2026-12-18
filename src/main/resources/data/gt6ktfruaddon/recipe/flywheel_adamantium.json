@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:268 #15005",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "WCW",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:stick_long_iridium"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_iridium"
+    },
+    "W": {
+      "item": "gt6ce:screw_iridium"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:flywheel_adamantium",
+    "count": 1
+  }
+}

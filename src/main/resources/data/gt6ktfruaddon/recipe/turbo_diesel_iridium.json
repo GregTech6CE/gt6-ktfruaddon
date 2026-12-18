@@ -1,0 +1,36 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:215 #10157",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "YYT",
+    "RLM",
+    "YYO"
+  ],
+  "key": {
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_iridium"
+    },
+    "O": {
+      "item": "gt6ce:pipe_medium_iridium"
+    },
+    "R": {
+      "item": "gt6ktfruaddon:engine_crank_shaft8"
+    },
+    "T": {
+      "item": "gt6ktfruaddon:engine_turbo8"
+    },
+    "Y": {
+      "item": "gt6ktfruaddon:engine_cylinder8"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:turbo_diesel_iridium",
+    "count": 1
+  },
+  "_upstream_condition": "isGregtechTFRU"
+}

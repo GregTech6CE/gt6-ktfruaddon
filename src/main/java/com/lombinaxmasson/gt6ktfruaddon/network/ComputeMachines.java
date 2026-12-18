@@ -28,32 +28,32 @@ public final class ComputeMachines implements Feature {
     static final String QUANTUM_NODE = "quantum_compute_node_naquadah";
 
     private static final Map<String, Supplier<MachineBehavior>> BEHAVIORS = new Behaviors()
-            .add("compute_user", () -> new ComputeUser(512))
-            .add("dream_brain", () -> new ComputeUser(512))
+            .add("compute_user", () -> new ComputeUser(133))
+            .add("dream_brain", () -> new ComputeUser(0))
             .add("compute_cluster", () -> new ComputeCluster())
             .add("compute_cluster_simple", () -> new ComputeCluster())
             .add(WIRELESS, () -> new WirelessComputeController())
             .add("wireless_compute_controller_large", () -> new WirelessComputeController())
             .add("wireless_compute_controller_huge", () -> new WirelessComputeController())
-            .add("biology_compute_t1", () -> arrayBehavior(262144, 65536, "Biology"))
-            .add("biology_compute_t2", () -> arrayBehavior(2_097_152, 524288, "Biology"))
-            .add("biology_compute_t3", () -> arrayBehavior(16_777_216, 4_194_304, "Biology"))
-            .add("biology_compute_t4", () -> arrayBehavior(67_108_864, 16_777_216, "Biology"))
-            .add("quantum_compute_t1", () -> arrayBehavior(16_777_216, 65536, "Quantum"))
-            .add("quantum_compute_t2", () -> arrayBehavior(134_217_728, 262144, "Quantum"))
-            .add("quantum_compute_t3", () -> arrayBehavior(1_073_741_824, 1_048_576, "Quantum"))
-            .add("quantum_compute_t4", () -> arrayBehavior(8_589_934_592L, 16_777_216, "Quantum"))
-            .add("spacetime_compute_t1", () -> arrayBehavior(2_097_152, 2000, "Spacetime"))
-            .add("spacetime_compute_t2", () -> arrayBehavior(67_108_864, 200000, "Spacetime"))
-            .add("quantum_compute_center", () -> arrayBehavior(0, 0, "Quantum"))
-            .add(NODE, () -> new ComputeNode(2000, "Normal"))
-            .add("wireless_compute_node_stainless", () -> new ComputeNode(20000, "Normal"))
-            .add("wireless_compute_node_chromium", () -> new ComputeNode(200000, "Normal"))
-            .add("wireless_compute_node_titanium", () -> new ComputeNode(2000000, "Normal"))
-            .add(QUANTUM_NODE, () -> new ComputeNode(65536, "Quantum"))
-            .add("quantum_compute_node_naquadria", () -> new ComputeNode(262144, "Quantum"))
-            .add("quantum_compute_node_enriched", () -> new ComputeNode(1048576, "Quantum"))
-            .add("quantum_compute_node_trinaquadalloy", () -> new ComputeNode(16777216, "Quantum"))
+            .add("biology_compute_t1", () -> new ComputeArray(262144, 65536, "Biology", 1))
+            .add("biology_compute_t2", () -> new ComputeArray(2_097_152, 524288, "Biology", 2))
+            .add("biology_compute_t3", () -> new ComputeArray(16_777_216, 4_194_304, "Biology", 4))
+            .add("biology_compute_t4", () -> new ComputeArray(67_108_864, 16_777_216, "Biology", 8))
+            .add("quantum_compute_t1", () -> new ComputeArray(16_777_216, 65536, "Quantum", 1))
+            .add("quantum_compute_t2", () -> new ComputeArray(134_217_728, 262144, "Quantum", 2))
+            .add("quantum_compute_t3", () -> new ComputeArray(1_073_741_824, 1_048_576, "Quantum", 3))
+            .add("quantum_compute_t4", () -> new ComputeArray(8_589_934_592L, 16_777_216, "Quantum", 4))
+            .add("spacetime_compute_t1", () -> new ComputeArray(2_097_152, 2000, "Spacetime", 4))
+            .add("spacetime_compute_t2", () -> new ComputeArray(67_108_864, 200000, "Spacetime", 12))
+            .add("quantum_compute_center", () -> new ComputeArray(0, 0, "Quantum", 0))
+            .add(NODE, () -> new ComputeNode(2000, "Normal", .5f))
+            .add("wireless_compute_node_stainless", () -> new ComputeNode(20000, "Normal", .3f))
+            .add("wireless_compute_node_chromium", () -> new ComputeNode(200000, "Normal", .2f))
+            .add("wireless_compute_node_titanium", () -> new ComputeNode(2000000, "Normal", .1f))
+            .add(QUANTUM_NODE, () -> new ComputeNode(65536, "Quantum", 1023f))
+            .add("quantum_compute_node_naquadria", () -> new ComputeNode(262144, "Quantum", 1023f))
+            .add("quantum_compute_node_enriched", () -> new ComputeNode(1048576, "Quantum", 511f))
+            .add("quantum_compute_node_trinaquadalloy", () -> new ComputeNode(16777216, "Quantum", 63f))
             .build();
 
     @Override
@@ -93,10 +93,6 @@ public final class ComputeMachines implements Feature {
         return BEHAVIORS;
     }
 
-    private static MachineBehavior arrayBehavior(long required, long provided, String unit) {
-        return new ComputeArray(provided, required, unit);
-    }
-
     private static void emitter(List<AddonMachine> machines, String id) {
         machines.add(MachineSpec.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
@@ -111,6 +107,7 @@ public final class ComputeMachines implements Feature {
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
+                .toggle("gt6ktfruaddon.wireless_receiver.stopped", GuiGrid.TOGGLE_X, 8, false)
                 .build());
     }
 
@@ -118,6 +115,7 @@ public final class ComputeMachines implements Feature {
         machines.add(MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
+                .toggle("gt6ktfruaddon.wireless_receiver.stopped", GuiGrid.TOGGLE_X, 8, false)
                 .build());
     }
 

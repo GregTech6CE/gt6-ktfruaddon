@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:594 #31203",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "CMC",
+    "PCP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_elite"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:pipe_small_stainless_steel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:catalytic_reactor_io_port",
+    "count": 1
+  }
+}

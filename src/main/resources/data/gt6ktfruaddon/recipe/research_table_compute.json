@@ -1,5 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:135 #9816",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
     "IPI",
@@ -7,17 +9,17 @@
     "IRI"
   ],
   "key": {
+    "C": {
+      "item": "gt6ce:circuit_basic"
+    },
     "I": {
       "item": "gt6ce:plate_iron"
-    },
-    "P": {
-      "item": "minecraft:paper"
     },
     "M": {
       "item": "gt6ce:casing_machine_iron"
     },
-    "C": {
-      "item": "gt6ce:circuit_basic"
+    "P": {
+      "item": "minecraft:paper"
     },
     "R": {
       "item": "gt6ce:gear_gt_small_bronze"

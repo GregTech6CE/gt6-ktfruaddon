@@ -4,7 +4,11 @@ import java.util.List;
 import java.util.UUID;
 
 import gregtech.api.addon.platform.AddonTools;
+import gregtech.api.addon.platform.AddonItems;
 import gregtech.api.addon.platform.MachineBehaviorContext;
+import gregtech.api.energy.EnergyType;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineEntity;
+import com.lombinaxmasson.gt6ktfruaddon.network.ComputeNetwork;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PlayerMemory;
@@ -29,6 +33,8 @@ public final class QuantumRelay extends BehaviorBase {
     public static final long QU_PER_TICK = 128L;
     public static final long QU_PER_RECIPE = 65_536L;
     public static final long ENERGY_CAPACITY = 32_768_000L;
+    static final long COMPUTE = 65_536L;
+    private long advanced = Long.MIN_VALUE;
 
     private static final RelayPairing PAIRING = new RelayPairing();
     private record Mark(DimPos key, long revision) {}
@@ -40,15 +46,21 @@ public final class QuantumRelay extends BehaviorBase {
         public void link(BlockPos partner, long revision) {
             StateChanges.setString(state, "partner", PosCodec.format(partner));
             StateChanges.setLong(state, "partner_revision", revision);
+            StateChanges.setLong(state, "progress", 0);
         }
     }
 
     static final Slots SLOTS = new Slots(List.of(0), List.of(1), List.of(), List.of());
+    private boolean completed;
     private final RecipeRunner runner = new RecipeRunner(SLOTS, List.of(RecipeMaps.QUANTUM_COMMUNICATION))
-            .energy("EU").overclock(5, 1).after(context -> context.energy().generateMain(QU_PER_RECIPE));
+            .energy("EU").overclock(5, 1).after(ctx -> completed = true);
 
     @Override
     public void tick(MachineBehaviorContext context) {
+        if (context.panel().toggle(0)) {
+            context.panel().working(false);
+            return;
+        }
         if (context.energy().mainCapacity() != ENERGY_CAPACITY) {
             context.energy().setMainCapacity(ENERGY_CAPACITY);
         }
@@ -58,16 +70,53 @@ public final class QuantumRelay extends BehaviorBase {
             context.energy().emitFromFaces(QU_PER_TICK, 1);
         }
         long now = context.level().getGameTime();
+        context.panel().working(advanced == now);
         PAIRING.update(self, new Endpoint(context.state()), now, key -> context.level().hasChunkAt(key.pos()));
-        if (!PAIRING.paired(self, now, key -> context.level().hasChunkAt(key.pos()))) {
-            runner.idle(context);
-            return;
-        }
+        if (!ComputeNetwork.reserve(context, "Normal", COMPUTE)
+                || !PAIRING.paired(self, now, key -> context.level().hasChunkAt(key.pos()))) return;
+        var pos = PosCodec.parse(context.state().getString("partner"));
+        if (pos == null || !(context.level().getBlockEntity(pos) instanceof MachineEntity peer)
+                || !(peer.behavior() instanceof QuantumRelay relay) || !peer.structure().formed() || peer.panel().toggle(0)
+                || advanced == now || relay.advanced == now) return;
+
+        // QuantumEntry.java:31 owns the output. Its opposite row (:38) has no
+        // output and cannot be looked up in the host's output-required table.
+        var line = runner.find(context);
+        if (line == null || !runner.canComplete(context, line)) return;
+        var reagent = AddonItems.stack("dustAnalyticalPure", "Naquadria", 4);
+        var stack = peer.inventory().snapshot(0);
+        if (reagent == null || reagent.isEmpty() || stack.getCount() < reagent.getCount()
+                || !ItemStack.isSameItemSameComponents(stack, reagent)) return;
+        long cost = line.energyPerTick();
+        long power = context.energy().auxiliaryStored(EnergyType.EU);
+        long otherPower = peer.energy().auxiliaryStored(EnergyType.EU);
+        if (cost <= 0 || power < cost || otherPower < cost || !ComputeNetwork.reserve(peer, "Normal", COMPUTE)) return;
+        if (context.state().getLong("progress") != peer.state().getLong("progress")) runner.idle(context);
+        // Both sides have already passed input, output, power and compute checks.
+        completed = false;
         runner.tick(context);
+        long spent = power - context.energy().auxiliaryStored(EnergyType.EU);
+        if (spent > 0) peer.energy().consumeAuxiliary(EnergyType.EU, spent);
+        if (completed) {
+            stack.shrink(reagent.getCount());
+            peer.inventory().set(0, stack);
+            context.energy().generateMain(QU_PER_RECIPE);
+        }
+        if (spent <= 0 && !completed) return;
+        advanced = relay.advanced = now;
+        StateChanges.setLong(peer.state(), "progress", context.state().getLong("progress"));
+        peer.panel().setProgress(context.panel().progress());
+        peer.panel().working(true);
+    }
+
+    @Override public void onStructureBroken(MachineBehaviorContext context) { ComputeNetwork.release(context); }
+    @Override public void onToggle(MachineBehaviorContext context, int index) {
+        if (context.panel().toggle(0)) ComputeNetwork.release(context);
     }
 
     @Override
     public void beforeBreak(MachineBehaviorContext context) {
+        ComputeNetwork.release(context);
         String dim = context.level().dimension().location().toString();
         PAIRING.remove(new DimPos(dim, context.pos().immutable()));
 

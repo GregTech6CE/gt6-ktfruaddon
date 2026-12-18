@@ -20,7 +20,7 @@
  * block_aliases: tungstensteel_turbine_shell -> turbine_shell_tungstensteel
  * form_substitutions: paneGlass Black -> minecraft:black_stained_glass_pane
  * form_substitutions: paneGlass DyeBlack -> minecraft:black_stained_glass_pane
- * form_substitutions: plate Glass -> minecraft:glass
+ * form_substitutions: plate Glass -> minecraft:glass_pane
  * form_substitutions: plate Paper -> minecraft:paper
  */
 package com.lombinaxmasson.gt6ktfruaddon.generated;
@@ -380,13 +380,13 @@ public final class SourceRecipes {
                 NO_FLUIDS);
         // tileEntityInit0.java:171
         add("tileEntityInit0.java:171", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
-                new ItemStack[] {gt("casing_machine_aluminium", 1), own("proton_exchange_membrane", 2), block("pipe_medium_teflon", 1), gt("cable_02_platinum", 1), form("plate", "Glass", 1), form("plate", "Teflon", 8)},
+                new ItemStack[] {gt("casing_machine_aluminium", 1), own("proton_exchange_membrane", 2), block("pipe_medium_teflon", 1), gt("wire_02_platinum", 1), form("plate", "Glass", 1), form("plate", "Teflon", 8)},
                 new ItemStack[] {block("gas_battery_aluminium", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
         // tileEntityInit0.java:172
         add("tileEntityInit0.java:172", RecipeMaps.CIRCUIT_ASSEMBLER, RecipeTiming.ticks(20L).euPerTick(64L),
-                new ItemStack[] {gt("casing_machine_stainlesssteel", 1), own("proton_exchange_membrane", 8), block("pipe_medium_teflon", 1), gt("cable_02_platinum", 4), form("plate", "Glass", 4), form("plate", "Teflon", 24)},
+                new ItemStack[] {gt("casing_machine_stainlesssteel", 1), own("proton_exchange_membrane", 8), block("pipe_medium_teflon", 1), gt("wire_02_platinum", 4), form("plate", "Glass", 4), form("plate", "Teflon", 24)},
                 new ItemStack[] {block("gas_battery_stainless", 1)},
                 NO_FLUIDS,
                 NO_FLUIDS);
@@ -1850,6 +1850,12 @@ public final class SourceRecipes {
                 null,
                 null,
                 new int[] {2});
+        // Plastic.java:69
+        add("Plastic.java:69", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1100L).euPerTick(110L),
+                NO_ITEMS,
+                new ItemStack[] {form("dust", "Polycarbonate", 2)},
+                new FluidStack[] {field("GenLiquid_SolutionBPASodium", 1000), field("GenGas_Phosgene", 200), field("GenLiquid_Dichloromethane", 200)},
+                NO_FLUIDS);
         // Plastic.java:71
         add("Plastic.java:71", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(1200L).euPerTick(142L),
                 new ItemStack[] {form("dust", "Zinc", 1)},
@@ -2259,6 +2265,12 @@ public final class SourceRecipes {
                 new ItemStack[] {form("dust", "Zinc", 1)},
                 new ItemStack[] {form("dust", "ZincOxide", 1)},
                 new FluidStack[] {field("Oxygen", 1000)},
+                NO_FLUIDS);
+        // Plastic.java:52
+        add("Plastic.java:52", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(110L).euPerTick(100L),
+                new ItemStack[] {form("dust", "DiphenylCarbonate", 1), form("dust", "BPA", 1)},
+                new ItemStack[] {form("dust", "Polycarbonate", 2)},
+                NO_FLUIDS,
                 NO_FLUIDS);
         // Plastic.java:53
         add("Plastic.java:53", RecipeMaps.HEAT_MIXER, RecipeTiming.ticks(82L).euPerTick(64L),
@@ -2823,7 +2835,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:90
         add("ComputerBuilding.java:90", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(2700L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {gt("circuit_good", 1), own("tech_research_data19", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t1", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2853,7 +2865,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:95
         add("ComputerBuilding.java:95", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(5400L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {gt("circuit_advanced", 1), own("tech_research_data25", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t2", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2883,7 +2895,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:100
         add("ComputerBuilding.java:100", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(10800L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {gt("circuit_elite", 1), own("tech_research_data29", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t3", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2903,7 +2915,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:104
         add("ComputerBuilding.java:104", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {gt("circuit_master", 1), own("tech_research_data33", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t4", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2913,7 +2925,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:107
         add("ComputerBuilding.java:107", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {own("computer_gt2090", 1), own("tech_research_data33", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t5", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2923,7 +2935,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:110
         add("ComputerBuilding.java:110", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {own("computer_gt3699", 1), own("tech_research_data36", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t6", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2933,7 +2945,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:113
         add("ComputerBuilding.java:113", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {own("computer_gt3699_v2", 1), own("tech_research_data40", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t7", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -2943,7 +2955,7 @@ public final class SourceRecipes {
                 null);
         // ComputerBuilding.java:116
         add("ComputerBuilding.java:116", RecipeMaps.ELECTRONICS_DESIGNER, RecipeTiming.ticks(21600L).euPerTick(16L),
-                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("logistics_mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
+                new ItemStack[] {own("computer_gt3699_v3", 1), own("tech_research_data43", 1), gt("mass_storage_electrum", 1), form("paneGlass", "DyeBlack", 1)},
                 new ItemStack[] {own("ram_photomask_t8", 1)},
                 new FluidStack[] {field("GenGas_HydrogenFluoride", 10)},
                 NO_FLUIDS,
@@ -4741,6 +4753,16 @@ public final class SourceRecipes {
                 null,
                 new int[] {0},
                 null);
+        // CatalyticChemistry.java:68
+        add("CatalyticChemistry.java:68", RecipeMaps.CATALYTIC_REACTOR, RecipeTiming.ticks(500L).euPerTick(1536L),
+                new ItemStack[] {own("platinum_palladium_catalyst_cluster", 1)},
+                new ItemStack[] {form("dust", "Polycarbonate", 3)},
+                new FluidStack[] {field("GenLiquid_Benzene", 1000), field("GenGas_Phosgene", 750), field("Oxygen", 1000)},
+                new FluidStack[] {field("Hydrogen", 240)},
+                0L,
+                null,
+                new int[] {0},
+                null);
         // CatalyticChemistry.java:79
         add("CatalyticChemistry.java:79", RecipeMaps.CATALYTIC_REACTOR, RecipeTiming.ticks(300L).euPerTick(512L),
                 new ItemStack[] {form("dustTiny", "Platinum", 4), form("dustTiny", "Palladium", 4), form("dust", "Carbon", 4), form("dust", "Alumina", 2)},
@@ -5449,7 +5471,7 @@ public final class SourceRecipes {
     private static ItemStack form(String prefix, String material, int count) {
         if ("paneGlass".equals(prefix) && "Black".equals(material)) return new ItemStack(Items.BLACK_STAINED_GLASS_PANE, count);
         if ("paneGlass".equals(prefix) && "DyeBlack".equals(material)) return new ItemStack(Items.BLACK_STAINED_GLASS_PANE, count);
-        if ("plate".equals(prefix) && "Glass".equals(material)) return new ItemStack(Items.GLASS, count);
+        if ("plate".equals(prefix) && "Glass".equals(material)) return new ItemStack(Items.GLASS_PANE, count);
         if ("plate".equals(prefix) && "Paper".equals(material)) return new ItemStack(Items.PAPER, count);
         ItemStack stack = AddonItems.stack(prefix, material, count);
         if (stack == null || stack.isEmpty()) {

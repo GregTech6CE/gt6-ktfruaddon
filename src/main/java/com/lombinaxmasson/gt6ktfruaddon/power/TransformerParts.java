@@ -66,15 +66,18 @@ public final class TransformerParts implements Feature {
         return BEHAVIORS;
     }
 
-    /**
-     * Source 10200–10255. The back stands in for the inside face. The buffer
-     * holds ampere packets and the front emits that packet size.
-     */
+    static List<String> ids() {
+        return KINDS.stream().flatMap(kind -> TIERS.stream().map(kind::id)).toList();
+    }
+
+    static boolean matches(String type) {
+        return BEHAVIORS.containsKey(type);
+    }
+
     private static void transformerParts(List<AddonMachine> machines) {
         for (Kind kind : KINDS) {
             for (Tier tier : TIERS) {
-                String suffix = kind.gear() ? tier.gear() : tier.electric();
-                machines.add(transformerPart(kind.type() + "_" + suffix, tier.material(), kind.type(), tier.number(),
+                machines.add(transformerPart(kind.id(tier), tier.material(), kind.type(), tier.number(),
                         kind.energy(), kind.ampere()));
             }
         }
@@ -86,7 +89,8 @@ public final class TransformerParts implements Feature {
         return MachineSpec.builder(MachineCasing.builder(id, material).machineType(type).tier(tier).build())
                 .energy(EnergyInput.builder(EnergyType.of(energy), packet).faces(MachineFace.BACK)
                         .capacity(packet * ampere).build())
-                .energyOutput(EnergyOutput.builder(EnergyType.of(energy), packet, ampere).faces(MachineFace.FRONT).build())
+                .energyOutput(EnergyOutput.builder(EnergyType.of(energy), packet, ampere)
+                        .minSize(packet).faces(MachineFace.FRONT).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .toggle("gt6ktfruaddon.transformer.stopped", GuiGrid.TOGGLE_X, 8, false)
                 .build();
@@ -96,5 +100,9 @@ public final class TransformerParts implements Feature {
     private record Tier(int number, String material, String electric, String gear) {}
 
     /** The type of a part, its energy type and ampere, and whether its ids end in a gear tier, not a voltage. */
-    private record Kind(String type, String energy, int ampere, boolean gear) {}
+    private record Kind(String type, String energy, int ampere, boolean gear) {
+        String id(Tier tier) {
+            return type + "_" + (gear ? tier.gear() : tier.electric());
+        }
+    }
 }

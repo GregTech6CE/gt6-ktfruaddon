@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:448 #30005",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PQP",
+    "PMP",
+    "PQP"
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ce:distillation_tower_part"
+    },
+    "P": {
+      "item": "gt6ce:pipe_nonuple_stainless_steel"
+    },
+    "Q": {
+      "item": "gt6ce:pipe_large_stainless_steel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:small_distillation_tower",
+    "count": 1
+  }
+}

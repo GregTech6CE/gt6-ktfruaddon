@@ -236,6 +236,8 @@ class MachineContractTest {
     void layoutsOnlyReferenceKnownParts() throws IOException {
         Set<String> known = builtInBlockNames();
         Declarations.parts().forEach(part -> known.add(part.name()));
+        Declarations.machines().stream().filter(MachineSpec.class::isInstance)
+                .forEach(machine -> known.add(machine.casing().id()));
         Set<String> referenced = new TreeSet<>();
         for (StructureLayout layout : Declarations.layouts()) {
             for (LayoutCell cell : layout.cells()) {

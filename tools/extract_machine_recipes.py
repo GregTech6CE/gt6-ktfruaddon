@@ -264,7 +264,7 @@ CASING_PREFIX = {
 }
 # GT6 numeric registry ids that the port keeps under a gt6ce block/item name.
 GT_REGISTRY_ITEMS = {
-    6007: "logistics_mass_storage_electrum",
+    6007: "mass_storage_electrum",
     10102: "co2_laser_mv",
     10112: "electric_dynamo_mv",
     18002: "tank_wall",
@@ -274,7 +274,6 @@ GT_REGISTRY_ITEMS = {
     24823: "axle_steel_4",
     24833: "axle_titanium_4",
     24843: "axle_tungstensteel_4",
-    29251: "cable_02_platinum",
 }
 
 CALL_RE = re.compile(
@@ -396,7 +395,7 @@ TILE_ITEMS = {
     31025: "tokamak_magnetic_conductor_t1",
     31026: "tokamak_magnetic_coil_t1",
     31027: "tokamak_magnetic_wall_t1",
-    31028: "tokamak_neutron_heater",
+    31028: "tokamak_neutron_heator",
     31029: "stainless_turbine_shell",
     31030: "titanium_turbine_shell",
     31031: "tungstensteel_turbine_shell",
@@ -810,6 +809,8 @@ def load_addon():
     for group, body in re.findall(r'for \(String polymer : List\.of\(([^)]+)\)\) \{([^}]+)\}', text):
         for mat in re.findall(r'"([^"]+)"', group):
             addon.setdefault(mat, set()).update(re.findall(r'registerForm\(polymer, "([^"]+)"\)', body))
+    for name, prefix in re.findall(r'registerForm\("([^"]+)", "([^"]+)"\)', text):
+        addon[name].add(prefix)
     return addon
 
 
@@ -832,6 +833,9 @@ class World:
         self.fluids, self.by_registry = load_fluids()
         self.item_prefixes, self.block_prefixes = load_prefixes()
         self.addon = load_addon()
+        # GregAPI MT.java:1306 (8199) is supplied by the addon on GT6CE 1.0.10.
+        if "Polycarbonate" in self.addon:
+            self.symbols.setdefault("Polycarbonate", "Polycarbonate")
         self.own_items = json.loads((ROOT / "tools" / "own_items.json").read_text(encoding="utf-8"))
         self.gt_items = load_gt6_items(self.props)
         self.form_substitutions = {
@@ -1563,11 +1567,11 @@ def purity_rows(world: World, file_name: str, line: int, raw: str, skips: list):
 
 def parse_call(world: World, file_name: str, line: int, map_name: str, arity: str, args: list[str], raw: str, special: int = 0):
     if map_name == "LightMixer":
-        raise Skip("保持卡 02 的光混合行")
+        raise Skip("光混合由 registry/Recipes.java 按 Plastic.java 注册")
     if Path(file_name).name == "RocketBuilding.java":
         raise Skip("C档")
     if file_name == "Chemistry.java" and line in (107, 108, 109):
-        raise Skip("保持卡 04 的海水蒸馏行")
+        raise Skip("仅在宿主提供 Ocean 时按 Chemistry.java:107–109 注册，不能用 Saltwater 替代")
     held = reserved(raw)
     if held:
         raise Skip(held)

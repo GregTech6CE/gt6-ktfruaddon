@@ -1,0 +1,25 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:560 #31000",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPP",
+    "hPP"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_aluminium"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:aluminium_wall",
+    "count": 1
+  }
+}

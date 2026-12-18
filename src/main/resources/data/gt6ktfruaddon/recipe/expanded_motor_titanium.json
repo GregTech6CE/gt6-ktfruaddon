@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:503 #30048",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPc",
+    "PMP",
+    " PC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_4_plus"
+    },
+    "M": {
+      "item": "gt6ce:titanium_wall"
+    },
+    "P": {
+      "item": "gt6ce:plate_quintuple_titanium"
+    },
+    "c": {
+      "tag": "forge:tools/crowbar"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:expanded_motor_titanium",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:633 #31133",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "CMC",
+    "PPP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_master"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_titanium"
+    },
+    "P": {
+      "item": "gt6ce:plate_graphene"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_graphene"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_genomic_storage_array",
+    "count": 1
+  }
+}

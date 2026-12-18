@@ -18,7 +18,7 @@ import com.lombinaxmasson.gt6ktfruaddon.core.layout.LayerLayout;
 /**
  * Layouts transcribed from this repo's kTFRUAddon checkout.
  * An expandable layer is included once.
- * A compute cell accepts its node block or the source's wall fallback.
+ * Compute cells accept all compute parts and any source wall fallback.
  */
 public final class GeneratedLayouts {
     private GeneratedLayouts() {}
@@ -61,6 +61,7 @@ public final class GeneratedLayouts {
         layouts.add(subquantum_interferometer());
         layouts.add(quark_coupler());
         layouts.add(quantum_organic_production_unit());
+        layouts.add(quantum_communication_relay());
     }
 
     public static void addParts(List<LayoutPart> parts) {
@@ -169,7 +170,17 @@ public final class GeneratedLayouts {
             new String[] {"WWW", "WWW", "WWW"},
         },
                 LayerLayout.part('W', "tank_wall", StructureRole.CASING),
-                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("tank_wall"))
+                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall"))
         );
     }
 
@@ -182,7 +193,17 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "tank_wall", StructureRole.CASING),
                 LayerLayout.part('G', "structure_glass", StructureRole.CASING),
-                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("tank_wall"))
+                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall"))
         );
     }
 
@@ -195,7 +216,17 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "tank_wall", StructureRole.CASING),
                 LayerLayout.part('G', "structure_glass", StructureRole.CASING),
-                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("tank_wall"))
+                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall"))
         );
     }
 
@@ -209,7 +240,16 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "biology_culture_casing", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('N', "biology_culture_vat", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:wireless_compute_node_aluminium", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -226,7 +266,16 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "biology_neural_scaffold", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('N', "biology_perfusion_bus", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:wireless_compute_node_aluminium", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -244,7 +293,16 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "biology_cortex_matrix", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('N', "biology_genomic_storage_array", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:wireless_compute_node_aluminium", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -263,7 +321,16 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "biology_cortex_frame", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('N', "biology_synapse_router", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:wireless_compute_node_aluminium", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -281,7 +348,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('Q', "quantum_bit_lattice", StructureRole.CASING),
                 LayerLayout.part('L', "quantum_cryogenic_manifold", StructureRole.CASING),
                 LayerLayout.part('R', "quantum_readout_bus", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -300,7 +376,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('W', "quantum_phase_isolation_frame", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('Q', "stabilized_quantum_lattice_core", StructureRole.CASING),
                 LayerLayout.part('R', "quantum_readout_spine", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -322,7 +407,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('T', "quantum_interweave_surface", StructureRole.CASING),
                 LayerLayout.part('E', "entanglement_exchange_relay", StructureRole.CASING),
                 LayerLayout.part('Q', "quantum_interconnect_bridge", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -346,7 +440,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('U', "quantum_interconnect_node", StructureRole.CASING),
                 LayerLayout.part('F', "fault_tolerant_correction_plane", StructureRole.CASING),
                 LayerLayout.part('Q', "distributed_quantum_readout_relay", StructureRole.CASING),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -360,7 +463,17 @@ public final class GeneratedLayouts {
         },
                 LayerLayout.part('W', "tank_wall", StructureRole.CASING),
                 LayerLayout.part('G', "structure_glass", StructureRole.CASING),
-                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"), CellMatch.part("tank_wall"))
+                LayerLayout.oneOf('N', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall"))
         );
     }
 
@@ -407,7 +520,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('C', "spacetime_simulation_core", StructureRole.CASING),
                 LayerLayout.part('S', "phase_stabilizer_pylon", StructureRole.CASING),
                 LayerLayout.part('E', "spacetime_constraint_frame", StructureRole.ENERGY_INPUT),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -488,7 +610,16 @@ public final class GeneratedLayouts {
                 LayerLayout.part('O', "causality_observation_spire", StructureRole.CASING),
                 LayerLayout.part('L', "chronal_coupling_relay", StructureRole.CASING),
                 LayerLayout.part('E', "causality_horizon_frame", StructureRole.ENERGY_INPUT),
-                LayerLayout.block('K', "gt6ktfruaddon:quantum_compute_node_naquadah", StructureRole.CASING),
+                LayerLayout.oneOf('K', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy")),
                 LayerLayout.air('A')
         );
     }
@@ -547,7 +678,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('D', "tokamak_magnetic_wall_exp", StructureRole.CASING),
                 LayerLayout.part('F', "tokamak_plasma_pipe", StructureRole.ITEM_FLUID_INPUT),
                 LayerLayout.part('G', "tokamak_coolant_pump", StructureRole.CASING),
-                LayerLayout.oneOf('H', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("tank_wall")),
+                LayerLayout.oneOf('H', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall")),
                 LayerLayout.part('W', "tank_wall", StructureRole.ENERGY_INPUT)
         );
     }
@@ -577,7 +718,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('E', "tokamak_magnetic_wall_t1", StructureRole.CASING),
                 LayerLayout.part('F', "tokamak_neutron_heator", StructureRole.CASING),
                 LayerLayout.part('G', "tokamak_coolant_pump", StructureRole.CASING),
-                LayerLayout.oneOf('H', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("tank_wall")),
+                LayerLayout.oneOf('H', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("tank_wall")),
                 LayerLayout.part('W', "tank_wall", StructureRole.ENERGY_INPUT)
         );
     }
@@ -692,7 +843,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('S', "quantum_gold_lattice_stabilizer", StructureRole.CASING),
                 LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('X', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.oneOf('X', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -790,7 +951,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('R', "quantum_readout_coil", StructureRole.CASING),
                 LayerLayout.part('G', "quantum_stabilization_substrate", StructureRole.CASING),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -819,7 +990,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('G', "quantum_stabilization_substrate", StructureRole.CASING),
                 LayerLayout.part('L', "entanglement_channel_module", StructureRole.CASING),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -841,7 +1022,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('L', "quantum_gold_lattice_stabilizer", StructureRole.CASING),
                 LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -860,7 +1051,17 @@ public final class GeneratedLayouts {
                 LayerLayout.part('S', "quantum_stabilization_substrate", StructureRole.CASING),
                 LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"), CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
                 LayerLayout.controller('K')
         );
     }
@@ -880,7 +1081,43 @@ public final class GeneratedLayouts {
                 LayerLayout.part('R', "entanglement_channel_module", StructureRole.CASING),
                 LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
                 LayerLayout.part('D', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
-                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"), CellMatch.part("quantum_coherence_chamber_wall_31111"))
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111"))
+        );
+    }
+
+    /** tile/machine/QuantumCommunicationRelay.java offset -1,0,-1. */
+    public static StructureLayout quantum_communication_relay() {
+        return LayerLayout.build("quantum_communication_relay", -1, 0, -1, new String[][] {
+            new String[] {"QEQ", "QKQ", "QCQ"},
+            new String[] {"QHQ", "QIQ", "QHQ"},
+            new String[] {"QQQ", "QQQ", "QQQ"},
+        },
+                LayerLayout.part('Q', "quantum_coherence_chamber_wall_31111", StructureRole.CASING),
+                LayerLayout.part('H', "entanglement_channel_module", StructureRole.CASING),
+                LayerLayout.part('E', "aluminium_wall", StructureRole.ENERGY_INPUT),
+                LayerLayout.part('I', "aluminium_wall", StructureRole.ITEM_FLUID_IO),
+                LayerLayout.oneOf('C', StructureRole.CASING, CellMatch.block("gt6ktfruaddon:wireless_compute_node_aluminium"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster"),
+                        CellMatch.block("gt6ktfruaddon:compute_cluster_simple"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_stainless"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_chromium"),
+                        CellMatch.block("gt6ktfruaddon:wireless_compute_node_titanium"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadah"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_naquadria"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_enriched"),
+                        CellMatch.block("gt6ktfruaddon:quantum_compute_node_trinaquadalloy"),
+                        CellMatch.part("quantum_coherence_chamber_wall_31111")),
+                LayerLayout.controller('K')
         );
     }
 

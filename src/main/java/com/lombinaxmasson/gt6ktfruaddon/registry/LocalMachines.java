@@ -1,5 +1,9 @@
 package com.lombinaxmasson.gt6ktfruaddon.registry;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineBlock;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineEntity;
@@ -18,7 +22,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Keep the block, item and per-machine block entity IDs used by existing worlds. */
 public final class LocalMachines {
+    private static final Map<String, Supplier<BlockEntityType<MachineEntity>>> TYPES = new HashMap<>();
+
     private LocalMachines() {}
+
+    /** Resolve after block entity registration, e.g. from the client renderer event. */
+    public static BlockEntityType<MachineEntity> entityType(String id) {
+        var type = TYPES.get(id);
+        if (type == null) throw new IllegalArgumentException("Unregistered local machine " + id);
+        return type.get();
+    }
 
     public static void register(IEventBus bus) {
         var blocks = DeferredRegister.createBlocks(Ktfru.MODID);
@@ -34,6 +47,7 @@ public final class LocalMachines {
                 MachineBlock machine = block.get();
                 return machine.bindType(BlockEntityType.Builder.of(machine::newBlockEntity, machine).build(null));
             });
+            TYPES.put(id, entity);
             bus.addListener((RegisterCapabilitiesEvent event) -> {
                 if (spec.energy().type().equals(gregtech.api.energy.EnergyType.RF))
                     event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, entity.get(), MachineEntity::forgeEnergy);

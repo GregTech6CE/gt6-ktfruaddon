@@ -1,23 +1,25 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:121 #1106",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
-    "IPK",
+    "IPJ",
     "PGP",
-    "KRI"
+    "JRI"
   ],
   "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
     "I": {
       "item": "gt6ce:plate_bronze"
     },
-    "K": {
+    "J": {
       "item": "gt6ce:plate_iron"
     },
     "P": {
       "item": "minecraft:paper"
-    },
-    "G": {
-      "item": "gt6ce:plate_gem_glass"
     },
     "R": {
       "item": "minecraft:redstone"

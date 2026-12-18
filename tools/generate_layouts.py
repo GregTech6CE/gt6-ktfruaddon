@@ -65,6 +65,15 @@ CONST = {
 
 NORMAL = "gt6ktfruaddon:wireless_compute_node_aluminium"
 QUANTUM = "gt6ktfruaddon:quantum_compute_node_naquadah"
+COMPUTE_PARTS = [
+    "gt6ktfruaddon:" + path for path in (
+        "compute_cluster", "compute_cluster_simple",
+        "wireless_compute_node_aluminium", "wireless_compute_node_stainless",
+        "wireless_compute_node_chromium", "wireless_compute_node_titanium",
+        "quantum_compute_node_naquadah", "quantum_compute_node_naquadria",
+        "quantum_compute_node_enriched", "quantum_compute_node_trinaquadalloy",
+    )
+]
 
 # (layout name, source path, compute block or "")
 JOBS = [
@@ -77,10 +86,10 @@ JOBS = [
     ("biology_compute_t2", "tile/computerCluster/controller/BiologyComputeControllerT2.java", NORMAL),
     ("biology_compute_t3", "tile/computerCluster/controller/BiologyComputeControllerT3.java", NORMAL),
     ("biology_compute_t4", "tile/computerCluster/controller/BiologyComputeControllerT4.java", NORMAL),
-    ("quantum_compute_t1", "tile/computerCluster/controller/QuantumComputeControllerT1.java", QUANTUM),
-    ("quantum_compute_t2", "tile/computerCluster/controller/QuantumComputeControllerT2.java", QUANTUM),
-    ("quantum_compute_t3", "tile/computerCluster/controller/QuantumComputeControllerT3.java", QUANTUM),
-    ("quantum_compute_t4", "tile/computerCluster/controller/QuantumComputeControllerT4.java", QUANTUM),
+    ("quantum_compute_t1", "tile/computerCluster/controller/QuantumComputeControllerT1.java", NORMAL),
+    ("quantum_compute_t2", "tile/computerCluster/controller/QuantumComputeControllerT2.java", NORMAL),
+    ("quantum_compute_t3", "tile/computerCluster/controller/QuantumComputeControllerT3.java", NORMAL),
+    ("quantum_compute_t4", "tile/computerCluster/controller/QuantumComputeControllerT4.java", NORMAL),
     ("quantum_compute_center", "tile/computerCluster/controller/QuantumComputeCenterController.java", QUANTUM),
     ("spacetime_compute_t1", "tile/computerCluster/controller/SpacetimeComputeControllerT1.java", QUANTUM),
     ("spacetime_compute_t2", "tile/computerCluster/controller/SpacetimeComputeControllerT2.java", QUANTUM),
@@ -105,6 +114,7 @@ JOBS = [
     ("subquantum_interferometer", "tile/multiblock/machine/SubquantumInterferometer.java", NORMAL),
     ("quark_coupler", "tile/multiblock/machine/QuarkCoupler.java", QUANTUM),
     ("quantum_organic_production_unit", "tile/multiblock/machine/QuantumOrganicProductionUnit.java", NORMAL),
+    ("quantum_communication_relay", "tile/machine/QuantumCommunicationRelay.java", NORMAL),
 ]
 
 
@@ -294,13 +304,16 @@ def cell(kind, args, compute, names, fields):
     if kind == "ComputePartPredicate":
         if not compute:
             raise SystemExit("compute cell without a node block")
+        # Upstream accepts every IComputePart here. The host machine checks the
+        # unit and capacity when starting the nodes. Put a usable type first.
+        members = [("block", name, "CASING") for name in COMPUTE_PARTS if name != compute]
+        members.insert(0, ("block", compute, "CASING"))
         if args.strip():
             fallback = part_id(args, fields)
             if fallback is None:
                 raise SystemExit(f"no fallback part in {args}")
-            return ("oneof", [("block", compute, "CASING"),
-                              ("part", names[fallback], "CASING")], "CASING")
-        return ("block", compute, "CASING")
+            members.append(("part", names[fallback], "CASING"))
+        return ("oneof", members, "CASING")
     if kind == "BlockPredicate":
         if args.strip() == "Blocks.crafting_table":
             return ("block", "minecraft:crafting_table", "CASING")
@@ -417,7 +430,7 @@ def main():
     a("/**")
     a(" * Layouts transcribed from this repo's kTFRUAddon checkout.")
     a(" * An expandable layer is included once.")
-    a(" * A compute cell accepts its node block or the source's wall fallback.")
+    a(" * Compute cells accept all compute parts and any source wall fallback.")
     a(" */")
     a("public final class GeneratedLayouts {")
     a("    private GeneratedLayouts() {}")
@@ -454,7 +467,7 @@ def main():
                 if kind == "part":
                     rendered.append(f"                LayerLayout.part('{mark}', \"{ident}\", StructureRole.{role})")
                 elif kind == "oneof":
-                    members = ", ".join(
+                    members = ",\n                        ".join(
                         f'CellMatch.part("{value}")' if member == "part" else f'CellMatch.block("{value}")'
                         for member, value, _ in ident
                     )

@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 CompactItem.java:81",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "fIh",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:ingot_double_arsenicbronze"
+    },
+    "P": {
+      "item": "gt6ce:plate_curved_arsenicbronze"
+    },
+    "S": {
+      "item": "gt6ce:stick_arsenicbronze"
+    },
+    "f": {
+      "tag": "forge:tools/file"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:engine_cylinder_manual3",
+    "count": 1
+  }
+}

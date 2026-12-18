@@ -1,10 +1,61 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:327 #23010",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "TLT",
+    "GPG",
+    "CMC"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:amethyst_shard" }
+    "C": {
+      "tag": "gt6ce:circuits_tier_1_plus"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_small_steelgalvanized"
+    },
+    "L": [
+      {
+        "item": "gt6ce:lens_bluediamond"
+      },
+      {
+        "item": "gt6ce:lens_maxixe"
+      },
+      {
+        "item": "gt6ce:lens_sapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluesapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluejasper"
+      },
+      {
+        "item": "gt6ce:lens_hawkseye"
+      },
+      {
+        "item": "gt6ce:lens_blueaventurine"
+      },
+      {
+        "item": "gt6ce:lens_bluetopaz"
+      },
+      {
+        "item": "gt6ce:lens_opal"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_steelgalvanized"
+    },
+    "P": {
+      "tag": "gt6ce:crafting_hardened_clay"
+    },
+    "T": {
+      "item": "gt6ce:screw_steelgalvanized"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:laser_cutter_lv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:laser_cutter_lv",
+    "count": 1
+  }
 }

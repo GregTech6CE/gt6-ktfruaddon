@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.StateChanges;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.Slots;
@@ -23,7 +22,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** 30083, 30086 and 30087. A bound compute controller supplies the required work each tick. */
+/** 30083, 30086 and 30087 consume compute through the nodes inside their structure. */
 final class QuantumProcessor extends BehaviorBase {
     static final String ORGANIC = "quantum_organic_production_unit";
     static final String INTERFEROMETER = "subquantum_interferometer";
@@ -84,8 +83,7 @@ final class QuantumProcessor extends BehaviorBase {
             StateChanges.setString(ctx.state(), "status", "blocked");
             return;
         }
-        var controller = PosCodec.parse(ctx.state().getString("controller"));
-        if (!ComputeNetwork.allocate(ctx.level(), controller, process.unit, process.compute)) {
+        if (!ComputeNetwork.reserve(ctx, process.unit, process.compute)) {
             StateChanges.setString(ctx.state(), "status", "no_compute");
             return;
         }
@@ -95,12 +93,13 @@ final class QuantumProcessor extends BehaviorBase {
 
     @Override public boolean onUse(MachineBehaviorContext ctx, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
-        var pending = ComputeNetwork.takePendingController(player.getUUID(), ctx.level().dimension().location().toString());
-        if (pending != null) ctx.state().setString("controller", PosCodec.format(pending.pos()));
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.quantum.compute",
-                process.unit, process.compute, ctx.state().getString("controller")), false);
+                process.unit, process.compute, ctx.state().getString("status")), false);
         return true;
     }
+
+    @Override public void onStructureBroken(MachineBehaviorContext ctx) { ComputeNetwork.release(ctx); }
+    @Override public void beforeBreak(MachineBehaviorContext ctx) { ComputeNetwork.release(ctx); }
 
     @Override public boolean canInsert(MachineBehaviorContext ctx, int slot, ItemStack stack) {
         if (slot < 0 || slot >= process.inputs || stack.isEmpty()) return false;

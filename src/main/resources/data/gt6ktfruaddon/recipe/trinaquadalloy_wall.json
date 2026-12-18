@@ -1,0 +1,25 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:618 #31048",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPP",
+    "hPP"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_trinaquadalloy"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:trinaquadalloy_wall",
+    "count": 1
+  }
+}

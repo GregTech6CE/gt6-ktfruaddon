@@ -58,8 +58,9 @@ public final class KineticMachines implements Feature {
     private static final Tier STEEL = new Tier(3, "steel", "Steel", 128);
     private static final Tier TITANIUM = new Tier(4, "titanium", "Titanium", 512);
     private static final Tier TUNGSTENSTEEL = new Tier(5, "tungstensteel", "Tungstensteel", 2048);
-    private static final Tier ADAMANTIUM = new Tier(6, "adamantium", "Adamantium", 8192);
-    private static final List<Tier> TIERS = List.of(WOOD, BRONZE, STEEL, TITANIUM, TUNGSTENSTEEL, ADAMANTIUM);
+    // Keep the legacy registry suffix for existing worlds. Kinetic_T[5] is Ir.
+    private static final Tier IRIDIUM = new Tier(6, "adamantium", "Iridium", 8192);
+    private static final List<Tier> TIERS = List.of(WOOD, BRONZE, STEEL, TITANIUM, TUNGSTENSTEEL, IRIDIUM);
 
     /** Source 21010 to 21013: wood takes 64 and bronze 32, then 128 and 512. Those are the source's numbers. */
     private static final List<Hopper> HOPPERS = List.of(

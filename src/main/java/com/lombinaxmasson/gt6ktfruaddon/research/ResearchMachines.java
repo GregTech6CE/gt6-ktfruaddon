@@ -9,7 +9,6 @@ import gregtech.api.energy.EnergyType;
 import gregtech.api.addon.machine.AddonMachine;
 import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineSpec;
 import gregtech.api.energy.EnergyInput;
-import gregtech.api.energy.EnergyOutput;
 import gregtech.api.machine.MachineCasing;
 import gregtech.api.machine.MachineFace;
 import gregtech.api.addon.recipe.RecipeTable;
@@ -20,11 +19,7 @@ import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
 
-/**
- * Research blocks from {@code tileEntityInit0}. The assembler and reactor check
- * the {@code research_monitor} two blocks behind the controller before running a recipe.
- * Microscopes unlock examined items into their bound or adjacent monitor.
- */
+/** Tables and active-project workstations. Assemblers check a physical database behind the controller. */
 public final class ResearchMachines implements Feature {
     static final String EARLY = "early_research_assembler";
     static final String SUBQUANTUM = "subquantum_structure_analysis_station";
@@ -84,7 +79,7 @@ public final class ResearchMachines implements Feature {
 
     private static Map<String, Supplier<MachineBehavior>> declareBehaviors() {
         Behaviors behaviors = new Behaviors();
-        for (String id : TABLES) behaviors.add(id, () -> "research_monitor".equals(id) ? new ResearchMonitor() : new ResearchTable());
+        for (String id : TABLES) behaviors.add(id, () -> "research_monitor".equals(id) ? new ResearchMonitor() : new ResearchTable(id));
         return behaviors
                 .add(ASSEMBLER, () -> new ResearchAssembler(8, RecipeMaps.RESEARCH_ASSEMBLER, "gt.recipe.assembler"))
                 .add(REACTOR, () -> new ResearchAssembler(8, RecipeMaps.RESEARCH_REACTOR))
@@ -96,16 +91,27 @@ public final class ResearchMachines implements Feature {
                 .build();
     }
 
-    /** Bottom EU satisfies the required behavior input; front emits one 512 EU packet. */
     private static void table(List<AddonMachine> machines, String id) {
-        machines.add(MachineSpec.builder(MachineCasing.builder(id, "StainlessSteel").machineType(id).build())
+        String material = id.equals("research_table_identify") ? "StainlessSteel" : "Iron";
+        var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
                 .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(512).build())
-                .energyOutput(EnergyOutput.builder(EnergyType.EU, 512, 1).faces(MachineFace.FRONT).build())
-                .gui(Ktfru.PLACEHOLDER_GUI)
-                .build());
+                .gui(Ktfru.PLACEHOLDER_GUI);
+        switch (id) {
+            case "research_monitor" -> builder.energy(EnergyInput.builder(EnergyType.ANY, 512)
+                    .anyType().anyPacket().faces(MachineFace.all()).capacity(Long.MAX_VALUE).build())
+                    .fluid(64000, 154, 12, MachineSpec.SlotRole.ANY);
+            case "research_table_item" -> builder.item(44, 26, MachineSpec.SlotRole.INPUT)
+                    .item(112, 26, MachineSpec.SlotRole.OUTPUT);
+            case "research_table_printer" -> builder.item(112, 26, MachineSpec.SlotRole.OUTPUT);
+            case "research_database_item" -> {
+                builder.progress(126, 30);
+                for (int i = 0; i < 9; i++) builder.item(62 + i % 3 * 18, 12 + i / 3 * 18, MachineSpec.SlotRole.ANY);
+            }
+        }
+        machines.add(builder.build());
     }
 
-    /** EU 131072, accepted packets 64–524288 on auxiliary faces. Checks the research monitor two blocks behind. */
+    /** EU 131072, accepted packets 64–524288 on auxiliary faces. Checks the research database two blocks behind. */
     private static MachineSpec researchMachine(String id, String material, String... maps) {
         var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build());
         if (id.equals(EARLY)) {

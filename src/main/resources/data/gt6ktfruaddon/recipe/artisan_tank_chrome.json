@@ -1,7 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:191 #10056",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
+    " h ",
     "PSP",
     "PSP"
   ],
@@ -11,6 +14,9 @@
     },
     "S": {
       "item": "gt6ce:plate_chromium"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
     }
   },
   "result": {

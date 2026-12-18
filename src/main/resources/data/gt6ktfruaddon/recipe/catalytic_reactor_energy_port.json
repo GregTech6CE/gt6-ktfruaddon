@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:593 #31202",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "EME",
+    "wCs"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_elite"
+    },
+    "E": {
+      "item": "gt6ce:compact_electric_motor_hv"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_04_silver"
+    },
+    "s": {
+      "tag": "forge:tools/saw"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:catalytic_reactor_energy_port",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:509 #30053",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPc",
+    "PMP",
+    "DPC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_6_plus"
+    },
+    "D": {
+      "item": "gt6ktfruaddon:vibrate_detector"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:turbine_shell_trinaquadalloy"
+    },
+    "P": {
+      "item": "gt6ce:block_plate_trinaquadalloy"
+    },
+    "c": {
+      "tag": "forge:tools/crowbar"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:large_steam_turbine_trinaquadalloy",
+    "count": 1
+  }
+}

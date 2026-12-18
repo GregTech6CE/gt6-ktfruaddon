@@ -1,5 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:138 #9815",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
     "IPM",
@@ -7,17 +9,17 @@
     "IRI"
   ],
   "key": {
+    "D": {
+      "item": "gt6ktfruaddon:research_database_item"
+    },
     "I": {
       "item": "gt6ce:plate_iron"
-    },
-    "P": {
-      "item": "minecraft:paper"
     },
     "M": {
       "item": "gt6ktfruaddon:research_monitor"
     },
-    "D": {
-      "item": "gt6ktfruaddon:research_database_item"
+    "P": {
+      "item": "minecraft:paper"
     },
     "R": {
       "item": "minecraft:redstone"

@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:543 #30100",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "hMs",
+    " R "
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ce:dense_steel_wall"
+    },
+    "R": {
+      "item": "gt6ce:ring_steel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "s": {
+      "tag": "forge:tools/saw"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:steel_compressed_gas_tank",
+    "count": 1
+  }
+}

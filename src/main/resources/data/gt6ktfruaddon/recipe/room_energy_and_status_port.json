@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:716 #31208",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WEW",
+    "PMP",
+    "WEW"
+  ],
+  "key": {
+    "E": {
+      "item": "gt6ce:compact_sensor_hv"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_double_stainlesssteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_04_tungsten"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:room_energy_and_status_port",
+    "count": 1
+  }
+}

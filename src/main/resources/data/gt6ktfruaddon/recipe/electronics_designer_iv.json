@@ -1,0 +1,49 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:369 #27034",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "PCP",
+    "BwB"
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "gt6ktfruaddon:computer_gt3699"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660_v2"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680_v2"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660_v3"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_ultimate_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_elite_computer"
+      }
+    ],
+    "C": {
+      "item": "gt6ce:casing_machine_titanium"
+    },
+    "P": {
+      "item": "gt6ce:plate_titanium"
+    },
+    "S": {
+      "item": "minecraft:glass_pane"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:electronics_designer_iv",
+    "count": 1
+  }
+}

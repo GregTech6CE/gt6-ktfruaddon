@@ -1,0 +1,52 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:479 #30029",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "wMh",
+    "WPW"
+  ],
+  "key": {
+    "C": [
+      {
+        "item": "gt6ktfruaddon:computer_gt1000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt1090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_advanced_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_elite_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_moderate_computer"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_double_titanium"
+    },
+    "P": {
+      "item": "gt6ce:plate_double_titanium"
+    },
+    "S": {
+      "item": "gt6ce:cable_04_platinum"
+    },
+    "W": {
+      "item": "gt6ce:cable_08_platinum"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:transform_battery_eu",
+    "count": 1
+  }
+}

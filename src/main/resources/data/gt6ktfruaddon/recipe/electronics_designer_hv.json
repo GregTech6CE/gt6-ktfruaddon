@@ -1,0 +1,46 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:367 #27032",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "PCP",
+    "BwB"
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "gt6ktfruaddon:computer_gt1000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt1090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_advanced_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_elite_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_moderate_computer"
+      }
+    ],
+    "C": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "S": {
+      "item": "minecraft:glass_pane"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:electronics_designer_hv",
+    "count": 1
+  }
+}

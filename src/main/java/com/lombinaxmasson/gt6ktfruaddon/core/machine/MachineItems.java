@@ -21,6 +21,13 @@ final class MachineItems implements MachineInventoryAccess {
     MachineItems(MachineEntity owner) {
         this.owner = owner;
         storage = new ItemStackHandler(owner.definition().items().size()) {
+            @Override public int getSlotLimit(int slot) {
+                return owner.behavior() instanceof MachineItemPolicy policy ? policy.slotLimit(slot) : super.getSlotLimit(slot);
+            }
+            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (owner.behavior() instanceof MachineItemPolicy policy && !policy.canExtract(owner, slot)) return ItemStack.EMPTY;
+                return super.extractItem(slot, amount, simulate);
+            }
             @Override protected void onContentsChanged(int slot) { owner.setChanged(); }
         };
     }

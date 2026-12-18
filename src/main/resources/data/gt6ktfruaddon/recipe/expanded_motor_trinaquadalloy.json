@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:505 #30050",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPc",
+    "PMP",
+    " PC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_5_plus"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:trinaquadalloy_wall"
+    },
+    "P": {
+      "item": "gt6ce:plate_quintuple_trinaquadalloy"
+    },
+    "c": {
+      "tag": "forge:tools/crowbar"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:expanded_motor_trinaquadalloy",
+    "count": 1
+  }
+}

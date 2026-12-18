@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 Circuits.java:55",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "FSF",
+    "WxW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:plate_tiny_copper"
+    },
+    "F": {
+      "item": "gt6ce:foil_plastic"
+    },
+    "S": {
+      "item": "gt6ce:bolt_electricalsteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_copper"
+    },
+    "x": {
+      "tag": "forge:tools/wire_cutter"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:coil_t1",
+    "count": 2
+  }
+}

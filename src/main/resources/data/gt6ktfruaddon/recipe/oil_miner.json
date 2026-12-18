@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:456 #30013",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "hMs",
+    "PIP",
+    "RIR"
+  ],
+  "key": {
+    "I": {
+      "item": "gt6ce:pipe_quadruple_stainless_steel"
+    },
+    "M": {
+      "item": "gt6ce:tank_wall"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:ring_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "s": {
+      "tag": "forge:tools/saw"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:oil_miner",
+    "count": 1
+  }
+}

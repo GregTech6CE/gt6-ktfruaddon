@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:615 #31045",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "CMC",
+    "PRP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:plate_curved_stainlesssteel"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:tidal_blade",
+    "count": 1
+  }
+}

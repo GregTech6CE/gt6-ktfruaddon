@@ -28,7 +28,7 @@ import java.util.stream.Stream;
  * content      the materials; uses core
  * generated    written by the scripts; uses core and recipe
  * features     every other package (processing, gas, kinetic, power, heat, ...); use core and
- *              recipe, and research and quantum use network for compute allocation
+ *              recipe, and research, quantum and fusion use network for compute allocation
  * registry     knows every feature and what the scripts generate
  * client       uses registry
  * event        uses registry
@@ -55,7 +55,8 @@ final class PackageRules {
             Set.of("core", "recipe", "content", "generated", "registry", "client", "event");
 
     /** The features that use another feature, and which. */
-    private static final Map<String, Set<String>> FEATURE_USES = Map.of("research", Set.of("network"), "quantum", Set.of("network"));
+    private static final Map<String, Set<String>> FEATURE_USES = Map.of("research", Set.of("network"), "quantum", Set.of("network"),
+            "fusion", Set.of("network"));
 
     private static final Pattern PACKAGE = Pattern.compile("^package\\s+([\\w.]+);", Pattern.MULTILINE);
     private static final Pattern QUALIFIED = Pattern.compile(Pattern.quote(BASE) + "\\.([A-Za-z_][\\w.]*)");

@@ -46,12 +46,15 @@ public final class BatteryLayouts {
 
     /**
      * Seven 4×4 layers, {@code AABBBCC}, controller at the bottom corner.
-     * {@code T} is the energy wall. The source also accepts any transformer
-     * part in that cell; one cell matches one part.
+     * Any transformer may replace a T wall. Only matching types take energy.
      */
     public static StructureLayout transform(String name, String wall, String coil,
             String conductor, String cabin) {
         var layout = StructureLayout.builder(name);
+        var choices = new java.util.ArrayList<CellMatch>();
+        choices.add(CellMatch.part(wall));
+        TransformerParts.ids().forEach(id -> choices.add(CellMatch.part(id)));
+        CellMatch transformer = CellMatch.oneOf(choices);
         for (int layer = 0; layer < TRANSFORM.length; layer++) {
             String[] rows = TRANSFORM[layer];
             for (int row = 0; row < rows.length; row++) {
@@ -70,7 +73,7 @@ public final class BatteryLayouts {
                     };
                     StructureRole role = mark == 'T' || mark == 'W'
                             ? StructureRole.ENERGY_INPUT : StructureRole.CASING;
-                    layout.cell(right, up, back, CellMatch.part(part), role);
+                    layout.cell(right, up, back, mark == 'T' ? transformer : CellMatch.part(part), role);
                 }
             }
         }

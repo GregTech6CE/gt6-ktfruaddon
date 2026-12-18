@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:271 #15034",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WLW",
+    "WCW",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:large_flywheel_tungstensteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_copper"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:large_electric_flywheel_tungstensteel",
+    "count": 1
+  }
+}

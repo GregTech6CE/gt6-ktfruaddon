@@ -59,7 +59,17 @@ public final class MachineStructure implements StructureAccess {
         this.layout = layout;
     }
 
+    public static MachineEntity controller(Level level, BlockPos pos) {
+        var claim = CLAIMS.getOrDefault(level, Map.of()).get(pos);
+        if (claim == null || !level.isLoaded(pos) || !level.isLoaded(claim.controller())
+                || !level.getBlockState(pos).is(claim.block())) return null;
+        if (level.getBlockEntity(claim.controller()) instanceof MachineEntity entity && !entity.isRemoved()
+                && entity.structure().formed()) return entity;
+        return null;
+    }
+
     public StructureLayout layout() {
+        if (owner.behavior() instanceof VariableLayout variable) return variable.selectedLayout(owner);
         return owner.behavior() instanceof BulkStorage bulk ? bulk.selectedLayout() : layout;
     }
 

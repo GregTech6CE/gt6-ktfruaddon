@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:570 #31008",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "WPW",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:aluminium_wall"
+    },
+    "P": {
+      "item": "gt6ce:compact_electric_motor_mv"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_silver"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:cnc_motor",
+    "count": 1
+  }
+}

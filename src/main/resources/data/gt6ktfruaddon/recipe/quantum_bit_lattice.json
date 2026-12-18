@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:636 #31066",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "IWI",
+    "QCQ",
+    "IWI"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_master"
+    },
+    "I": {
+      "item": "gt6ktfruaddon:plate_intellite"
+    },
+    "Q": {
+      "item": "gt6ce:plate_naquadria"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_graphene"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:quantum_bit_lattice",
+    "count": 1
+  }
+}

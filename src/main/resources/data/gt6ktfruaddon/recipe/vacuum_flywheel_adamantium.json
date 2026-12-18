@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:272 #15045",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "WOW",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:rotor_iridium"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:electric_flywheel_adamantium"
+    },
+    "O": {
+      "item": "gt6ce:compact_electric_motor_iv"
+    },
+    "W": {
+      "item": "gt6ce:plate_rubber"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:vacuum_flywheel_adamantium",
+    "count": 1
+  }
+}

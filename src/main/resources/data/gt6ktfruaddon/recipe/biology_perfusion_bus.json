@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:632 #31132",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "CMC",
+    "WPW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_elite"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_chromium"
+    },
+    "P": {
+      "item": "gt6ce:pipe_small_chrome"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_gold"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_perfusion_bus",
+    "count": 1
+  }
+}

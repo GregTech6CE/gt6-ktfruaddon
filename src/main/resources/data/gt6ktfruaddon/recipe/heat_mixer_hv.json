@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:351 #27002",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "XRX",
+    "hSw"
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_triple_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:compact_electric_motor_hv"
+    },
+    "X": {
+      "item": "gt6ce:wire_08_constantan"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:heat_mixer_hv",
+    "count": 1
+  }
+}

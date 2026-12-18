@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:635 #31065",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "CMC",
+    "IPI"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_master"
+    },
+    "I": {
+      "item": "gt6ktfruaddon:plate_intellite"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:quantum_coherence_chamber_wall",
+    "count": 1
+  }
+}

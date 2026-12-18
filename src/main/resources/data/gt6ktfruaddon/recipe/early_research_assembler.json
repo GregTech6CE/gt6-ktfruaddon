@@ -1,13 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:499 #30045",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
     "PGP",
     "RMR",
-    "P P"
+    "BwB"
   ],
   "key": {
-    "P": {
+    "B": {
       "item": "gt6ce:plate_bronze"
     },
     "G": {
@@ -16,8 +18,14 @@
     "M": {
       "item": "gt6ce:casing_machine_bronze"
     },
+    "P": {
+      "item": "gt6ce:plate_bronze"
+    },
     "R": {
       "item": "gt6ce:wire_fine_redalloy"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
     }
   },
   "result": {

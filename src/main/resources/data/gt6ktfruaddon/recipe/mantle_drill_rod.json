@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:609 #31039",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "AMA",
+    "wPh"
+  ],
+  "key": {
+    "A": {
+      "item": "gt6ktfruaddon:dust_potassiumsodium"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_tungsten"
+    },
+    "P": {
+      "item": "gt6ce:pipe_nonuple_tungsten"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:mantle_drill_rod",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:720 #31501",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "ShS",
+    "wT ",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_2_plus"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_stainlesssteel"
+    },
+    "T": {
+      "item": "gt6ce:transformer_hv_ev"
+    },
+    "X": {
+      "item": "gt6ce:wire_08_silver"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:mask_aligner_energy_uv_plus",
+    "count": 1
+  }
+}

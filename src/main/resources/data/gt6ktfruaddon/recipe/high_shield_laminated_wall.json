@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:712 #31204",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPP",
+    "PWP",
+    "PPw"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_double_lead"
+    },
+    "W": {
+      "item": "gt6ce:plate_double_tungstensteel"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:high_shield_laminated_wall",
+    "count": 1
+  }
+}

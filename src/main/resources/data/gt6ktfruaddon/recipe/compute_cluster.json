@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:731 #32005",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "CMC",
+    "WPW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_master"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_chromium"
+    },
+    "P": {
+      "item": "gt6ce:plate_chromium"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_ev"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_graphene"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:compute_cluster",
+    "count": 1
+  }
+}

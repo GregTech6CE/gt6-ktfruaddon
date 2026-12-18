@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:167 #10006",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "SMS",
+    "GOC"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:gear_gt_small_chromium"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_chromium"
+    },
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_chromium"
+    },
+    "O": {
+      "item": "gt6ce:pipe_quadruple_chrome"
+    },
+    "P": {
+      "item": "gt6ce:plate_triple_chromium"
+    },
+    "S": {
+      "item": "gt6ce:rotor_chromium"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:gas_turbine_chromium",
+    "count": 1
+  }
+}

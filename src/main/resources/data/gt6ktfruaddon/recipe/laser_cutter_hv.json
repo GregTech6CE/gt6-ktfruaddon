@@ -1,0 +1,61 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:329 #23012",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "TLT",
+    "GPG",
+    "CMC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_3_plus"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_small_stainlesssteel"
+    },
+    "L": [
+      {
+        "item": "gt6ce:lens_bluediamond"
+      },
+      {
+        "item": "gt6ce:lens_maxixe"
+      },
+      {
+        "item": "gt6ce:lens_sapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluesapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluejasper"
+      },
+      {
+        "item": "gt6ce:lens_hawkseye"
+      },
+      {
+        "item": "gt6ce:lens_blueaventurine"
+      },
+      {
+        "item": "gt6ce:lens_bluetopaz"
+      },
+      {
+        "item": "gt6ce:lens_opal"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "tag": "gt6ce:crafting_hardened_clay"
+    },
+    "T": {
+      "item": "gt6ce:screw_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:laser_cutter_hv",
+    "count": 1
+  }
+}

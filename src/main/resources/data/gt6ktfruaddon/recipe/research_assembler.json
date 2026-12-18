@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:494 #30042",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "XwX",
+    "CMC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_2_plus"
+    },
+    "L": {
+      "item": "gt6ce:laser_emitter_argon"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_aluminium"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_aluminium"
+    },
+    "X": {
+      "item": "gt6ce:wire_02_copper"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:research_assembler",
+    "count": 1
+  }
+}

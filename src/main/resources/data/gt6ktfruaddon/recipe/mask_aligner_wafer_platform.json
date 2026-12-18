@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:568 #31006",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "WRW",
+    "wMh"
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ce:tank_wall"
+    },
+    "R": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_04_silver"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:mask_aligner_wafer_platform",
+    "count": 1
+  }
+}

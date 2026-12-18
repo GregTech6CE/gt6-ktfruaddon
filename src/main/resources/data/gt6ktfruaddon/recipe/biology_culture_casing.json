@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:627 #31057",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "CMC",
+    "PPP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_advanced"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_culture_casing",
+    "count": 1
+  }
+}

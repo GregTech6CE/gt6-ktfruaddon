@@ -9,17 +9,12 @@ import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.StateChanges;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Optical microscope (256 EU/item) and electron microscope (4096 EU/item).
- * Consumes items from slot 0 while the structure is formed, unlocking the item in the bound
- * or adjacent {@code research_monitor} and placing any remainder into slot 1.
- */
+/** MultiResearchItemScopeBase processes only samples requested by the active task. */
 public final class Microscope extends BehaviorBase {
     private final long perItem;
 
@@ -40,19 +35,17 @@ public final class Microscope extends BehaviorBase {
             context.panel().working(false);
             return;
         }
-        int remaining = stack.getCount() - 1;
-        if (remaining > 0 && !context.inventory().snapshot(1).isEmpty()) {
+        var job = ResearchProjects.find(ResearchNetwork.monitor(context.level(), monitor),
+                perItem == 256 ? "ItemConsumeTaskScope" : "ItemConsumeTaskEScope", task -> task.matches(stack));
+        int count = job == null ? 0 : (int) Math.min(Math.min(job.remaining(), stack.getCount()),
+                context.energy().mainStored() / perItem);
+        int remaining = stack.getCount() - count;
+        if (count <= 0 || remaining > 0 && !context.inventory().snapshot(1).isEmpty()) {
             context.panel().working(false);
             return;
         }
-        if (!context.energy().consumeMain(perItem)) {
-            context.panel().working(false);
-            return;
-        }
-        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (id != null && monitor != null) {
-            ResearchNetwork.unlockItem(context.level(), monitor, id.toString());
-        }
+        if (!context.energy().consumeMain(count * perItem)) return;
+        job.accept(count);
         if (remaining <= 0) {
             context.inventory().set(0, ItemStack.EMPTY);
         } else {

@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:733 #32006",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "CMC",
+    "PWP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_electricalsteel"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_copper"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:compute_cluster_simple",
+    "count": 1
+  }
+}

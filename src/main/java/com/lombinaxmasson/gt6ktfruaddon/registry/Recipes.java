@@ -16,8 +16,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * The light-mixer row stays handwritten. Every other resolved source row is in
- * {@link SourceRecipes}. Temporary vanilla rows from card 02 are gone.
+ * Installs the extracted machine recipes and the hand-translated families below.
  */
 public final class Recipes {
     private static final ItemStack[] NO_ITEMS = new ItemStack[0];
@@ -28,17 +27,12 @@ public final class Recipes {
         SourceRecipes.register();
         OrganicSynthesis.register();
         organicFeedstocks();
-        // Four double plates plus two single plates. GT6CE has no double ceramic plate.
-        require(AddonRecipes.map("gt.recipe.assembler").add(AddonRecipes.Line.builder()
-                .itemInputs(prefix("plate", "Ceramic", 10)).itemOutputs(blockOutput("artisan_tank_ceramic"))
-                .energyPerTick(16).duration(100).build()), "ceramic artisan tank");
         fuelBattery();
         fuelDeburn();
         lightMixer();
         distillationTower(RecipeMaps.TINY_DISTILL, 40);
         distillationTower(RecipeMaps.SMALL_DISTILL, 30);
         distillationTower(RecipeMaps.DISTILL, 20);
-        fusionTokamak();
         require(AddonRecipes.map(RecipeMaps.HEAT_MIXER).find(
                 List.of(dust("Sulfur", 1)), List.of(fluid("Hydrogen", 2000)), true, 6, 3),
                 "heat mixer sulfur row");
@@ -159,28 +153,14 @@ public final class Recipes {
                 RecipeTiming.ticks(600).euPerTick(32));
     }
 
-    /**
-     * Chemistry.java:107–109. GT6CE retired Ocean. Saltwater keeps salt in the input.
-     * The three towers use the same row at 20, 30 and 40 ticks.
-     */
+    /** Chemistry.java:107–109 use the optional Ocean fluid, which differs from FL.Saltwater. */
     private static void distillationTower(String map, long duration) {
-        add(map, NO_ITEMS,
-                new ItemStack[] {prefix("dustSmall", "Salt", 1)},
-                new FluidStack[] {fluid("Saltwater", 1000)},
+        var ocean = AddonFluids.still("Ocean", 1000);
+        if (ocean.isEmpty()) return;
+        add(map, NO_ITEMS, new ItemStack[] {prefix("dustSmall", "Salt", 1)},
+                new FluidStack[] {ocean},
                 new FluidStack[] {fluid("GenLiquid_Bittern", 100), fluid("DistW", 500)},
                 RecipeTiming.ticks(duration).euPerTick(64));
-        require(AddonRecipes.map(map).find(
-                List.of(), List.of(fluid("Saltwater", 1000)), true, 1, 3),
-                map + " saltwater row");
-    }
-
-    private static void fusionTokamak() {
-        var timing = RecipeTiming.ticks(400).euPerTick(2048);
-        require(AddonRecipes.map(RecipeMaps.FUSION_TOKAMAK).add(new AddonRecipes.Line(
-                NO_ITEMS, NO_ITEMS,
-                new FluidStack[] {fluid("Deuterium", 144), fluid("Tritium", 144)},
-                new FluidStack[] {fluid("Helium", 144)},
-                timing.duration(), timing.euPerTick(), 1_048_576L)), RecipeMaps.FUSION_TOKAMAK);
     }
 
     /** PurityRefining.java:101–115. The final laser step is extracted by the generator. */
@@ -204,12 +184,6 @@ public final class Recipes {
             FluidStack[] fluidsIn, FluidStack[] fluidsOut, RecipeTiming timing) {
         require(AddonRecipes.map(map).add(new AddonRecipes.Line(
                 itemsIn, itemsOut, fluidsIn, fluidsOut, timing.duration(), timing.euPerTick(), 0)), map);
-    }
-
-    private static ItemStack blockOutput(String id) {
-        var key = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                com.lombinaxmasson.gt6ktfruaddon.Ktfru.MODID, id);
-        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(key).orElseThrow());
     }
 
     private static ItemStack dust(String material, int count) {

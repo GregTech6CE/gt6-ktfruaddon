@@ -41,6 +41,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     private final Player viewer;
     private final int machineSlots;
     private Panel panel;
+    private String displayView = "";
 
     public static void register(IEventBus bus) {
         MENUS.register(bus);
@@ -48,9 +49,13 @@ public final class MachineMenu extends AbstractContainerMenu {
     }
 
     private static void registerPanel(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(Panel.TYPE, Panel.CODEC, (update, context) -> {
+        event.registrar("2").playToClient(Panel.TYPE, Panel.CODEC, (update, context) -> {
             if (context.player().containerMenu instanceof MachineMenu menu
                     && menu.containerId == update.id && menu.definition().fluids().size() == update.tanks.size()) {
+                if ((menu.panel == null || !menu.panel.view.equals(update.view))
+                        && menu.machine.behavior() instanceof InteractivePanel ui) {
+                    menu.displayView = ui.displayView(update.view);
+                }
                 menu.panel = update;
                 // Client-side insertion checks must see the same seals as the button display.
                 for (int i = 0; i < menu.definition().toggles().size(); i++)
@@ -92,6 +97,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     }
 
     public MachineSpec definition() { return machine.definition(); }
+    public String view() { return displayView; }
     public long stored() { return panel == null ? 0 : panel.stored; }
     public long capacity() { return panel == null ? 0 : panel.capacity; }
     public float progress() { return panel == null ? 0 : panel.progress; }
@@ -106,8 +112,9 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int index) {
-        if (player.level().isClientSide || !stillValid(player) || player.isSpectator()
-                || index < 0 || index >= definition().toggles().size()) return false;
+        if (player.level().isClientSide || !stillValid(player) || player.isSpectator() || index < 0) return false;
+        if (machine.behavior() instanceof InteractivePanel ui) return ui.press(machine, index);
+        if (index >= definition().toggles().size()) return false;
         machine.flipToggle(index);
         return true;
     }
@@ -149,16 +156,23 @@ public final class MachineMenu extends AbstractContainerMenu {
         var tanks = new ArrayList<FluidStack>(definition().fluids().size());
         for (int i = 0; i < definition().fluids().size(); i++) tanks.add(machine.fluids().snapshot(i));
         var next = new Panel(containerId, machine.energy().mainStored(), machine.bufferCapacity(),
-                machine.panel().progress(), toggles, tanks);
+                machine.panel().progress(), toggles, tanks,
+                machine.behavior() instanceof InteractivePanel ui ? ui.view(machine) : "");
         if (panel == null || !panel.matches(next)) {
             panel = next;
             PacketDistributor.sendToPlayer(player, next);
         }
     }
 
+    private record Contents(List<FluidStack> tanks, String view) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Contents> CODEC = StreamCodec.composite(
+                FluidStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list(12)), Contents::tanks,
+                ByteBufCodecs.STRING_UTF8, Contents::view, Contents::new);
+    }
+
     /** A single snapshot keeps long energy values and fluid components intact across the network. */
     private record Panel(int id, long stored, long capacity, float progress, int toggles,
-                         List<FluidStack> tanks) implements CustomPacketPayload {
+                         List<FluidStack> tanks, String view) implements CustomPacketPayload {
         static final Type<Panel> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Ktfru.MODID, "machine_panel"));
         static final StreamCodec<RegistryFriendlyByteBuf, Panel> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, Panel::id,
@@ -166,13 +180,14 @@ public final class MachineMenu extends AbstractContainerMenu {
                 ByteBufCodecs.VAR_LONG, Panel::capacity,
                 ByteBufCodecs.FLOAT, Panel::progress,
                 ByteBufCodecs.VAR_INT, Panel::toggles,
-                FluidStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list(176 / MachineSpec.TANK_WIDTH)), Panel::tanks,
-                Panel::new);
+                Contents.CODEC, p -> new Contents(p.tanks, p.view),
+                (id, stored, capacity, progress, toggles, contents) ->
+                        new Panel(id, stored, capacity, progress, toggles, contents.tanks, contents.view));
 
         @Override public Type<Panel> type() { return TYPE; }
 
         boolean matches(Panel other) {
-            if (stored != other.stored || capacity != other.capacity || progress != other.progress
+            if (!view.equals(other.view) || stored != other.stored || capacity != other.capacity || progress != other.progress
                     || toggles != other.toggles) return false;
             for (int i = 0; i < tanks.size(); i++)
                 if (!FluidStack.matches(tanks.get(i), other.tanks.get(i))) return false;

@@ -80,7 +80,10 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
 
     @Override public long getEnergyDemanded(EnergyType type, Direction side, long size) {
         var buffer = input(type, side);
-        return buffer == null ? 0 : buffer.demand(size);
+        if (buffer == null) return 0;
+        if (behavior() instanceof PacketReceiver receiver)
+            return receiver.receive(this, type, size, buffer.demand(size), false);
+        return buffer.demand(size);
     }
 
     @Override public long getEnergySizeInputRecommended(EnergyType type, Direction side) {
@@ -114,7 +117,8 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
         var buffer = input(type, side);
         if (isRemoved() || buffer == null || amount <= 0 || buffer.demand(size) == 0
                 || !behavior().acceptsEnergy(this, type, relative(side), size, amount)) return 0;
-        long packets = buffer.receive(type, size, amount, execute);
+        long packets = behavior() instanceof PacketReceiver receiver
+                ? receiver.receive(this, type, size, amount, execute) : buffer.receive(type, size, amount, execute);
         if (execute && packets > 0) {
             meter.record(level.getGameTime(), false, type, size, packets);
             setChanged();
@@ -199,12 +203,21 @@ abstract class MachineEnergy extends BlockEntity implements EnergyBlock, EnergyA
         for (var type : source.getEnergyTypes(from)) {
             if (input(type, side) != buffer || !source.isEnergyEmittingTo(type, from, false)) continue;
             long request = Math.min(buffer.demand(size), source.getEnergyOffered(type, from, size));
-            if (request <= 0 || !behavior().acceptsEnergy(this, type, relative(side), size, request)) continue;
-            long received = source.doEnergyExtraction(type, from, size, request, true);
-            long accepted = buffer.receive(type, size, Math.min(received, request), true);
-            meter.record(level.getGameTime(), false, type, size, accepted);
-            if (accepted > 0) setChanged();
+            if (request <= 0) continue;
+            // A custom receiver can limit a batch or require a minimum total before accepting it.
+            if (behavior() instanceof PacketReceiver)
+                request = Math.min(request, source.doEnergyExtraction(type, from, size, request, false));
+            if (request > 0) pullPackets(source, this, type, side, size, request);
         }
+    }
+
+    static void pullPackets(EnergyBlock source, EnergyBlock target, EnergyType type,
+                            Direction side, long size, long request) {
+        long accepted = target.doInject(type, side, size, request, false);
+        if (accepted <= 0) return;
+        long received = source.doEnergyExtraction(type, side.getOpposite(), size, accepted, true);
+        // doInject dispatches the receiver and records the executed transfer exactly once.
+        if (received > 0) target.doInject(type, side, size, Math.min(received, accepted), true);
     }
 
     void finishEnergyTick() {

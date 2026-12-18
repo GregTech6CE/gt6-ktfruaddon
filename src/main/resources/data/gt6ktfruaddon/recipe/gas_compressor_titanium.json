@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:312 #22002",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "DCD",
+    "CSC",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:plate_curved_titanium"
+    },
+    "D": {
+      "item": "gt6ce:screw_titanium"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_dense_titanium"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_titanium"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:gas_compressor_titanium",
+    "count": 1
+  }
+}

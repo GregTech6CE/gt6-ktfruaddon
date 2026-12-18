@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:631 #31131",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "CMC",
+    "PGP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_advanced"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_culture_vat",
+    "count": 1
+  }
+}

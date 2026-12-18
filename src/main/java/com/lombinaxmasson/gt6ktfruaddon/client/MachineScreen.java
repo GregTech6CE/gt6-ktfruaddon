@@ -26,6 +26,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 @EventBusSubscriber(modid = Ktfru.MODID, value = Dist.CLIENT)
 public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     static final int TITLE_HEIGHT = 14;
+    private final ResearchPanel research = new ResearchPanel();
     private static final int GAUGE_HEIGHT = 54;
     private static final int TANK_WIDTH = MachineSpec.TANK_WIDTH;
     private static final int ARROW_WIDTH = 24;
@@ -63,6 +64,11 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (var slot : spec.items()) {
             graphics.blit(texture, leftPos + slot.x() - 1, topPos + slot.y() - 1, 176, 0, 18, 18);
         }
+        if (!menu.view().isEmpty()) {
+            if (!spec.fluids().isEmpty()) drawTank(graphics, 0);
+            research.draw(graphics, font, menu.view(), leftPos, topPos);
+            return;
+        }
         int x = leftPos + spec.energyX();
         int y = topPos + spec.energyY();
         graphics.blit(texture, x, y, 194, 0, 10, GAUGE_HEIGHT);
@@ -93,22 +99,22 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         var tank = spec.fluids().get(index);
         int x = leftPos + tank.x();
         int y = topPos + tank.y();
-        graphics.blit(texture, x, y, 214, 0, TANK_WIDTH, GAUGE_HEIGHT);
+        graphics.blit(texture, x, y, 214, 0, TANK_WIDTH, spec.tankHeight());
         FluidStack stack = menu.tank(index);
         var appearance = IClientFluidTypeExtensions.of(stack.getFluid());
         var still = stack.isEmpty() ? null : appearance.getStillTexture(stack);
         if (still != null) {
             var sprite = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still);
             int tint = appearance.getTintColor(stack);
-            int filled = fillHeight(stack.getAmount(), tank.capacity(), GAUGE_HEIGHT - 2);
+            int filled = fillHeight(stack.getAmount(), tank.capacity(), spec.tankHeight() - 2);
             for (int offset = 0; offset < filled; offset += 16) {
                 int height = Math.min(16, filled - offset);
-                int top = y + GAUGE_HEIGHT - 1 - offset - height;
+                int top = y + spec.tankHeight() - 1 - offset - height;
                 graphics.blit(x + 1, top, 0, TANK_WIDTH - 2, height, sprite,
                         (tint >> 16 & 255) / 255f, (tint >> 8 & 255) / 255f, (tint & 255) / 255f, 1f);
             }
         }
-        graphics.blit(texture, x, y, 232, 0, TANK_WIDTH, GAUGE_HEIGHT);
+        graphics.blit(texture, x, y, 232, 0, TANK_WIDTH, spec.tankHeight());
     }
 
     private static int fillHeight(long amount, long capacity, int height) {
@@ -125,6 +131,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private List<Component> panelTooltip(int x, int y) {
+        if (!menu.view().isEmpty() && tankAt(x, y) < 0) return List.of();
         if (contains(spec.energyX(), spec.energyY(), 10, GAUGE_HEIGHT, x, y))
             return List.of(Component.literal(menu.stored() + " / " + menu.capacity() + " " + spec.energy().type()));
         if (onProgress(x, y)) return List.of(Component.literal(Math.round(100 * menu.progress()) + "%"));
@@ -143,6 +150,12 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0 && minecraft.gameMode != null) {
+            if (!menu.view().isEmpty() && mouseX >= leftPos && mouseX < leftPos + imageWidth
+                    && mouseY >= topPos && mouseY < topPos + 82) {
+                int action = research.click((int) mouseX - leftPos, (int) mouseY - topPos);
+                if (action >= 0) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+                return true;
+            }
             int toggle = toggleAt(mouseX, mouseY);
             if (toggle >= 0) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, toggle);
@@ -163,7 +176,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private int tankAt(int x, int y) {
         for (int i = 0; i < spec.fluids().size(); i++) {
             var slot = spec.fluids().get(i);
-            if (contains(slot.x(), slot.y(), TANK_WIDTH, GAUGE_HEIGHT, x, y)) return i;
+            if (contains(slot.x(), slot.y(), TANK_WIDTH, spec.tankHeight(), x, y)) return i;
         }
         return -1;
     }

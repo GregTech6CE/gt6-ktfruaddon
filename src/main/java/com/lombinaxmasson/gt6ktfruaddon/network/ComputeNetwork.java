@@ -1,141 +1,121 @@
 package com.lombinaxmasson.gt6ktfruaddon.network;
 
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
-import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PlayerMemory;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.StateChanges;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.TtlRegistry;
-
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineBlock;
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.MachineEntity;
+import gregtech.api.addon.platform.MachineBehaviorContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
-/** Live compute topology and pairing state. Access is confined to the server thread. */
+/** Reservations live for one server tick. Nothing in a level's ledger keeps unloaded chunks alive. */
 public final class ComputeNetwork {
     static final long REACH = 512L;
+    private static final PlayerMemory<DimPos> PENDING = new PlayerMemory<>(DimPos::dim);
+    private static final Map<Level, Session> SESSIONS = new WeakHashMap<>();
 
-    private static final TtlRegistry<NodeEntry> NODES = new TtlRegistry<>();
-    private static final TtlRegistry<ControllerEntry> CONTROLLERS = new TtlRegistry<>();
-    private static final PlayerMemory<Mark> PENDING_NODE = new PlayerMemory<>(Mark::dim);
-    private static final PlayerMemory<DimPos> PENDING_CONTROLLER = new PlayerMemory<>(DimPos::dim);
+    private static final class Session {
+        long tick;
+        ComputeLedger ledger;
+        ComputeLedger previous;
+    }
 
     private ComputeNetwork() {}
 
-    public static DimPos takePendingController(UUID player, String dim) {
-        DimPos key = PENDING_CONTROLLER.get(player);
-        if (key != null && dim.equals(key.dim())) {
-            PENDING_CONTROLLER.remove(player);
-            return key;
-        }
-        return null;
-    }
-
-    public static boolean isControllerOnline(Level level, BlockPos pos) {
-        if (level == null || pos == null) return false;
-        String dim = level.dimension().location().toString();
-        ControllerEntry entry = CONTROLLERS.get(new DimPos(dim, pos), level.getGameTime());
-        return entry != null && entry.formed;
-    }
-
-    public static boolean allocate(Level level, BlockPos controllerPos, String neededUnit, long amount) {
-        if (level == null || controllerPos == null || amount <= 0) return false;
-        String dim = level.dimension().location().toString();
+    private static Session session(Level level) {
+        Session session = SESSIONS.computeIfAbsent(level, ignored -> new Session());
         long now = level.getGameTime();
-        ControllerEntry entry = CONTROLLERS.get(new DimPos(dim, controllerPos), now);
-        if (entry == null || !entry.formed) return false;
-        if (!entry.unit.equalsIgnoreCase(neededUnit)) return false;
-        if (entry.allocatedTick != now) {
-            entry.allocatedTick = now;
-            entry.allocated = 0L;
+        if (session.ledger == null || session.tick != now) {
+            session.previous = session.tick + 1 == now ? session.ledger : null;
+            session.tick = now;
+            var world = new WeakReference<>(level);
+            session.ledger = new ComputeLedger(pos -> source(world.get(), pos));
         }
-        if (entry.available - entry.allocated < amount) return false;
-        entry.allocated += amount;
-        return true;
+        return session;
     }
 
-    private static void updateController(DimPos key, boolean formed, String unit, long available, long now) {
-        ControllerEntry entry = CONTROLLERS.get(key, now);
-        if (entry == null) {
-            entry = new ControllerEntry();
-        }
-        entry.formed = formed;
-        entry.unit = unit;
-        entry.available = available;
-        CONTROLLERS.put(key, entry, now);
+    static void select(UUID player, MachineBehaviorContext context) {
+        PENDING.put(player, new DimPos(context.level().dimension().location().toString(), context.pos()));
     }
 
-    static void registerNode(MachineBehaviorContext context, long power, String unit) {
-        NODES.put(key(context), new NodeEntry(power, unit), context.level().getGameTime());
+    public static DimPos takePendingController(UUID player, String dim) {
+        DimPos key = PENDING.get(player);
+        return key != null && dim.equals(key.dim()) ? PENDING.remove(player) : null;
     }
 
-    static void publish(MachineBehaviorContext context, boolean formed, String unit, long output) {
-        updateController(key(context), formed, unit, output, context.level().getGameTime());
-    }
-
-    static long wirelessOutput(MachineBehaviorContext context, List<BlockPos> linked) {
-        String dim = context.level().dimension().location().toString();
-        long now = context.level().getGameTime();
-        long total = 0L;
-        if (context.structure().formed()) {
-            for (BlockPos nodePos : linked) {
-                if (!reachable(context.pos(), nodePos)) continue;
-                NodeEntry node = NODES.get(new DimPos(dim, nodePos), now);
-                if (node != null && "Normal".equals(node.unit)) {
-                    total += node.power;
-                }
-            }
-        }
-        updateController(key(context), context.structure().formed(), "Normal", total, now);
-        return total;
-    }
-
-    static void remove(MachineBehaviorContext context) {
-        DimPos self = key(context);
-        NODES.remove(self);
-        CONTROLLERS.remove(self);
-    }
-
-    static void rememberNode(UUID player, MachineBehaviorContext context, String unit) {
-        DimPos self = key(context);
-        PENDING_NODE.put(player, new Mark(self.dim(), self.pos(), unit));
-    }
-
-    static Mark selectWireless(UUID player, MachineBehaviorContext context) {
-        Mark pending = PENDING_NODE.remove(player);
-        PENDING_CONTROLLER.put(player, key(context));
-        return pending;
-    }
-
-    static void selectArray(UUID player, MachineBehaviorContext context) {
-        DimPos self = key(context);
-        DimPos upstream = PENDING_CONTROLLER.get(player);
-        if (upstream != null && self.dim().equals(upstream.dim()) && !upstream.pos().equals(self.pos())) {
-            PENDING_CONTROLLER.remove(player);
-            StateChanges.setString(context.state(), "controller", PosCodec.format(upstream.pos()));
-        } else {
-            PENDING_CONTROLLER.put(player, self);
+    static void bind(UUID player, MachineBehaviorContext ctx) {
+        DimPos target = takePendingController(player, ctx.level().dimension().location().toString());
+        if (target != null && !target.pos().equals(ctx.pos())) {
+            release(ctx);
+            ctx.state().setString("controller", PosCodec.format(target.pos()));
         }
     }
 
-    private static DimPos key(MachineBehaviorContext context) {
-        return new DimPos(context.level().dimension().location().toString(), context.pos().immutable());
+    static BlockPos controller(MachineBehaviorContext ctx) {
+        return PosCodec.parse(ctx.state().getString("controller"));
     }
 
-    static boolean reachable(BlockPos from, BlockPos to) {
-        return from.distSqr(to) <= REACH * REACH;
+    public static boolean isControllerOnline(Level level, BlockPos pos) { return source(level, pos) != null; }
+
+    public static long available(MachineBehaviorContext ctx, BlockPos controller, String unit) {
+        return session(ctx.level()).ledger.available(controller, unit);
     }
 
-    record Mark(String dim, BlockPos pos, String unit) {}
-    private record NodeEntry(long power, String unit) {}
-
-    private static final class ControllerEntry {
-        boolean formed;
-        String unit = "Normal";
-        long available;
-        long allocated;
-        long allocatedTick = -1L;
+    public static boolean request(MachineBehaviorContext ctx, BlockPos controller, String unit, long amount) {
+        return session(ctx.level()).ledger.request(ctx.pos(), controller, unit, amount);
     }
+
+    /** Structure consumers activate matching local parts before requesting a remote remainder. */
+    public static boolean reserve(MachineBehaviorContext ctx, String unit, long amount) {
+        if (amount <= 0 || !ctx.structure().formed()) return false;
+        var matching = parts(ctx).stream().filter(p -> p.unit().equals(unit)).toList();
+        var supply = ComputeLedger.Source.build(unit, 0, amount, unit, amount, false, matching);
+        return start(ctx, supply);
+    }
+
+    static boolean start(MachineBehaviorContext ctx, ComputeLedger.Source supply) {
+        return session(ctx.level()).ledger.start(ctx.pos(), supply);
+    }
+
+    public static void release(MachineBehaviorContext ctx) {
+        if (ctx.level() == null || ctx.level().isClientSide) return;
+        var world = session(ctx.level());
+        world.ledger.release(ctx.pos());
+        if (world.previous != null) world.previous.release(ctx.pos());
+    }
+
+    static boolean active(MachineBehaviorContext ctx) {
+        if (ctx.level() == null || ctx.level().isClientSide) return false;
+        var world = session(ctx.level());
+        return world.ledger.active(ctx.pos()) || world.previous != null && world.previous.active(ctx.pos());
+    }
+
+    private static ComputeLedger.Source source(Level level, BlockPos pos) {
+        if (level == null || pos == null || !level.hasChunkAt(pos)
+                || !(level.getBlockEntity(pos) instanceof MachineEntity machine)
+                || !machine.structure().formed() || machine.isRemoved()) return null;
+        return machine.behavior() instanceof ComputeArray array ? array.source(machine) : null;
+    }
+
+    static List<ComputeLedger.Part> parts(MachineBehaviorContext ctx) {
+        var parts = new ArrayList<ComputeLedger.Part>();
+        if (!ctx.structure().formed()) return parts;
+        for (var cell : ctx.structure().cells()) {
+            if (!(cell.state().getBlock() instanceof MachineBlock) || !ctx.level().hasChunkAt(cell.pos())
+                    || !(ctx.level().getBlockEntity(cell.pos()) instanceof MachineEntity part)
+                    || part.isRemoved() || !(part.behavior() instanceof ComputeNode node)) continue;
+            parts.add(node.part(part));
+        }
+        return parts;
+    }
+
+    static boolean reachable(BlockPos from, BlockPos to) { return from.distSqr(to) <= REACH * REACH; }
 }

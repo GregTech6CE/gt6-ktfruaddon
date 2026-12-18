@@ -1,0 +1,61 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:573 #31011",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "SwS",
+    "PLP",
+    "XMX"
+  ],
+  "key": {
+    "L": [
+      {
+        "item": "gt6ce:lens_bluediamond"
+      },
+      {
+        "item": "gt6ce:lens_maxixe"
+      },
+      {
+        "item": "gt6ce:lens_sapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluesapphire"
+      },
+      {
+        "item": "gt6ce:lens_bluejasper"
+      },
+      {
+        "item": "gt6ce:lens_hawkseye"
+      },
+      {
+        "item": "gt6ce:lens_blueaventurine"
+      },
+      {
+        "item": "gt6ce:lens_bluetopaz"
+      },
+      {
+        "item": "gt6ce:lens_opal"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:stick_stainlesssteel"
+    },
+    "X": {
+      "item": "gt6ce:wire_02_gold"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:light_module_uv_plus",
+    "count": 1
+  }
+}

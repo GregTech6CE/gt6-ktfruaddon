@@ -1,0 +1,90 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:387 #27502",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "SwE",
+    "BCB"
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "gt6ktfruaddon:computer_gt1000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt1090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_advanced_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_elite_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_moderate_computer"
+      }
+    ],
+    "C": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "E": {
+      "item": "gt6ce:compact_signal_emitter_ev"
+    },
+    "L": [
+      {
+        "item": "gt6ce:lens_reddiamond"
+      },
+      {
+        "item": "gt6ce:lens_bixbite"
+      },
+      {
+        "item": "gt6ce:lens_ruby"
+      },
+      {
+        "item": "gt6ce:lens_balasruby"
+      },
+      {
+        "item": "gt6ce:lens_almandine"
+      },
+      {
+        "item": "gt6ce:lens_spessartine"
+      },
+      {
+        "item": "gt6ce:lens_redjasper"
+      },
+      {
+        "item": "gt6ce:lens_dragoneye"
+      },
+      {
+        "item": "gt6ce:lens_redaventurine"
+      },
+      {
+        "item": "gt6ce:lens_onyxred"
+      },
+      {
+        "item": "gt6ce:lens_zircon"
+      },
+      {
+        "item": "gt6ce:lens_redstone"
+      },
+      {
+        "item": "gt6ce:lens_realgar"
+      }
+    ],
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_ev"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:wafer_tester_hv",
+    "count": 1
+  }
+}

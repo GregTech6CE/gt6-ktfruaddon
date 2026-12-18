@@ -1,10 +1,55 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:371 #27040",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "wPO",
+    "C S",
+    "WMW"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:emerald" }
+    "C": {
+      "item": "gt6ktfruaddon:co60_flaw_detection_core"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_steelgalvanized"
+    },
+    "O": [
+      {
+        "item": "gt6ktfruaddon:computer_tf3386"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3386_s"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3586"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3586_s"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_good_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_novice_computer"
+      }
+    ],
+    "P": {
+      "item": "gt6ce:plate_steelgalvanized"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_mv"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_copper"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:flaw_detector_lv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:flaw_detector_lv",
+    "count": 1
+  }
 }

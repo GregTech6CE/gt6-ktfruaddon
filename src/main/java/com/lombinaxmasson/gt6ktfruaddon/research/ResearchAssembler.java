@@ -6,7 +6,6 @@ import gregtech.api.addon.platform.AddonRecipes;
 import gregtech.api.addon.platform.AddonTools;
 import gregtech.api.addon.platform.MachineBehaviorContext;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.DimPos;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.EnergyBridge;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.PosCodec;
 import com.lombinaxmasson.gt6ktfruaddon.core.behavior.RecipeRunner;
@@ -24,8 +23,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 /**
  * Research assembler (30042) and research reactor (30043).
  * Matches {@code MultiResearchRequiredBasicMachine}: checks the {@code IResearchDatabase}
- * two blocks behind the controller ({@code pos.relative(facing.getOpposite(), 2)}) or a bound
- * monitor, and only runs a recipe when its first item output is unlocked in that database.
+ * two blocks behind the controller ({@code pos.relative(facing.getOpposite(), 2)}) and only runs a recipe when its first item output is unlocked in that database.
  */
 public final class ResearchAssembler extends BehaviorBase {
     static final int ITEM_IN_COUNT = 9;
@@ -62,13 +60,8 @@ public final class ResearchAssembler extends BehaviorBase {
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
-        String dim = context.level().dimension().location().toString();
-        DimPos pending = ResearchNetwork.takePendingMonitor(player.getUUID(), dim);
-        if (pending != null) {
-            StateChanges.setString(context.state(), "monitor", PosCodec.format(pending.pos()));
-        }
         BlockPos db = databasePos(context);
-        boolean online = ResearchNetwork.isMonitorOnline(context.level(), db);
+        boolean online = ResearchNetwork.database(context.level(), db);
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.research_assembler.status",
                 context.structure().formed() ? 1 : 0,
                 PosCodec.format(db),
@@ -76,27 +69,19 @@ public final class ResearchAssembler extends BehaviorBase {
         return true;
     }
 
-
-
     private static boolean unlocked(MachineBehaviorContext context, AddonRecipes.Line line) {
         ItemStack[] outputs = line.itemOutputs();
         if (outputs == null || outputs.length == 0 || outputs[0] == null || outputs[0].isEmpty()) return true;
         var id = BuiltInRegistries.ITEM.getKey(outputs[0].getItem());
         if (id == null) return false;
         var db = databasePos(context);
-        boolean ok = ResearchNetwork.isUnlocked(context.level(), db, id.toString());
-        context.state().setString("status", ok ? "" : ResearchNetwork.isMonitorOnline(context.level(), db)
+        boolean ok = ResearchNetwork.grants(context.level(), db, id.toString());
+        context.state().setString("status", ok ? "" : ResearchNetwork.database(context.level(), db)
                 ? "research_locked" : "no_monitor");
         return ok;
     }
 
     private static BlockPos databasePos(MachineBehaviorContext context) {
-        BlockPos behindTwo = context.pos().relative(context.facing().getOpposite(), 2);
-        if (ResearchNetwork.isMonitorOnline(context.level(), behindTwo)) {
-            return behindTwo;
-        }
-        BlockPos saved = PosCodec.parse(context.state().getString("monitor"));
-        return saved != null ? saved : behindTwo;
+        return context.pos().relative(context.facing().getOpposite(), 2);
     }
-
 }

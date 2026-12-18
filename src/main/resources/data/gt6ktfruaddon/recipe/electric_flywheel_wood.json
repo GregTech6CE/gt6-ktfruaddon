@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:270 #15020",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WLW",
+    "WCW",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_basic"
+    },
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ktfruaddon:flywheel_wood"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_copper"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:electric_flywheel_wood",
+    "count": 1
+  }
+}

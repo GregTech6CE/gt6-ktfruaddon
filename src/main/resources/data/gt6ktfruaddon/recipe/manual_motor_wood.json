@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:176 #10021",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SMS",
+    "GhC"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:gear_gt_small_woodtreated"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_woodtreated"
+    },
+    "M": {
+      "item": "gt6ce:planks_treated"
+    },
+    "P": {
+      "tag": "gt6ce:leathers"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_woodtreated"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:manual_motor_wood",
+    "count": 1
+  }
+}

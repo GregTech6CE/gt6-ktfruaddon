@@ -1,72 +1,103 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
-import gregtech.api.material.GregTechMaterials;
-import gregtech.api.material.property.MaterialProperties;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
+import gregtech.api.addon.platform.AddonItems;
 import gregtech.api.addon.platform.AddonTools;
 import gregtech.api.addon.platform.MachineBehaviorContext;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
-
+import gregtech.api.addon.recipe.CrucibleContent;
+import gregtech.api.addon.recipe.CrucibleMold;
+import gregtech.api.energy.EnergyType;
+import gregtech.api.machine.BlockFace;
+import gregtech.api.machine.MachineFace;
+import gregtech.api.material.GTValues;
+import gregtech.api.material.GregTechMaterials;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
-/**
- * Electromagnetic crucible heat. A known iron charge can melt.
- * Arbitrary item contents stay unread.
- */
+/** ElectromagnetCrucible, source 30032. Material in the field and unprocessed items are separate. */
 public final class Crucible extends BehaviorBase {
-    /** {@code CrucibleSpec.KG_PER_ENERGY} in this GT6CE checkout. */
-    static final long KG_PER_ENERGY = 100;
-    static final long MASS = 3200;
-    static final long BASE = 100;
-    static final long AMBIENT = 293_000;
-    static final long MAX = 32_768_000;
-    static final long COOL = 200;
+    private final Map<String, CrucibleMaterial> materials = new HashMap<>();
+    private final CrucibleCharge charge = new CrucibleCharge(
+            name -> materials.computeIfAbsent(name, CrucibleMaterial::resolve));
+    private boolean pouring;
+
+    @Override
+    public boolean acceptsEnergy(MachineBehaviorContext context, EnergyType type, MachineFace face, long size, long amount) {
+        return type.equals(EnergyType.EU) && !context.panel().toggle(0)
+                && (context.state().getLong("temp") < CrucibleCharge.MAX || context.energy().mainStored() == 0);
+    }
+
+    @Override
+    public boolean canInsert(MachineBehaviorContext context, int slot, ItemStack stack) {
+        return slot == 0 && stack != null && !stack.isEmpty();
+    }
 
     @Override
     public void tick(MachineBehaviorContext context) {
         var state = context.state();
-        long temp = state.getLong("temp");
-        long old = state.getBoolean("seen") ? state.getLong("old") : temp;
+        charge.read(state);
         long energy = context.energy().mainStored();
-        boolean stopped = context.panel().toggle(0);
-        if (!stopped && context.structure().formed() && energy > BASE && !state.getBoolean("iron") && !state.getBoolean("spent")) {
-            state.setBoolean("iron", true);
-        }
-        boolean iron = state.getBoolean("iron");
-        if (!stopped && energy < BASE && iron) {
-            state.setBoolean("iron", false);
-            state.setBoolean("molten", false);
-            state.setBoolean("spent", true);
-            temp = AMBIENT;
-        } else if (!stopped && energy > BASE && temp <= MAX) {
-            double added = (energy - BASE) / (1 + MASS * 1.66 / KG_PER_ENERGY);
-            temp += Math.round(added * 1000);
+        boolean enabled = context.structure().formed() && !context.panel().toggle(0);
+        if (charge.advance(energy, enabled)) {
+            context.level().playSound(null, context.pos(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1F, 1F);
         }
         if (energy > 0) context.energy().consumeMain(energy);
-        int melting = melting();
-        if (iron && melting < temp / 1000 && melting > old / 1000) state.setBoolean("molten", true);
-        if (iron && melting > temp / 1000 && melting < old / 1000) state.setBoolean("molten", false);
-        state.setLong("old", temp);
-        state.setBoolean("seen", true);
-        temp = Math.max(AMBIENT, temp - COOL);
-        state.setLong("temp", temp);
-        context.panel().working(iron && state.getBoolean("molten"));
+        if (enabled) {
+            var stack = context.inventory().snapshot(0);
+            if (!stack.isEmpty() && charge.feed(AddonItems.composition(stack))) {
+                stack.shrink(1);
+                context.inventory().set(0, stack);
+            }
+        }
+        charge.write(state);
+        context.panel().working(enabled && energy > 0);
+        if (enabled) CrucibleScreen.automatic(context, this);
+        context.panel().setProgress(charge.total() / (float) CrucibleCharge.CAPACITY);
+    }
+
+    @Override
+    public CrucibleContent crucibleContent(MachineBehaviorContext context) {
+        if (!context.structure().formed()) return CrucibleContent.EMPTY;
+        charge.read(context.state());
+        return charge.molten();
+    }
+
+    @Override
+    public boolean fillMoldAtSide(MachineBehaviorContext context, CrucibleMold mold, Direction crucibleSide,
+                                  Direction moldSide) {
+        if (pouring || mold == null || moldSide == null || !context.structure().formed()) return false;
+        pouring = true;
+        try {
+            charge.read(context.state());
+            if (!charge.pour(mold, BlockFace.of(moldSide.ordinal()))) return false;
+            charge.write(context.state());
+            return true;
+        } finally {
+            pouring = false;
+        }
     }
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
-        player.displayClientMessage(Component.translatable("gt6ktfruaddon.crucible.temperature",
-                context.state().getLong("temp") / 1000.0,
-                Component.translatable(context.state().getBoolean("molten")
-                        ? "gt6ktfruaddon.crucible.molten" : "gt6ktfruaddon.crucible.solid")), false);
+        charge.read(context.state());
+        var liquid = charge.molten();
+        var message = Component.translatable("gt6ktfruaddon.crucible.temperature",
+                charge.temperature() / 1000.0, Component.translatable(liquid.present()
+                        ? "gt6ktfruaddon.crucible.molten" : "gt6ktfruaddon.crucible.solid"));
+        message.append(" " + charge.total() / (double) GTValues.U + " / 320 U");
+        if (liquid.present()) GregTechMaterials.find(liquid.material()).ifPresent(material ->
+                message.append(" ").append(Component.translatableWithFallback(
+                        material.info().translationKey(), material.info().displayName())));
+        player.displayClientMessage(message, false);
         return true;
-    }
-
-    private static int melting() {
-        return GregTechMaterials.find("Iron")
-                .flatMap(iron -> iron.property(MaterialProperties.MELTING_POINT))
-                .orElse(Integer.MAX_VALUE);
     }
 }

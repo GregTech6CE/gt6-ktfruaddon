@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:304 #21012",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wCh",
+    "wMw",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_2_plus"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_steel"
+    },
+    "P": {
+      "item": "gt6ce:plate_steel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:void_hopper_steel",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:628 #31058",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "SCS",
+    "WPW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_elite"
+    },
+    "P": {
+      "item": "gt6ce:plate_chromium"
+    },
+    "S": {
+      "item": "gt6ce:stick_chromium"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_graphene"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_neural_scaffold",
+    "count": 1
+  }
+}

@@ -1,10 +1,38 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:349 #27000",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "PMP",
+    "XRX",
+    "hSw"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:coal" }
+    "M": {
+      "item": "gt6ce:casing_machine_steelgalvanized"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "R": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:compact_electric_motor_lv"
+    },
+    "X": {
+      "item": "gt6ce:wire_02_constantan"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:heat_mixer_lv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:heat_mixer_lv",
+    "count": 1
+  }
 }

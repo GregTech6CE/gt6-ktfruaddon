@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:501 #30046",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPc",
+    "PMP",
+    " PC"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_2_plus"
+    },
+    "M": {
+      "item": "gt6ce:steel_wall"
+    },
+    "P": {
+      "item": "gt6ce:plate_quintuple_steel"
+    },
+    "c": {
+      "tag": "forge:tools/crowbar"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:expanded_motor_steel",
+    "count": 1
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:611 #31041",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "wMh",
+    "WPW"
+  ],
+  "key": {
+    "C": [
+      {
+        "item": "gt6ktfruaddon:computer_gt1000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt1090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_advanced_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_elite_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_moderate_computer"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_double_chromium"
+    },
+    "P": {
+      "item": "gt6ce:plate_quadruple_chromium"
+    },
+    "W": {
+      "item": "gt6ce:cable_12_platinum"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:battery_cabin",
+    "count": 1
+  }
+}

@@ -520,6 +520,44 @@ def owns(stem: str) -> bool:
         del MISSING[before:]
 
 
+def mirror_assets() -> None:
+    # 31001 has a standalone pedestal. 30057 has a different multiblock base.
+    source = paths.UPSTREAM / "src/main/resources/assets/ktfruaddon"
+    for path in ("models/sunboiler/mirror.obj", "models/sunboiler/mirror_large.obj",
+                 "textures/specialRend/sunboiler/mirror.png"):
+        dest = ASSETS / path.replace("specialRend/", "")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / path, dest)
+
+    # Inventory models use the block atlas, while the renderer reads the standalone texture.
+    atlas = ASSETS / "textures/block/sunboiler/mirror.png"
+    atlas.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ASSETS / "textures/sunboiler/mirror.png", atlas)
+
+    def box(start, end, texture):
+        face = {"texture": "#" + texture}
+        if texture == "pane":
+            # Top face UVs in mirror.obj, with the vertical axis inverted.
+            face["uv"] = [0.032, 0.124, 6.032, 3.719]
+        return {"from": start, "to": end, "faces": {f: face for f in FACES}}
+
+    name = "sun_heater_mirror"
+    base = {"parent": "minecraft:block/block",
+            "textures": {"particle": "minecraft:block/iron_block", "metal": "minecraft:block/iron_block",
+                         "joint": "minecraft:block/polished_deepslate", "pane": "gt6ktfruaddon:block/sunboiler/mirror"},
+            "elements": [box([0, 0, 0], [16, 3.25, 16], "joint"), box([3.2, 3.25, 3.2], [12.8, 12, 12.8], "metal"),
+                         box([5, 12, 6], [11, 16, 10], "joint")]}
+    for suffix in ("", "_active", "_running"):
+        write_json(MODELS / f"{name}{suffix}.json", base)
+    write_json(BLOCKSTATES / f"{name}.json", blockstate(name))
+    # The inventory does not render block entities. Include the reflecting plate there.
+    base["elements"].extend([box([-8, 18, -4], [24, 19, 20], "metal"),
+                             box([-7.5, 19, -3.5], [23.5, 20, 19.5], "pane"),
+                             box([6, 16, 7], [10, 18, 9], "joint")])
+    base["display"] = {"gui": {"rotation": [30, 225, 0], "scale": [0.37, 0.37, 0.37]}}
+    write_json(ITEMS / f"{name}.json", base)
+
+
 def main() -> None:
     placeholder_file = MODELS / "sun_heater_placeholder.json"
     if placeholder_file.is_file():
@@ -530,6 +568,9 @@ def main() -> None:
     targets = set(BLOCKSTATES.glob("*.json")) | {BLOCKSTATES / f"{name}.json" for name in MACHINES}
     for state in sorted(targets):
         stem = state.stem
+        if stem == "sun_heater_mirror":
+            mapped.append(stem)
+            continue
         before = len(MISSING)
         states = spec_for(stem)
         if states is None:
@@ -546,6 +587,7 @@ def main() -> None:
         retarget_item(stem, f"gt6ktfruaddon:block/machine/basic/{stem}")
         mapped.append(stem)
     copy_gui()
+    mirror_assets()
     lines = [f"mapped {len(mapped)}", *("  " + stem for stem in mapped), f"left {len(skipped)}", *("  " + stem for stem in skipped)]
     lines.append(f"textures {len(COPIED)}")
     REPORT.parent.mkdir(parents=True, exist_ok=True)

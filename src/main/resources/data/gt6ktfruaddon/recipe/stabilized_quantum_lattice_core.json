@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:641 #31070",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "IQI",
+    "QCQ",
+    "IQI"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_ultimate"
+    },
+    "I": {
+      "item": "gt6ktfruaddon:plate_intellite"
+    },
+    "Q": {
+      "item": "gt6ce:plate_naquadria"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:stabilized_quantum_lattice_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:638 #31068",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "EIE",
+    "QCQ",
+    "EIE"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_master"
+    },
+    "E": {
+      "item": "gt6ce:compact_signal_emitter_iv"
+    },
+    "I": {
+      "item": "gt6ktfruaddon:plate_intellite"
+    },
+    "Q": {
+      "item": "gt6ce:plate_naquadria"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:quantum_readout_bus",
+    "count": 1
+  }
+}

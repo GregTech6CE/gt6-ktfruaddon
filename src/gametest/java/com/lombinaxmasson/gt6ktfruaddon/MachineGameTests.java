@@ -78,6 +78,28 @@ public final class MachineGameTests {
     }
 
     @GameTest(template = ROOM)
+    public static void mirrorRetargetsWithoutLoadingAnEmptySave(GameTestHelper test) {
+        var mirror = place(test, CENTER, "sun_heater_mirror");
+        var copy = place(test, CENTER.east(), "sun_heater_mirror");
+        var lookup = test.getLevel().registryAccess();
+        long first = CENTER.above(4).asLong();
+        long second = CENTER.west(2).asLong();
+        mirror.state().setBoolean("linked", true);
+        mirror.state().setLong("target", first);
+        copy.handleUpdateTag(mirror.getUpdateTag(lookup), lookup);
+        test.assertTrue(copy.state().getBoolean("linked") && copy.state().getLong("target") == first, "chunk sync");
+        copy.state().setInt("private", 123);
+        mirror.state().setLong("target", second);
+        copy.onDataPacket(null, mirror.getUpdatePacket(), lookup);
+        test.assertTrue(copy.state().getLong("target") == second, "retarget packet");
+        test.assertTrue(copy.state().getInt("private") == 123, "visual update discarded other state");
+        mirror.state().setBoolean("linked", false);
+        copy.onDataPacket(null, mirror.getUpdatePacket(), lookup);
+        test.assertFalse(copy.state().getBoolean("linked"), "mirror remained linked");
+        test.succeed();
+    }
+
+    @GameTest(template = ROOM)
     public static void readsPreviousMachineDataAndEnforcesSlotRoles(GameTestHelper test) {
         var level = test.getLevel();
         var machine = place(test, CENTER, GasMachines.BRONZE_COMPRESSOR);
@@ -381,29 +403,22 @@ public final class MachineGameTests {
         test.succeed();
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 90)
-    public static void monitorKeepsQuantumResearch(GameTestHelper test) {
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void monitorPersistsTasksAndRejectsCounterShortcut(GameTestHelper test) {
         var machine = place(test, CENTER, "research_monitor");
-        var player = test.makeMockPlayer(GameType.SURVIVAL);
-        var monitor = Features.get().createBehavior("research_monitor");
-        for (var stack : List.of(AddonItems.stack("nugget", "intellite", 28), AddonItems.stack("dustTiny", "Naquadria", 4))) {
-            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-            test.assertTrue(monitor.onUse(machine, player, InteractionHand.MAIN_HAND), "unrecognized material " + stack);
-            test.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() || player.isCreative(),
-                    "unconsumed material " + stack);
-        }
-        machine.state().setLong("analysis", 64);
-        test.runAfterDelay(25, () -> {
-            String tree = machine.state().getString("tree");
-            test.assertTrue(tree.contains("quantum_state_analysis_station") && tree.contains("quantum_compute_t1"), tree);
-            test.assertTrue(!tree.contains("subquantum_interferometer"), "premature unlock");
-            com.lombinaxmasson.gt6ktfruaddon.research.ResearchNetwork.addAnalysis(test.getLevel(), machine.pos(), 128);
-        });
-        test.runAfterDelay(50, () -> {
+        var panel = (com.lombinaxmasson.gt6ktfruaddon.core.machine.InteractivePanel) machine.behavior();
+        machine.state().setLong("analysis", 192);
+        test.assertTrue(!panel.press(machine, 73), "missing project prerequisites");
+        test.assertTrue(panel.press(machine, 1), "root did not unlock electronics");
+        var table = place(test, CENTER.east(), "research_table_item");
+        table.inventory().set(0, AddonItems.stack("wireFine", "Copper", 2));
+        test.runAfterDelay(26, () -> {
             reload(test, machine.pos());
             var restored = (MachineEntity) test.getLevel().getBlockEntity(machine.pos());
-            test.assertTrue(restored.state().getString("tree").contains("subquantum_interferometer"), "lost unlock");
-            test.assertValueEqual(restored.state().getLong("analysis"), 192L, "analysis count");
+            test.assertValueEqual(restored.state().getLong("task.1.0"), 2L, "submitted copper");
+            test.assertValueEqual(restored.state().getInt("current_project"), 1, "selected project");
+            test.assertTrue(!restored.state().getBoolean("completed.73"), "counter bypass");
+            test.assertTrue(!restored.state().getString("tree").contains("subquantum_interferometer"), "legacy bypass");
             test.succeed();
         });
     }

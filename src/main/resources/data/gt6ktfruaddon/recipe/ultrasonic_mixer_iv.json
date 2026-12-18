@@ -1,0 +1,43 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:412 #27544",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPS",
+    "PMP",
+    "CUC"
+  ],
+  "key": {
+    "C": [
+      {
+        "item": "gt6ktfruaddon:computer_gt3699_v2"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680_v3"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_master_computer"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_titanium"
+    },
+    "P": {
+      "item": "gt6ce:plate_teflon"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_ev"
+    },
+    "U": {
+      "item": "gt6ktfruaddon:ultrasonic_generator"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:ultrasonic_mixer_iv",
+    "count": 1
+  }
+}

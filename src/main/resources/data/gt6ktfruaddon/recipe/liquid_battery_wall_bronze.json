@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:604 #31034",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPf",
+    "cCs",
+    "   "
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:crafting_hardened_clay"
+    },
+    "P": {
+      "item": "gt6ce:plate_bronze"
+    },
+    "c": {
+      "tag": "forge:tools/crowbar"
+    },
+    "f": {
+      "tag": "forge:tools/file"
+    },
+    "s": {
+      "tag": "forge:tools/saw"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:liquid_battery_wall_bronze",
+    "count": 1
+  }
+}

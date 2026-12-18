@@ -30,6 +30,7 @@ import com.lombinaxmasson.gt6ktfruaddon.recipe.RecipeMaps;
  */
 public final class HeatMachines implements Feature {
     static final String SUN_HEATER = "sun_heater";
+    static final String SMALL_MIRROR = "sun_heater_mirror";
     static final String SUN_MIRROR = "sun_heater_mirror_large";
     static final String TIDAL = "tidal_wave_generator";
     static final String OIL_MINER = "oil_miner";
@@ -39,7 +40,8 @@ public final class HeatMachines implements Feature {
 
     private static final Map<String, Supplier<MachineBehavior>> BEHAVIORS = new Behaviors()
             .add(SUN_HEATER, SunHeater::new)
-            .add(SUN_MIRROR, SunMirror::new)
+            .add(SMALL_MIRROR, () -> new SunMirror(true))
+            .add(SUN_MIRROR, () -> new SunMirror(false))
             .add(TIDAL, TidalGenerator::new)
             .add(OIL_MINER, OilMiner::new)
             .add(MANTLE, MantleHeater::new)
@@ -57,7 +59,8 @@ public final class HeatMachines implements Feature {
     public List<AddonMachine> machines() {
         List<AddonMachine> machines = new ArrayList<>();
         machines.add(sunHeater());
-        machines.add(sunMirror());
+        machines.add(sunMirror(SMALL_MIRROR, "Aluminium"));
+        machines.add(sunMirror(SUN_MIRROR, "StainlessSteel"));
         machines.add(tidal());
         machines.add(oilMiner());
         machines.add(mantle());
@@ -96,24 +99,28 @@ public final class HeatMachines implements Feature {
         return BEHAVIORS;
     }
 
-    /**
-     * One absorb layer. The front is the open face; the block under the controller is a wall.
-     * Nominal 640 HU accepts 320 to 1280.
-     */
     private static MachineSpec sunHeater() {
-        return MachineSpec.builder(MachineCasing.builder(SUN_HEATER, "StainlessSteel")
+        return heater(MachineSpec.builder(MachineCasing.builder(SUN_HEATER, "StainlessSteel")
                         .machineType(SUN_HEATER).tier(3).build())
-                .energy(EnergyInput.builder(EnergyType.HU, 640).faces(MachineFace.FRONT)
-                        .capacity(SunHeater.capacity()).build())
+                .energy(EnergyInput.builder(EnergyType.HU, 640).anyPacket().faces(MachineFace.BOTTOM)
+                        .capacity(SunHeater.capacity(1)).build()), SunHeater.PER_LAYER * 16);
+    }
+
+    private static MachineSpec heater(MachineSpec.Builder builder, long maximum) {
+        return builder.energyOutput(EnergyOutput.builder(EnergyType.HU, maximum, 1).faces(MachineFace.TOP).build())
+                .fluid(80000, 26, 8, MachineSpec.SlotRole.INPUT)
+                .fluid(80000, 48, 8, MachineSpec.SlotRole.OUTPUT)
+                .recipeMaps(RecipeMaps.FLUID_HEATING)
+                .toggle("gt6ktfruaddon.heater.hot_liquid", GuiGrid.TOGGLE_X, 8, false)
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }
 
-    /** No energy in the source. The bottom is the only open face. */
-    private static MachineSpec sunMirror() {
-        return MachineSpec.builder(MachineCasing.builder(SUN_MIRROR, "StainlessSteel")
-                        .machineType(SUN_MIRROR).tier(3).build())
-                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
+    /** The mirror generates sunlight directly at the linked tower. */
+    private static MachineSpec sunMirror(String id, String material) {
+        return MachineSpec.builder(MachineCasing.builder(id, material)
+                        .machineType(id).tier(3).build())
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces().capacity(1).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .build();
     }
@@ -145,19 +152,12 @@ public final class HeatMachines implements Feature {
                 .build();
     }
 
-    /**
-     * EU has no nominal in the source. 1024 accepts 512 to 2048, inside 64 to 16384.
-     * The bottom is a wall, so that face only satisfies the required input.
-     * RU on the open front is the drill progress.
-     */
     private static MachineSpec mantle() {
-        return MachineSpec.builder(MachineCasing.builder(MANTLE, "Tungsten")
+        return heater(MachineSpec.builder(MachineCasing.builder(MANTLE, "Tungsten")
                         .machineType(MANTLE).tier(5).build())
-                .energy(EnergyInput.builder(EnergyType.EU, 1024).faces(MachineFace.BOTTOM).capacity(16384).build())
+                .energy(EnergyInput.builder(EnergyType.HU, 1).faces().capacity(MantleHeater.HEAT_CAPACITY).build())
                 .auxiliaryEnergy(EnergyInput.builder(EnergyType.RU, 1).anyPacket()
-                        .faces(MachineFace.FRONT).capacity(1_000_000_000L).build())
-                .gui(Ktfru.PLACEHOLDER_GUI)
-                .build();
+                        .faces(MachineFace.all()).capacity(1_000_000_000L).build()), MantleHeater.MAX_RATE);
     }
 
     /**

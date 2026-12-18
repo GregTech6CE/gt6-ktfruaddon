@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 Circuits.java:61",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " PC",
+    "FPC",
+    " xW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:foil_copper"
+    },
+    "F": {
+      "item": "gt6ce:foil_rubber"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_copper"
+    },
+    "x": {
+      "tag": "forge:tools/wire_cutter"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:capacitor_t1",
+    "count": 4
+  }
+}

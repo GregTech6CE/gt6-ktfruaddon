@@ -17,15 +17,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Quantum state analyzer (30081). Turns quantum observation data into analysis progress on the
- * bound research monitor, at 65,536 Normal compute per tick and one sample every 20 ticks.
- * The source reads the compute part inside its structure; this addon binds a compute controller
- * and allocates from it, the same way the AI centers do.
- */
+/** Only the active project can request analysis. Compute comes from the installed structure nodes. */
 public final class QuantumStateAnalysisStation extends BehaviorBase {
     public static final long COMPUTE_PER_TICK = 65_536L;
-    public static final int SAMPLES_REQUIRED = 64 + 128;
     public static final int CYCLE_TICKS = 20;
 
     static final String UNFORMED = "unformed";
@@ -37,7 +31,6 @@ public final class QuantumStateAnalysisStation extends BehaviorBase {
 
     private final boolean subquantum;
     private final long compute;
-    private final int limit;
     private final ResourceLocation sample;
 
     public QuantumStateAnalysisStation() { this(false); }
@@ -45,14 +38,8 @@ public final class QuantumStateAnalysisStation extends BehaviorBase {
     public QuantumStateAnalysisStation(boolean subquantum) {
         this.subquantum = subquantum;
         compute = subquantum ? 262144 : COMPUTE_PER_TICK;
-        limit = subquantum ? 512 + 256 : SAMPLES_REQUIRED;
         sample = ResourceLocation.fromNamespaceAndPath(Ktfru.MODID,
                 subquantum ? "subquantum_interference_data" : "quantum_observation_data");
-    }
-
-    private long progress(MachineBehaviorContext context, BlockPos monitor) {
-        return subquantum ? ResearchNetwork.interference(context.level(), monitor)
-                : ResearchNetwork.analysis(context.level(), monitor);
     }
 
     @Override
@@ -68,22 +55,22 @@ public final class QuantumStateAnalysisStation extends BehaviorBase {
             context.panel().working(false);
             return;
         }
-        long analysis = progress(context, monitor);
-        context.panel().setProgress((float) analysis / limit);
-        if (analysis >= limit) {
+        var job = QuantumResearch.task(ResearchNetwork.monitor(context.level(), monitor), subquantum);
+        if (job == null) {
+            ComputeNetwork.release(context);
+            context.panel().setProgress(0);
+            context.state().setInt("analysis_ticks", 0);
             status(context, COMPLETE);
             context.panel().working(false);
             return;
         }
+        context.panel().setProgress((float) job.progress() / job.task().required());
         if (!hasSample(context)) {
             status(context, NO_SAMPLE);
             context.panel().working(false);
             return;
         }
-        BlockPos controller = PosCodec.parse(context.state().getString("controller"));
-        if (controller == null
-                || !ComputeNetwork.isControllerOnline(context.level(), controller)
-                || !ComputeNetwork.allocate(context.level(), controller, "Normal", compute)) {
+        if (!ComputeNetwork.reserve(context, "Normal", compute)) {
             status(context, NO_COMPUTE);
             context.panel().working(false);
             return;
@@ -93,11 +80,10 @@ public final class QuantumStateAnalysisStation extends BehaviorBase {
         int ticks = context.state().getInt("analysis_ticks") + 1;
         context.state().setInt("analysis_ticks", ticks % CYCLE_TICKS);
         if (ticks < CYCLE_TICKS) return;
-        int batch = Math.min((int) (limit - analysis), subquantum ? 4 : 1);
+        int batch = Math.min((int) job.remaining(), subquantum ? 4 : 1);
         batch = Math.min(batch, context.inventory().snapshot(0).getCount());
         int count = context.inventory().extract(0, batch, false).getCount();
-        if (subquantum) ResearchNetwork.addInterference(context.level(), monitor, count);
-        else ResearchNetwork.addAnalysis(context.level(), monitor, count);
+        job.accept(count);
     }
 
     @Override
@@ -113,15 +99,13 @@ public final class QuantumStateAnalysisStation extends BehaviorBase {
         if (pendingMonitor != null) {
             StateChanges.setString(context.state(), "monitor", PosCodec.format(pendingMonitor.pos()));
         }
-        DimPos pendingController = ComputeNetwork.takePendingController(player.getUUID(), dim);
-        if (pendingController != null) {
-            StateChanges.setString(context.state(), "controller", PosCodec.format(pendingController.pos()));
-        }
         BlockPos monitor = resolveMonitor(context);
         String label = monitor == null ? "none" : PosCodec.format(monitor);
         String current = context.state().getString("status");
         if (current.isEmpty()) current = UNFORMED;
-        long analysis = monitor == null ? 0L : progress(context, monitor);
+        var job = QuantumResearch.task(ResearchNetwork.monitor(context.level(), monitor), subquantum);
+        long analysis = job == null ? 0 : job.progress();
+        long limit = job == null ? 0 : job.task().required();
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.analysis.status",
                 context.structure().formed() ? 1 : 0,
                 label,

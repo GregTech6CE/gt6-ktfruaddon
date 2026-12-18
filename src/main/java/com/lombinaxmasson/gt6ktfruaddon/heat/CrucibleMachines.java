@@ -20,7 +20,7 @@ import com.lombinaxmasson.gt6ktfruaddon.core.feature.Behaviors;
 import com.lombinaxmasson.gt6ktfruaddon.core.feature.Feature;
 
 /**
- * Card 19. The crucible heats a known iron charge. Item composition stays unread.
+ * Electromagnetic crucible and its portable casting vessels.
  */
 public final class CrucibleMachines implements Feature {
     public static final Map<String, String> ARTISAN = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.of(
@@ -35,8 +35,10 @@ public final class CrucibleMachines implements Feature {
     public List<AddonMachine> machines() {
         List<AddonMachine> machines = new ArrayList<>();
         machines.add(MachineSpec.builder(MachineCasing.builder(CRUCIBLE, "Titanium").machineType(CRUCIBLE).build())
-                .energy(EnergyInput.builder(EnergyType.EU, 512).faces(MachineFace.BOTTOM).capacity(8192).build())
+                .energy(EnergyInput.builder(EnergyType.EU, CrucibleCharge.BASE).range(1, 1024)
+                        .faces(MachineFace.all()).capacity(8192).build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
+                .item(GuiGrid.INPUT_X, GuiGrid.TOP, MachineSpec.SlotRole.ANY)
                 .toggle("gt6ktfruaddon.crucible.stopped", GuiGrid.TOGGLE_X, 64, false)
                 .build());
         return List.copyOf(machines);

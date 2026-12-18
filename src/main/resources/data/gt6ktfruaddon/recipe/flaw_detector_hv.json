@@ -1,0 +1,55 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:373 #27042",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPO",
+    "C S",
+    "WMW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ktfruaddon:co60_flaw_detection_core"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "O": [
+      {
+        "item": "gt6ktfruaddon:computer_gt2000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt2090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_master_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_advanced_computer"
+      }
+    ],
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_ev"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_annealed_copper"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:flaw_detector_hv",
+    "count": 1
+  }
+}

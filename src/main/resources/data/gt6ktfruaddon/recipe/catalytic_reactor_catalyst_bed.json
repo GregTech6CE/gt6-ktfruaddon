@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:592 #31201",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "CMC",
+    "PCP"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_elite"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_titanium"
+    },
+    "P": {
+      "item": "gt6ce:plate_double_titanium"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:catalytic_reactor_catalyst_bed",
+    "count": 1
+  }
+}

@@ -32,23 +32,24 @@ public final class LaserFusion extends BehaviorBase {
     public static final int STATE_ERROR = 3;
 
     static final Slots SLOTS = new Slots(Slots.range(0, 2), List.of(2), Slots.range(0, 2), Slots.range(2, 2));
-    private final RecipeRunner runner = new RecipeRunner(SLOTS, List.of(RecipeMaps.LASER_FUSION));
+    private final RecipeRunner runner;
     private final long pulseCapacity;
     private final long peakEnergy;
     private final int cooldownTicks;
 
-    public LaserFusion(long pulseCapacity, long peakEnergy, int cooldownTicks) {
+    private LaserFusion(String map, long pulseCapacity, long peakEnergy, int cooldownTicks) {
+        runner = new RecipeRunner(SLOTS, List.of(map));
         this.pulseCapacity = pulseCapacity;
         this.peakEnergy = peakEnergy;
         this.cooldownTicks = cooldownTicks;
     }
 
     public static LaserFusion experimental() {
-        return new LaserFusion(2L * 8L * 1024L * 1024L, 14L * 2L * 1024L * 1024L, 20 * 12);
+        return new LaserFusion(RecipeMaps.LASER_FUSION_EXPERIMENTAL, 2L * 8L * 1024L * 1024L, 14L * 2L * 1024L * 1024L, 20 * 12);
     }
 
     public static LaserFusion industrial() {
-        return new LaserFusion(8L * 134_217_728L, 72L * 41_943_040L, 20 * 4);
+        return new LaserFusion(RecipeMaps.LASER_FUSION, 8L * 134_217_728L, 72L * 41_943_040L, 20 * 4);
     }
 
     @Override
@@ -128,8 +129,12 @@ public final class LaserFusion extends BehaviorBase {
         return true;
     }
 
+    AddonRecipes.Line target(MachineBehaviorContext context) {
+        return runner.find(context);
+    }
+
     private boolean tryFirePulse(MachineBehaviorContext context, long pulse) {
-        AddonRecipes.Line line = runner.find(context);
+        AddonRecipes.Line line = target(context);
         if (line == null) return false;
         long requiredPulse = line.special() > 0
                 ? line.special()

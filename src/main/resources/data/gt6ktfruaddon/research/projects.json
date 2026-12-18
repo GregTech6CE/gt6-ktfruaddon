@@ -1,0 +1,3412 @@
+{
+  "source": "src/main/java/cn/kuzuanpa/ktfruaddon/research/ResearchTrees.java",
+  "upstream": "37c60c5986164187a542ad2d4d09c3420e8434ff",
+  "projects": [
+    {
+      "id": 0,
+      "key": "rootItem",
+      "name": "科学",
+      "line": 44,
+      "prerequisites": [],
+      "tasks": [],
+      "unlocks": []
+    },
+    {
+      "id": 1,
+      "key": "circuitBasic",
+      "name": "芯片基础",
+      "line": 46,
+      "prerequisites": [
+        0
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"circuitIC\", 1,3)",
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"circuitIC\", 1,4)",
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"circuitIC\", 1,5)"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "projector",
+      "name": "投影",
+      "line": 54,
+      "prerequisites": [
+        0
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "minecraft:glass_pane",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.VULPES, \"item.holoProjector\", 1)"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "siliconBasic",
+      "name": "硅理论",
+      "line": 60,
+      "prerequisites": [
+        1
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateTiny/Silicon",
+          "required": 24,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 4,
+      "key": "crystallizer",
+      "name": "结晶器",
+      "line": 65,
+      "prerequisites": [
+        3
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Constantan",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gem/NetherQuartz",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"crystallizer\", 1)"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "circuitDesignT1",
+      "name": "基础电路设计",
+      "line": 72,
+      "prerequisites": [
+        4
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "?ST.make(MD.GC_ADV_ROCKETRY, \"circuitIC\", 2,3)",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateTiny/Silicon",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.MO, \"isolinear_circuit\",1)",
+        "gt6ce:circuit_part_basic"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "lightningProcess",
+      "name": "电弧处理",
+      "line": 81,
+      "prerequisites": [
+        5
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16384,
+          "minimum": 16
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 2,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:lightning_galvanized_steel",
+        "gt6ce:lightning_aluminium",
+        "gt6ce:lightning_stainless_steel",
+        "gt6ce:lightning_chromium"
+      ]
+    },
+    {
+      "id": 7,
+      "key": "pressureContainer",
+      "name": "高压容器",
+      "line": 91,
+      "prerequisites": [
+        5
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "RU",
+          "required": 4096,
+          "minimum": 16
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Steel",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Bronze",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/StainlessSteel",
+          "required": 2,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:autoclave_stainless_steel"
+      ]
+    },
+    {
+      "id": 8,
+      "key": "electromagneticInduction",
+      "name": "电磁感应",
+      "line": 100,
+      "prerequisites": [
+        5
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:electric_dynamo_lv",
+        "gt6ce:electric_dynamo_mv",
+        "gt6ce:electromagnet_lv",
+        "gt6ce:electromagnet_mv",
+        "gt6ce:electromagnet_hv",
+        "gt6ce:electromagnet_ev",
+        "gt6ce:electromagnet_iv"
+      ]
+    },
+    {
+      "id": 9,
+      "key": "batteryBasic",
+      "name": "电池原理",
+      "line": 112,
+      "prerequisites": [
+        5
+      ],
+      "tasks": [
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "stick/Lead",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "stick/Gold",
+          "required": 2,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:battery_lead_acid_ulv",
+        "gt6ce:battery_lead_acid_lv",
+        "gt6ce:battery_lead_acid_mv",
+        "gt6ce:battery_lead_acid_hv",
+        "gt6ce:battery_lead_acid_ev"
+      ]
+    },
+    {
+      "id": 10,
+      "key": "semiconductorCooling",
+      "name": "半导体制冷",
+      "line": 123,
+      "prerequisites": [
+        5
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 4096,
+          "minimum": 16
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/Silicon",
+          "required": 2,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:electric_cooler_lv",
+        "gt6ce:electric_cooler_mv",
+        "gt6ce:electric_cooler_hv",
+        "gt6ce:electric_cooler_ev",
+        "gt6ce:electric_cooler_iv"
+      ]
+    },
+    {
+      "id": 11,
+      "key": "laserBasic",
+      "name": "激光基础",
+      "line": 134,
+      "prerequisites": [
+        8
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16384,
+          "minimum": 32
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Tin",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "CarbonDioxide",
+          "required": 1000,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:laser_emitter_emptygas"
+      ]
+    },
+    {
+      "id": 12,
+      "key": "laserCompose",
+      "name": "精确激光控制",
+      "line": 142,
+      "prerequisites": [
+        11
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "LU",
+          "required": 4096,
+          "minimum": 16
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Tin",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:laserengraver_galvanized_steel",
+        "gt6ce:laserengraver_aluminium",
+        "gt6ce:laserengraver_stainless_steel",
+        "gt6ce:laserengraver_chromium",
+        "gt6ce:laserengraver_titanium",
+        "gt6ktfruaddon:circuit_assembler_lv",
+        "gt6ktfruaddon:circuit_assembler_mv",
+        "gt6ktfruaddon:circuit_assembler_hv",
+        "gt6ktfruaddon:circuit_assembler_ev",
+        "gt6ktfruaddon:circuit_assembler_iv"
+      ]
+    },
+    {
+      "id": 13,
+      "key": "bouleMaking",
+      "name": "单晶硅制造",
+      "line": 159,
+      "prerequisites": [
+        12
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "LU",
+          "required": 4096,
+          "minimum": 16
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "GenMolten_Silicon",
+          "required": 1440,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "dustDiv72/Silicon",
+          "required": 1,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:crystallisationcrucible_steel",
+        "gt6ce:crystallisationcrucible_invar",
+        "gt6ce:crystallisationcrucible_titanium",
+        "gt6ce:crystallisationcrucible_tungsten_carbide"
+      ]
+    },
+    {
+      "id": 14,
+      "key": "circuitDesignT2",
+      "name": "低级电路设计",
+      "line": 170,
+      "prerequisites": [
+        13
+      ],
+      "tasks": [
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateTiny/Silicon",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "minecraft:paper",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:good_circuit_part_core"
+      ]
+    },
+    {
+      "id": 15,
+      "key": "certusUsage",
+      "name": "赛特斯应用",
+      "line": 181,
+      "prerequisites": [
+        14
+      ],
+      "tasks": [
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 20480,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateGem/Fluix",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateGem/CertusQuartz",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "bolt/Gold",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.AE, \"item.ItemMultiMaterial\", 1, 22)",
+        "?ST.make(MD.AE, \"item.ItemMultiMaterial\", 1, 23)",
+        "?ST.make(MD.AE, \"item.ItemMultiMaterial\", 1, 24)"
+      ]
+    },
+    {
+      "id": 16,
+      "key": "certusIntelligence",
+      "name": "智能赛特斯",
+      "line": 195,
+      "prerequisites": [
+        15
+      ],
+      "tasks": [
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 163840,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plateGem/Fluix",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "nugget/intellite",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:intelligent_core"
+      ]
+    },
+    {
+      "id": 17,
+      "key": "highVoltageBasics",
+      "name": "高压发电",
+      "line": 205,
+      "prerequisites": [
+        14
+      ],
+      "tasks": [
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 1024,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Gold",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Rubber",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:electric_dynamo_hv",
+        "gt6ce:electric_dynamo_ev"
+      ]
+    },
+    {
+      "id": 18,
+      "key": "maskAlignTheory",
+      "name": "光刻理论",
+      "line": 216,
+      "prerequisites": [
+        17
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16384,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 2048,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "lens/Glass",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/Silicon",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Tin",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:mask_aligner_uv",
+        "gt6ktfruaddon:optical_microscope",
+        "gt6ktfruaddon:mask_aligner_uv_plus",
+        "gt6ktfruaddon:mask_aligner_duv",
+        "gt6ktfruaddon:mask_aligner_euv"
+      ]
+    },
+    {
+      "id": 19,
+      "key": "computerSystemTheory",
+      "name": "计算机系统",
+      "line": 232,
+      "prerequisites": [
+        18
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 4096,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "wireFine/Copper",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/Silicon",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "minecraft:paper",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:compute_cluster_simple",
+        "gt6ktfruaddon:computer_tf3386",
+        "gt6ktfruaddon:computer_tf3386_s",
+        "gt6ktfruaddon:computer_basic_circuits"
+      ]
+    },
+    {
+      "id": 20,
+      "key": "CNCLathe",
+      "name": "数控车床",
+      "line": 246,
+      "prerequisites": [
+        19
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "RU",
+          "required": 4096,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 1024,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "stick/Steel",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gearGt/Steel",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "stick/Copper",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:cnc_machine"
+      ]
+    },
+    {
+      "id": 21,
+      "key": "SpaceBasicTheory",
+      "name": "太空基础理论",
+      "line": 258,
+      "prerequisites": [
+        19
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 4096,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/Steel",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Aluminium",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "stick/Steel",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ItemList.ArmorAirSealant.get(1)",
+        "?ItemList.SpaceSuitCloth.get(1)"
+      ]
+    },
+    {
+      "id": 22,
+      "key": "rocketBasics",
+      "name": "火箭基础",
+      "line": 270,
+      "prerequisites": [
+        21
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 4096,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:engine_crank_shaft_manual1",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:engine_cylinder_manual1",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/StainlessSteel",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"rocketBuilder\",1)"
+      ]
+    },
+    {
+      "id": 23,
+      "key": "spaceTheory",
+      "name": "空间概论",
+      "line": 281,
+      "prerequisites": [
+        21
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "plate/StainlessSteel",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "foil/Aluminium",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"tile.guidanceComputer\",1)"
+      ]
+    },
+    {
+      "id": 24,
+      "key": "protectionUsage",
+      "name": "保护气应用",
+      "line": 291,
+      "prerequisites": [
+        19
+      ],
+      "tasks": [
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Argon",
+          "required": 8000,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "foil/Steel",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:laser_emitter_helium",
+        "gt6ce:laser_emitter_neon",
+        "gt6ce:laser_emitter_argon",
+        "gt6ce:laser_emitter_krypton",
+        "gt6ce:laser_emitter_xenon",
+        "gt6ce:laser_emitter_heliumneon",
+        "gt6ce:laser_emitter_carbonmonoxide"
+      ]
+    },
+    {
+      "id": 25,
+      "key": "computerT2",
+      "name": "入门计算机",
+      "line": 306,
+      "prerequisites": [
+        24
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16384,
+          "minimum": 32
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Silicon",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "wireFine/Gold",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Polycarbonate",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:computer_tf3586",
+        "gt6ktfruaddon:computer_tf3586_s",
+        "gt6ktfruaddon:computer_good_circuits"
+      ]
+    },
+    {
+      "id": 26,
+      "key": "aerodynamics",
+      "name": "叶片气动力学",
+      "line": 321,
+      "prerequisites": [
+        25
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "RU",
+          "required": 8192,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Titanium",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "rotor/Titanium",
+          "required": 2,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:large_steam_turbine_magnalium",
+        "gt6ktfruaddon:large_steam_turbine_trinitanium",
+        "gt6ktfruaddon:large_steam_turbine_graphene",
+        "gt6ktfruaddon:large_steam_turbine_vibramantium"
+      ]
+    },
+    {
+      "id": 27,
+      "key": "nuclearStructure",
+      "name": "原子结构",
+      "line": 335,
+      "prerequisites": [
+        25
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16384,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Uranium",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Lead",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "foil/Gold",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 28,
+      "key": "nuclearTheory",
+      "name": "原子核理论",
+      "line": 346,
+      "prerequisites": [
+        27
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 32768,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 16384,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Uranium235",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Uranium",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Thorium",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 29,
+      "key": "computerT3",
+      "name": "计算机T3",
+      "line": 357,
+      "prerequisites": [
+        28
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 32768,
+          "minimum": 32
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 32768,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Silicon",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "wireFine/Gold",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Polycarbonate",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:compute_cluster",
+        "gt6ktfruaddon:computer_gt1000",
+        "gt6ktfruaddon:computer_gt1090",
+        "gt6ktfruaddon:industry_control_computer",
+        "gt6ktfruaddon:wireless_compute_node_normal_t1",
+        "gt6ktfruaddon:wireless_compute_node_normal_t2",
+        "gt6ktfruaddon:wireless_compute_node_normal_t3",
+        "gt6ktfruaddon:wireless_compute_node_normal_t4"
+      ]
+    },
+    {
+      "id": 30,
+      "key": "fissionControl",
+      "name": "裂变控制理论",
+      "line": 377,
+      "prerequisites": [
+        29
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 65536,
+          "minimum": 32
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 32768,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 96,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "stick/Cadmium",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Lead",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Uranium235",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:reactor_core_2x2"
+      ]
+    },
+    {
+      "id": 31,
+      "key": "rayPhoto",
+      "name": "放射成像",
+      "line": 389,
+      "prerequisites": [
+        30
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 65536,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 32768,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 96,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Lead",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "dust/Cobalt",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "lens/Glass",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:co60_flaw_detection_core",
+        "gt6ktfruaddon:tm170_flaw_detection_core"
+      ]
+    },
+    {
+      "id": 32,
+      "key": "electronMicroscope",
+      "name": "电子显微技术",
+      "line": 402,
+      "prerequisites": [
+        31
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 131072,
+          "minimum": 16
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 65536,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "wireFine/Tungsten",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "lens/Glass",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Silicon",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:electron_microscope"
+      ]
+    },
+    {
+      "id": 33,
+      "key": "computerT4",
+      "name": "计算机T4",
+      "line": 415,
+      "prerequisites": [
+        32
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 131072,
+          "minimum": 32
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 65536,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:cpu_die_gt1000",
+          "required": 12,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Silicon",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Teflon",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:computer_gt2000",
+        "gt6ktfruaddon:computer_gt2090",
+        "gt6ktfruaddon:computer_gt3660",
+        "gt6ktfruaddon:computer_gt3680",
+        "gt6ktfruaddon:computer_gt3699"
+      ]
+    },
+    {
+      "id": 44,
+      "key": "computerCluster",
+      "name": "计算集群",
+      "line": 433,
+      "prerequisites": [
+        33
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 262144,
+          "minimum": 32
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 131072,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 96,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "gt6ktfruaddon:computer_gt3660",
+          "required": 2,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "plate/Polycarbonate",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskScope",
+          "subject": "wireFine/Gold",
+          "required": 64,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:wireless_compute_controller",
+        "gt6ktfruaddon:wireless_compute_controller_large",
+        "gt6ktfruaddon:wireless_compute_controller_huge"
+      ]
+    },
+    {
+      "id": 46,
+      "key": "researchWithModel",
+      "name": "数字建模研究",
+      "line": 448,
+      "prerequisites": [
+        44
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 524288,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 2097152,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 34,
+      "key": "catalyzerTheory",
+      "name": "催化剂原理",
+      "line": 457,
+      "prerequisites": [
+        46
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 524288,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 1048576,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Platinum",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Palladium",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Nickel",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:catalytic_reactor_ev"
+      ]
+    },
+    {
+      "id": 35,
+      "key": "advancedPlastic",
+      "name": "终极塑料",
+      "line": 469,
+      "prerequisites": [
+        34
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 1048576,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 2097152,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "foil/Teflon",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dust/Difluorobenzophenone",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dust/Hydroquinone",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "dust/PEEK",
+        "gt6ktfruaddon:catalytic_reactor_iv"
+      ]
+    },
+    {
+      "id": 70,
+      "key": "wirelessPowerInductive",
+      "name": "感应无线输电",
+      "line": 482,
+      "prerequisites": [
+        35
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 4194304,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8388608,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustAnalyticalPure/Copper",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustAnalyticalPure/Silver",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/PEEK",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "wireFine/Graphene",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:wireless_battery_inductive",
+        "gt6ktfruaddon:wireless_receiver_inductive"
+      ]
+    },
+    {
+      "id": 36,
+      "key": "computerT5",
+      "name": "计算机T5",
+      "line": 496,
+      "prerequisites": [
+        35
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 4194304,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8388608,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dust/Silicon",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:computer_gt3660_v2",
+        "gt6ktfruaddon:computer_gt3680_v2",
+        "gt6ktfruaddon:computer_gt3699_v2"
+      ]
+    },
+    {
+      "id": 37,
+      "key": "spaceStationTheory",
+      "name": "空间站理论",
+      "line": 510,
+      "prerequisites": [
+        23,
+        25
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 32768,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Titanium",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/StainlessSteel",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gearGt/Titanium",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "?ST.make(MD.GC_ADV_ROCKETRY, \"tile.stationAssembler\",1)"
+      ]
+    },
+    {
+      "id": 38,
+      "key": "lowGravityUsage",
+      "name": "微重力应用",
+      "line": 523,
+      "prerequisites": [
+        37
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 65536,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 96,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Titanium",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "foil/Aluminium",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:cosmic_radiation_chamber"
+      ]
+    },
+    {
+      "id": 39,
+      "key": "universeRadio",
+      "name": "宇宙辐射研究",
+      "line": 533,
+      "prerequisites": [
+        38
+      ],
+      "tasks": [
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 131072,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Lead",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Tungstensteel",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dust/Uranium",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:cosmic_radiation_background_data",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:cosmic_radiation_spectrum_data",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:high_energy_cosmic_particle_data",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 40,
+      "key": "computerT6",
+      "name": "计算机T6",
+      "line": 546,
+      "prerequisites": [
+        36,
+        39
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 2097152,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8388608,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Silicon",
+          "required": 48,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "wireFine/Gold",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Teflon",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:computer_gt3660_v3",
+        "gt6ktfruaddon:computer_gt3680_v3",
+        "gt6ktfruaddon:computer_gt3699_v3"
+      ]
+    },
+    {
+      "id": 45,
+      "key": "fusionTokamakExp",
+      "name": "实验托卡马克",
+      "line": 563,
+      "prerequisites": [
+        40
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "MU",
+          "required": 1048576,
+          "minimum": 128
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 262144,
+          "minimum": 64
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 16777216,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Deuterium",
+          "required": 16000,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Tritium",
+          "required": 4000,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Tungstensteel",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:fusion_tokamak_exp"
+      ]
+    },
+    {
+      "id": 47,
+      "key": "fusionTokamak",
+      "name": "商用托卡马克",
+      "line": 577,
+      "prerequisites": [
+        45
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "MU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 1048576,
+          "minimum": 128
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 67108864,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 384,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Deuterium",
+          "required": 64000,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Helium",
+          "required": 32000,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Trinitanium",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:tokamak_plasma_data",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:tokamak_neutron_data",
+          "required": 1,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:fusion_tokamak_t1"
+      ]
+    },
+    {
+      "id": 48,
+      "key": "fusionLaser",
+      "name": "实验激光聚变",
+      "line": 594,
+      "prerequisites": [
+        40
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 8388608,
+          "minimum": 1024
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "LU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 33554432,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 320,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "FluidConsumeTaskSimple",
+          "subject": "Deuterium",
+          "required": 32000,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ce:laser_emitter_carbondioxide",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:laser_fusion_experimental"
+      ]
+    },
+    {
+      "id": 69,
+      "key": "fusionLaserCommercial",
+      "name": "商用激光聚变",
+      "line": 606,
+      "prerequisites": [
+        48
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 8388608,
+          "minimum": 1024
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "LU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 67108864,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 320,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:laser_fusion_compression_data",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:laser_fusion_neutron_data",
+          "required": 1,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:laser_fusion_industrial"
+      ]
+    },
+    {
+      "id": 41,
+      "key": "naqudahTheory",
+      "name": "硅岩性质理论",
+      "line": 619,
+      "prerequisites": [
+        69
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "NU",
+          "required": 1048576,
+          "minimum": 128
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 134217728,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 384,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Naquadah",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/NaquadahEnriched",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Lead",
+          "required": 32,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 43,
+      "key": "computerT7",
+      "name": "计算机T7",
+      "line": 631,
+      "prerequisites": [
+        41,
+        47
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 67108864,
+          "minimum": 8192
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 536870912,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 384,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 320,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "plate/Silicon",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "wireFine/Graphene",
+          "required": 64,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "foil/Naquadah",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:computer_gt3660_v4",
+        "gt6ktfruaddon:computer_gt3680_v4",
+        "gt6ktfruaddon:computer_gt3699_v4",
+        "gt6ktfruaddon:computer_gt3680_v3_e",
+        "gt6ktfruaddon:computer_gt3699_v3_e",
+        "gt6ktfruaddon:computer_gt3680_v4_e",
+        "gt6ktfruaddon:computer_gt3699_v4_e"
+      ]
+    },
+    {
+      "id": 49,
+      "key": "AIResearch",
+      "name": "人工智能研究",
+      "line": 652,
+      "prerequisites": [
+        43
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 268435456,
+          "minimum": 8192
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 4294967296,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 8192,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:ai_flow_control",
+        "gt6ktfruaddon:ai_fill_planning",
+        "gt6ktfruaddon:ai_pattern_recognition"
+      ]
+    },
+    {
+      "id": 54,
+      "key": "todo001",
+      "name": "量子通信",
+      "line": 664,
+      "prerequisites": [
+        41
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 1048576,
+          "minimum": 128
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 8388608,
+          "minimum": 512
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 17179869184,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "nugget/intellite",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_communication_relay"
+      ]
+    },
+    {
+      "id": 42,
+      "key": "todo002",
+      "name": "镜银应用",
+      "line": 676,
+      "prerequisites": [
+        54
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 536870912,
+          "minimum": 8192
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 8589934592,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 384,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "ingot/MirrorGold",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "nugget/intellite",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Platinum",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Naquadria",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:mirror_gold_synthesis"
+      ]
+    },
+    {
+      "id": 71,
+      "key": "wirelessPowerQuantum",
+      "name": "量子无线输电",
+      "line": 690,
+      "prerequisites": [
+        42
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 268435456,
+          "minimum": 8192
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 17179869184,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "ingot/MirrorGold",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustAbsolutelyPure/intellite",
+          "required": 4,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustAbsolutelyPure/Naquadria",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:wireless_battery_quantum"
+      ]
+    },
+    {
+      "id": 51,
+      "key": "todo003",
+      "name": "镜银量子化",
+      "line": 702,
+      "prerequisites": [
+        42
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "EU",
+          "required": 1073741824,
+          "minimum": 32768
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 34359738368,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "nugget/intellite",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:mirror_gold_quantumization"
+      ]
+    },
+    {
+      "id": 52,
+      "key": "todo004",
+      "name": "量金应用",
+      "line": 714,
+      "prerequisites": [
+        51
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 68719476736,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 384,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "ingot/QuantumGold",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustTiny/Naquadria",
+          "required": 4,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_gold_chamber",
+        "gt6ktfruaddon:quantum_observation_tower",
+        "gt6ktfruaddon:quantum_state_analysis_station"
+      ]
+    },
+    {
+      "id": 53,
+      "key": "todo005",
+      "name": "量子观测",
+      "line": 728,
+      "prerequisites": [
+        52
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 33554432,
+          "minimum": 4096
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 33554432,
+          "minimum": 2048
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 768,
+          "minimum": 0
+        },
+        {
+          "kind": "DataAnalysisTask",
+          "subject": "",
+          "required": 64,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 55,
+      "key": "todo008",
+      "name": "量子计算T1",
+      "line": 737,
+      "prerequisites": [
+        53
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 134217728,
+          "minimum": 8192
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "CU",
+          "required": 134217728,
+          "minimum": 4096
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 137438953472,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 768,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "nugget/intellite",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:tech_research_data53",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_compute_t1"
+      ]
+    },
+    {
+      "id": 57,
+      "key": "todo006",
+      "name": "量子有机生产",
+      "line": 750,
+      "prerequisites": [
+        52
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 16777216,
+          "minimum": 2048
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 131072,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:proton",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:electron",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_organic_production_unit"
+      ]
+    },
+    {
+      "id": 50,
+      "key": "todo007",
+      "name": "量子元素制造",
+      "line": 762,
+      "prerequisites": [
+        52
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 67108864,
+          "minimum": 4096
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "NU",
+          "required": 16777216,
+          "minimum": 1024
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 524288,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:neutron",
+          "required": 32,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:alpha_particle",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ce:largemassfab_lead",
+        "gt6ce:massfab_osmium",
+        "gt6ce:massfab_osmiridium_t2",
+        "gt6ce:massfab_osmiridium_t3",
+        "gt6ce:massfab_osmiridium_t4",
+        "gt6ce:massfab_osmiridium_t5",
+        "gt6ce:scannermolecular_osmium",
+        "gt6ce:replicator_osmium",
+        "gt6ce:replicator_osmiridium_t2",
+        "gt6ce:replicator_osmiridium_t3",
+        "gt6ce:replicator_osmiridium_t4",
+        "gt6ce:replicator_osmiridium_t5"
+      ]
+    },
+    {
+      "id": 56,
+      "key": "todo009",
+      "name": "跃迁理论",
+      "line": 786,
+      "prerequisites": [
+        55
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 268435456,
+          "minimum": 8192
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "TU",
+          "required": 4194304,
+          "minimum": 512
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 2097152,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 768,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 73,
+      "key": "subatomicObservation",
+      "name": "亚原子观测",
+      "line": 794,
+      "prerequisites": [
+        55
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 536870912,
+          "minimum": 32768
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 4194304,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "DataAnalysisTask",
+          "subject": "",
+          "required": 128,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:subquantum_interferometer",
+        "gt6ktfruaddon:subquantum_structure_analysis_station"
+      ]
+    },
+    {
+      "id": 58,
+      "key": "todo010",
+      "name": "量子结构理论",
+      "line": 805,
+      "prerequisites": [
+        57,
+        73
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 536870912,
+          "minimum": 32768
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 4194304,
+          "minimum": 0
+        },
+        {
+          "kind": "SubquantumStructureAnalysisTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_up",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_down",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_strange",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_charm",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_bottom",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quark_evidence_top",
+          "required": 1,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quark_coupler"
+      ]
+    },
+    {
+      "id": 72,
+      "key": "quantumComputeT2",
+      "name": "量子计算T2",
+      "line": 820,
+      "prerequisites": [
+        58
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 1073741824,
+          "minimum": 32768
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 4194304,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 512,
+          "minimum": 0
+        },
+        {
+          "kind": "SubquantumStructureAnalysisTask",
+          "subject": "",
+          "required": 256,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:quantum_control_element",
+          "required": 16,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "dustAbsolutelyPure/Naquadria",
+          "required": 16,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_compute_t2"
+      ]
+    },
+    {
+      "id": 59,
+      "key": "todo011",
+      "name": "刻金性质",
+      "line": 832,
+      "prerequisites": [
+        72
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 1073741824,
+          "minimum": 32768
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 8388608,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 1024,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:etched_gold_retention_data",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:etched_gold_addressing_data",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:etched_gold_isolation_data",
+          "required": 1,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskEScope",
+          "subject": "gt6ktfruaddon:etched_gold_verified_sample",
+          "required": 1,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_compute_t3"
+      ]
+    },
+    {
+      "id": 68,
+      "key": "spacetimeComputing",
+      "name": "时空计算",
+      "line": 844,
+      "prerequisites": [
+        59
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 2147483648,
+          "minimum": 65536
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 16777216,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 1024,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:spacetime_compute_t1"
+      ]
+    },
+    {
+      "id": 60,
+      "key": "todo012",
+      "name": "微型量子计算",
+      "line": 853,
+      "prerequisites": [
+        59
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 2147483648,
+          "minimum": 65536
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 16777216,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 1024,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 768,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:quantum_compute_t4",
+        "gt6ktfruaddon:quantum_compute_center",
+        "gt6ktfruaddon:quantum_compute_node_naquadah",
+        "gt6ktfruaddon:quantum_compute_node_naquadria",
+        "gt6ktfruaddon:quantum_compute_node_enriched",
+        "gt6ktfruaddon:quantum_compute_node_trinaquadalloy"
+      ]
+    },
+    {
+      "id": 62,
+      "key": "todo013",
+      "name": "强力物质理论",
+      "line": 868,
+      "prerequisites": [
+        68
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 2147483648,
+          "minimum": 65536
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "NU",
+          "required": 134217728,
+          "minimum": 4096
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 33554432,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 2097152,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 1024,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:nuclear_binding_response_data",
+          "required": 8,
+          "minimum": 0
+        },
+        {
+          "kind": "ItemConsumeTaskSimple",
+          "subject": "gt6ktfruaddon:nuclear_scale_confinement_data",
+          "required": 8,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 61,
+      "key": "todo014",
+      "name": "强力物质生产",
+      "line": 880,
+      "prerequisites": [
+        62
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 4294967296,
+          "minimum": 65536
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "NU",
+          "required": 536870912,
+          "minimum": 8192
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 67108864,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 1024,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 63,
+      "key": "todo015",
+      "name": "零点场论",
+      "line": 889,
+      "prerequisites": [
+        61
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 8589934592,
+          "minimum": 262144
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 134217728,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 8388608,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 1536,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 64,
+      "key": "todo016",
+      "name": "零点能量生成",
+      "line": 898,
+      "prerequisites": [
+        63
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 34359738368,
+          "minimum": 1048576
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 536870912,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 33554432,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 2048,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 65,
+      "key": "todo017",
+      "name": "零点物质生成",
+      "line": 907,
+      "prerequisites": [
+        64
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 137438953472,
+          "minimum": 1048576
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 536870912,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 134217728,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 2048,
+          "minimum": 0
+        }
+      ],
+      "unlocks": [
+        "gt6ktfruaddon:spacetime_compute_t2"
+      ]
+    },
+    {
+      "id": 66,
+      "key": "todo018",
+      "name": "科魔统一理论",
+      "line": 918,
+      "prerequisites": [
+        65
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 549755813888,
+          "minimum": 4194304
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "TU",
+          "required": 34359738368,
+          "minimum": 1048576
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 2147483648,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 2147483648,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 4096,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 4096,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    },
+    {
+      "id": 67,
+      "key": "todo019",
+      "name": "无尽",
+      "line": 929,
+      "prerequisites": [
+        66
+      ],
+      "tasks": [
+        {
+          "kind": "EnergyTask",
+          "subject": "QU",
+          "required": 4398046511104,
+          "minimum": 16777216
+        },
+        {
+          "kind": "EnergyTask",
+          "subject": "TU",
+          "required": 274877906944,
+          "minimum": 4194304
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Normal",
+          "required": 4398046511104,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Quantum",
+          "required": 8589934592,
+          "minimum": 0
+        },
+        {
+          "kind": "ComputeTask",
+          "subject": "Spacetime",
+          "required": 17179869184,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameFillTask",
+          "subject": "",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameIdentifyTask",
+          "subject": "",
+          "required": 8192,
+          "minimum": 0
+        },
+        {
+          "kind": "MiniGameCurrentControlTask",
+          "subject": "",
+          "required": 8192,
+          "minimum": 0
+        }
+      ],
+      "unlocks": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:380 #27052",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "PSP",
+    "COM"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_3_plus"
+    },
+    "L": {
+      "item": "gt6ktfruaddon:led_set"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "O": {
+      "item": "gt6ce:compact_electric_motor_hv"
+    },
+    "P": {
+      "item": "gt6ce:plate_triple_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:electric_light_mixer_hv",
+    "count": 1
+  }
+}

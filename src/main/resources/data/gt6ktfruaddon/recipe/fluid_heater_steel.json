@@ -1,10 +1,29 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:287 #20000",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    " L ",
+    "PMP",
+    " C "
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:blaze_powder" }
+    "C": {
+      "item": "gt6ce:plate_double_copper"
+    },
+    "L": {
+      "item": "gt6ce:pipe_huge_vanadium_steel"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_steel"
+    },
+    "P": {
+      "item": "gt6ce:pipe_medium_vanadium_steel"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:fluid_heater_steel", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:fluid_heater_steel",
+    "count": 1
+  }
 }

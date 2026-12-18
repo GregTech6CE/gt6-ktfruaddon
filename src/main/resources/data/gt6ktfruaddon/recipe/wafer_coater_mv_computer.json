@@ -1,0 +1,58 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:392 #27511",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "wSC",
+    "BMR"
+  ],
+  "key": {
+    "B": [
+      {
+        "item": "gt6ktfruaddon:computer_tf3386"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3386_s"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3586"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_tf3586_s"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_good_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_novice_computer"
+      }
+    ],
+    "C": {
+      "item": "gt6ce:casing_machine_aluminium"
+    },
+    "M": {
+      "item": "gt6ce:compact_electric_motor_mv"
+    },
+    "P": {
+      "item": "gt6ce:pipe_medium_aluminium"
+    },
+    "R": {
+      "item": "gt6ce:stick_aluminium"
+    },
+    "S": {
+      "item": "gt6ce:plate_aluminium"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_gold"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:wafer_coater_mv",
+    "count": 1
+  }
+}

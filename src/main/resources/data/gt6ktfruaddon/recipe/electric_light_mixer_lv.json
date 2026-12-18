@@ -1,10 +1,35 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:378 #27050",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "PLP",
+    "PSP",
+    "COM"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:prismarine_crystals" }
+    "C": {
+      "tag": "gt6ce:circuits_tier_1_plus"
+    },
+    "L": {
+      "item": "gt6ktfruaddon:led_set"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_steelgalvanized"
+    },
+    "O": {
+      "item": "gt6ce:compact_electric_motor_lv"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:electric_light_mixer_lv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:electric_light_mixer_lv",
+    "count": 1
+  }
 }

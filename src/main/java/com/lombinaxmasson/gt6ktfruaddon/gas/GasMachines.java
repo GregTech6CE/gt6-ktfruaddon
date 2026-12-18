@@ -71,7 +71,7 @@ public final class GasMachines implements Feature {
         machines.add(compressor("gas_compressor_steel", "Steel", 2, 128, 20_000));
         machines.add(compressor("gas_compressor_titanium", "Titanium", 3, 512, 80_000));
         machines.add(compressor("gas_compressor_tungstensteel", "Tungstensteel", 4, 2048, 200_000));
-        machines.add(compressor("gas_compressor_adamantium", "Adamantium", 5, 8192, 800_000));
+        machines.add(compressor("gas_compressor_adamantium", "Iridium", 5, 8192, 800_000));
         return List.copyOf(machines);
     }
 

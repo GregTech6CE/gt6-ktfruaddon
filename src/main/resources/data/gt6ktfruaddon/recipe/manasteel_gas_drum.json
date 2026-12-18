@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:185 #10052",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " h ",
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_dense_manasteel"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_manasteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:manasteel_gas_drum",
+    "count": 1
+  }
+}

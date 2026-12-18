@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:571 #31009",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WRW",
+    "PMP",
+    "wSf"
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:pipe_tiny_aluminium"
+    },
+    "R": {
+      "item": "gt6ce:compact_electric_motor_hv"
+    },
+    "S": {
+      "item": "gt6ce:stick_chromium"
+    },
+    "W": {
+      "item": "gt6ce:wire_04_silver"
+    },
+    "f": {
+      "tag": "forge:tools/file"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:cnc_cutter_head",
+    "count": 1
+  }
+}

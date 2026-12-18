@@ -1,0 +1,253 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "metal": "minecraft:block/iron_block",
+    "joint": "minecraft:block/polished_deepslate",
+    "pane": "gt6ktfruaddon:block/sunboiler/mirror"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3.25,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
+        },
+        "west": {
+          "texture": "#joint"
+        },
+        "east": {
+          "texture": "#joint"
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        3.25,
+        3.2
+      ],
+      "to": [
+        12.8,
+        12,
+        12.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        6
+      ],
+      "to": [
+        11,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
+        },
+        "west": {
+          "texture": "#joint"
+        },
+        "east": {
+          "texture": "#joint"
+        }
+      }
+    },
+    {
+      "from": [
+        -8,
+        18,
+        -4
+      ],
+      "to": [
+        24,
+        19,
+        20
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        -7.5,
+        19,
+        -3.5
+      ],
+      "to": [
+        23.5,
+        20,
+        19.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        },
+        "up": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        },
+        "north": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        },
+        "south": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        },
+        "west": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        },
+        "east": {
+          "texture": "#pane",
+          "uv": [
+            0.032,
+            0.124,
+            6.032,
+            3.719
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        16,
+        7
+      ],
+      "to": [
+        10,
+        18,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
+        },
+        "west": {
+          "texture": "#joint"
+        },
+        "east": {
+          "texture": "#joint"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.37,
+        0.37,
+        0.37
+      ]
+    }
+  }
+}

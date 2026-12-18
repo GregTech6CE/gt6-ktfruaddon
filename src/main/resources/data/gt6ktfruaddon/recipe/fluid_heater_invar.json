@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:288 #20001",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "PMP",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:plate_double_copper"
+    },
+    "L": {
+      "item": "gt6ce:pipe_huge_invar"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_invar"
+    },
+    "P": {
+      "item": "gt6ce:pipe_medium_invar"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:fluid_heater_invar",
+    "count": 1
+  }
+}

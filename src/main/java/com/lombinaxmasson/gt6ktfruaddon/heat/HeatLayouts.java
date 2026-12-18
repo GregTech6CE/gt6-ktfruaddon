@@ -15,17 +15,22 @@ public final class HeatLayouts {
     private HeatLayouts() {}
 
     public static StructureLayout sunHeater(String name) {
-        // One absorb layer. The source repeats that layer until it fails, then caps with the top.
-        return LayerLayout.build(name, -2, -1, 0, new String[][] {
-                {"WWWWW", "WWWWW", "WWWWW", "WWWWW", "WWWWW"},
-                {"WWWWW", "WWWWW", " WWWW", "WWWWW", "WWWWW"},
-                {"AAAAA", "AHHHA", "AHWHA", "AHHHA", "AAAAA"},
-                {"TTTTT", "TTTTT", "TTTTT", "TTTTT", "TTTTT"}
-        },
+        return sunHeater(name, 1);
+    }
+
+    static StructureLayout sunHeater(String name, int layers) {
+        if (layers < 1 || layers > SunHeater.MAX_LAYERS) throw new IllegalArgumentException("Invalid tower height");
+        var tower = new String[layers + 3][];
+        tower[0] = new String[] {"WWWWW", "WWWWW", "WWWWW", "WWWWW", "WWWWW"};
+        tower[1] = new String[] {"WWWWW", "WWWWW", " WWWW", "WWWWW", "WWWWW"};
+        java.util.Arrays.fill(tower, 2, layers + 2, new String[] {"AAAAA", "AHHHA", "AHWHA", "AHHHA", "AAAAA"});
+        tower[layers + 2] = new String[] {"TTTTT", "TOOOT", "TOOOT", "TOOOT", "TTTTT"};
+        return LayerLayout.build(name, -2, -1, 0, tower,
                 LayerLayout.part('W', "tank_wall", StructureRole.FLUID_INPUT),
                 LayerLayout.part('A', "sunlight_absorber", StructureRole.CASING),
                 LayerLayout.part('H', "heat_pipe", StructureRole.CASING),
-                LayerLayout.part('T', "heat_pipe_top", StructureRole.FLUID_OUTPUT));
+                LayerLayout.part('T', "heat_pipe_top", StructureRole.FLUID_OUTPUT),
+                LayerLayout.part('O', "heat_pipe_top", StructureRole.ITEM_FLUID_ENERGY));
     }
 
     public static StructureLayout sunMirror(String name) {
@@ -95,11 +100,11 @@ public final class HeatLayouts {
         },
                 LayerLayout.part('W', "tungsten_wall", StructureRole.ITEM_FLUID_ENERGY_INPUT),
                 LayerLayout.part('H', "heat_pipe", StructureRole.CASING),
-                LayerLayout.part('T', "heat_pipe_top", StructureRole.FLUID_OUTPUT),
+                LayerLayout.part('T', "heat_pipe_top", StructureRole.ITEM_FLUID_ENERGY),
                 LayerLayout.part('D', "mantle_drill_rod", StructureRole.CASING));
         // The source keeps drilling the rod column down to bedrock; the first
         // copy below the fixed drill cell repeats until the world stops it.
-        layout.repeat(LayoutRepeat.builder("drill_rod", -2, 1, -1).step(-1)
+        layout.repeat(LayoutRepeat.builder("drill_rod", -2, 0, -1).step(-1)
                 .cell(0, 0, 2, CellMatch.part("mantle_drill_rod"), StructureRole.CASING)
                 .build());
         return layout.build();

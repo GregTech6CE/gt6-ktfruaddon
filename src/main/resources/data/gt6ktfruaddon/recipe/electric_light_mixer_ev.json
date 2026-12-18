@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:381 #27053",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "PSP",
+    "COM"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_4_plus"
+    },
+    "L": {
+      "item": "gt6ktfruaddon:led_set"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_chromium"
+    },
+    "O": {
+      "item": "gt6ce:compact_electric_motor_ev"
+    },
+    "P": {
+      "item": "gt6ce:plate_double_chromium"
+    },
+    "S": {
+      "item": "gt6ce:rotor_chromium"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:electric_light_mixer_ev",
+    "count": 1
+  }
+}

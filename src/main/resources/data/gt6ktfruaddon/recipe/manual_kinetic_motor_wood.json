@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:178 #10026",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "SMS",
+    "GhG"
+  ],
+  "key": {
+    "G": {
+      "item": "gt6ce:planks_treated"
+    },
+    "M": {
+      "item": "gt6ce:planks_treated"
+    },
+    "P": {
+      "tag": "gt6ce:leathers"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_woodtreated"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:manual_kinetic_motor_wood",
+    "count": 1
+  }
+}

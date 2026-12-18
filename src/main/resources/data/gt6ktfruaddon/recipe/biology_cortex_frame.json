@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:630 #31130",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "CMC",
+    "WPW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_ultimate"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_tungstensteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_trinaquadalloy"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_graphene"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:biology_cortex_frame",
+    "count": 1
+  }
+}

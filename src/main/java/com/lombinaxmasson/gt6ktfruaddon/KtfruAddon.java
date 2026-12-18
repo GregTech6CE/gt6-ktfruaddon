@@ -107,6 +107,7 @@ public final class KtfruAddon {
                 if (fluidItem(acetylene) == Items.AIR)
                     throw new IllegalStateException("acetylene fluid item is missing");
                 Recipes.register();
+                com.lombinaxmasson.gt6ktfruaddon.registry.OreProcessingRows.register();
                 requireDeclaredIdsRegistered();
                 if (AddonItems.stack("flywheel", "Iron", 1).isEmpty()
                         || AddonItems.stack("dustCommercialPure", "Iron", 1).isEmpty()

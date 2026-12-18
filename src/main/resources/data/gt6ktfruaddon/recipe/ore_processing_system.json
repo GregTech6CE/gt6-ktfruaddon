@@ -1,0 +1,52 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:493 #30041",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "AMw",
+    "CEC"
+  ],
+  "key": {
+    "A": {
+      "item": "gt6ce:gear_gt_titanium"
+    },
+    "C": [
+      {
+        "item": "gt6ktfruaddon:computer_gt2000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt2090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_master_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_advanced_computer"
+      }
+    ],
+    "E": {
+      "item": "gt6ce:compact_signal_emitter_iv"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_titanium"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_iv"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:ore_processing_system",
+    "count": 1
+  }
+}

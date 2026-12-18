@@ -46,7 +46,7 @@ class MaterialContractTest {
     }
 
     @Test
-    void declaresBothFormsForEachPolymerThroughTheMaterialRegistrar() {
+    void declaresRequiredPolymerFormsThroughTheMaterialRegistrar() {
         List<String> requests = new ArrayList<>();
         MaterialRegistrar registrar = (MaterialRegistrar) Proxy.newProxyInstance(MaterialRegistrar.class.getClassLoader(),
                 new Class<?>[] {MaterialRegistrar.class}, (self, method, args) -> {
@@ -58,7 +58,7 @@ class MaterialContractTest {
                 });
         new Materials().materialInfo(registrar);
         assertEquals(List.of("SiliconeRubber/plate", "SiliconeRubber/foil", "SBR/plate", "SBR/foil",
-                "PEEK/plate", "PEEK/foil"), requests);
+                "PEEK/plate", "PEEK/foil", "Polycarbonate/plate"), requests);
     }
 
     @Test

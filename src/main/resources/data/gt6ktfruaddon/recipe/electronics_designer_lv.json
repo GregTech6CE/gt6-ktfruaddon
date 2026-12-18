@@ -1,10 +1,29 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:365 #27030",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "BSB",
+    "BCB",
+    "BwB"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:lapis_lazuli" }
+    "B": {
+      "tag": "gt6ce:circuits_tier_2_plus"
+    },
+    "C": {
+      "item": "gt6ce:casing_machine_steelgalvanized"
+    },
+    "S": {
+      "item": "minecraft:glass_pane"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:electronics_designer_lv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:electronics_designer_lv",
+    "count": 1
+  }
 }

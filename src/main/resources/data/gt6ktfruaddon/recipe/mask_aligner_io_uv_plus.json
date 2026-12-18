@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:583 #31021",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "YMY",
+    "XwX"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_3_plus"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:pipe_small_stainless_steel"
+    },
+    "X": {
+      "item": "gt6ce:wire_02_silver"
+    },
+    "Y": {
+      "item": "gt6ce:compact_electric_conveyor_hv"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:mask_aligner_io_uv_plus",
+    "count": 1
+  }
+}

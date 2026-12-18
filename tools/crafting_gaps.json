@@ -1,0 +1,260 @@
+{
+  "upstream": "37c60c5986164187a542ad2d4d09c3420e8434ff",
+  "skipped": [
+    {
+      "source": "tileEntityInit0.java:127 #9801",
+      "condition": null,
+      "reason": "未纳入方块 9801"
+    },
+    {
+      "source": "tileEntityInit0.java:190 #10055",
+      "condition": null,
+      "reason": "材料没有plateDouble Ceramic"
+    },
+    {
+      "source": "tileEntityInit0.java:198 #10101",
+      "condition": "isGregtechTFRU",
+      "reason": "GT物品 pipe_medium_arsenic_copper"
+    },
+    {
+      "source": "tileEntityInit0.java:199 #10102",
+      "condition": "isGregtechTFRU",
+      "reason": "GT物品 pipe_medium_arsenic_bronze"
+    },
+    {
+      "source": "tileEntityInit0.java:209 #10151",
+      "condition": "isGregtechTFRU",
+      "reason": "GT物品 pipe_medium_arsenic_copper"
+    },
+    {
+      "source": "tileEntityInit0.java:210 #10152",
+      "condition": "isGregtechTFRU",
+      "reason": "GT物品 pipe_medium_arsenic_bronze"
+    },
+    {
+      "source": "tileEntityInit0.java:217 #10159",
+      "condition": "isGregtechTFRU",
+      "reason": "GT物品 pipe_medium_osmium_elemental"
+    },
+    {
+      "source": "tileEntityInit0.java:268 #15000",
+      "condition": null,
+      "reason": "GT物品 casing_machine_wood"
+    },
+    {
+      "source": "tileEntityInit0.java:269 #15010",
+      "condition": null,
+      "reason": "GT物品 casing_machine_double_wood"
+    },
+    {
+      "source": "tileEntityInit0.java:302 #21010",
+      "condition": null,
+      "reason": "GT物品 casing_machine_wood"
+    },
+    {
+      "source": "tileEntityInit0.java:404 #27530",
+      "condition": "isBotaniaTFRU",
+      "reason": "未纳入方块 27530"
+    },
+    {
+      "source": "tileEntityInit0.java:405 #27531",
+      "condition": "isBotaniaTFRU",
+      "reason": "未纳入方块 27531"
+    },
+    {
+      "source": "tileEntityInit0.java:406 #27532",
+      "condition": "isBotaniaTFRU",
+      "reason": "未纳入方块 27532"
+    },
+    {
+      "source": "tileEntityInit0.java:407 #27533",
+      "condition": "isBotaniaTFRU",
+      "reason": "未纳入方块 27533"
+    },
+    {
+      "source": "tileEntityInit0.java:461 #30016",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:462 #30017",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery2\""
+    },
+    {
+      "source": "tileEntityInit0.java:463 #30018",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery3\""
+    },
+    {
+      "source": "tileEntityInit0.java:464 #30019",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery4\""
+    },
+    {
+      "source": "tileEntityInit0.java:482 #30032",
+      "condition": null,
+      "reason": "与 #30031 同形同料"
+    },
+    {
+      "source": "tileEntityInit0.java:488 #30037",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:489 #30038",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:490 #30039",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:491 #30040",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:508 #30052",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery4\""
+    },
+    {
+      "source": "tileEntityInit0.java:510 #30054",
+      "condition": null,
+      "reason": "原料 \"gt:re-battery1\""
+    },
+    {
+      "source": "tileEntityInit0.java:512 #30055",
+      "condition": null,
+      "reason": "未纳入方块 30055"
+    },
+    {
+      "source": "tileEntityInit0.java:522 #30064",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(2)"
+    },
+    {
+      "source": "tileEntityInit0.java:616 #31046",
+      "condition": null,
+      "reason": "未纳入方块 31046"
+    },
+    {
+      "source": "tileEntityInit0.java:626 #31056",
+      "condition": null,
+      "reason": "与 #31000 同形同料"
+    },
+    {
+      "source": "tileEntityInit0.java:644 #31072",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(2)"
+    },
+    {
+      "source": "tileEntityInit0.java:645 #31073",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(2)"
+    },
+    {
+      "source": "tileEntityInit0.java:646 #31074",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(2)"
+    },
+    {
+      "source": "tileEntityInit0.java:647 #31075",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(2)"
+    },
+    {
+      "source": "tileEntityInit0.java:649 #31076",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:650 #31077",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:651 #31078",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:652 #31079",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:654 #31080",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:655 #31081",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:656 #31082",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:657 #31083",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:658 #31084",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(4)"
+    },
+    {
+      "source": "tileEntityInit0.java:660 #31085",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:661 #31086",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:662 #31087",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:663 #31088",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:664 #31089",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:665 #31090",
+      "condition": null,
+      "reason": "单格多件 IL.Circuit_Ultimate.get(8)"
+    },
+    {
+      "source": "tileEntityInit0.java:755 #32763",
+      "condition": null,
+      "reason": "未纳入方块 32763"
+    },
+    {
+      "source": "tileEntityInit0.java:756 #32764",
+      "condition": null,
+      "reason": "未纳入方块 32764"
+    },
+    {
+      "source": "tileEntityInit0.java:758 #32765",
+      "condition": null,
+      "reason": "未纳入方块 32765"
+    }
+  ]
+}

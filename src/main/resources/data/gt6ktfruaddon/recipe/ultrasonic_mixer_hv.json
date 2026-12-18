@@ -1,10 +1,52 @@
-﻿{
-  "type": "minecraft:crafting_shaped",
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:410 #27542",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "wPS",
+    "PMP",
+    "CUC"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:prismarine_shard" }
+    "C": [
+      {
+        "item": "gt6ktfruaddon:computer_gt2000"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt2090"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_master_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_advanced_computer"
+      }
+    ],
+    "M": {
+      "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_teflon"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_mv"
+    },
+    "U": {
+      "item": "gt6ktfruaddon:ultrasonic_generator"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:ultrasonic_mixer_hv", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:ultrasonic_mixer_hv",
+    "count": 1
+  }
 }

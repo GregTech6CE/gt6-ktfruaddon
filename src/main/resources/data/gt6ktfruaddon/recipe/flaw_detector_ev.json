@@ -1,0 +1,55 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:374 #27043",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wPO",
+    "C S",
+    "WMW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ktfruaddon:co60_flaw_detection_core"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_chromium"
+    },
+    "O": [
+      {
+        "item": "gt6ktfruaddon:computer_gt3699"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660_v2"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3680_v2"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_gt3660_v3"
+      },
+      {
+        "item": "gt6ktfruaddon:computer_ultimate_circuits"
+      },
+      {
+        "item": "gt6ktfruaddon:under_clocked_elite_computer"
+      }
+    ],
+    "P": {
+      "item": "gt6ce:plate_chromium"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_iv"
+    },
+    "W": {
+      "item": "gt6ce:wire_02_aluminium"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:flaw_detector_ev",
+    "count": 1
+  }
+}

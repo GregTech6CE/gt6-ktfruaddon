@@ -1,10 +1,38 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:162 #10001",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
-  "pattern": ["III", "ICI", "III"],
+  "pattern": [
+    "PLP",
+    "SMS",
+    "GOC"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_block" },
-    "C": { "item": "minecraft:blaze_rod" }
+    "C": {
+      "item": "gt6ce:gear_gt_small_steel"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_steel"
+    },
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_steel"
+    },
+    "O": {
+      "item": "gt6ce:pipe_quadruple_steel"
+    },
+    "P": {
+      "item": "gt6ce:plate_triple_steel"
+    },
+    "S": {
+      "item": "gt6ce:rotor_steel"
+    }
   },
-  "result": { "id": "gt6ktfruaddon:gas_turbine_steel", "count": 1 }
+  "result": {
+    "id": "gt6ktfruaddon:gas_turbine_steel",
+    "count": 1
+  }
 }

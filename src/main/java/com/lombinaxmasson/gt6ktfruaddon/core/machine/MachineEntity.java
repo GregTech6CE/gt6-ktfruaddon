@@ -14,8 +14,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,6 +53,10 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
         this.state = new MachineState(spec, this::setChanged);
     }
 
+    public void recordEmission(gregtech.api.energy.EnergyType type, long size, long count) {
+        if (level != null && count > 0) meter.record(level.getGameTime(), true, type, size, count);
+    }
+
     @Override public Level level() { return level; }
     @Override public BlockPos pos() { return worldPosition; }
     @Override public Direction facing() { return getBlockState().getValue(MachineBlock.FACING); }
@@ -61,7 +67,7 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
     @Override public MachinePanel panel() { return state; }
     @Override public MachineWorld world() { return world; }
     @Override public BehaviorState state() { return state; }
-    @Override MachineBehavior behavior() { return behavior; }
+    @Override public MachineBehavior behavior() { return behavior; }
 
     /** NeoForge energy is the early RF assembler's power source. Each accepted unit is stored exactly. */
     public net.neoforged.neoforge.energy.IEnergyStorage forgeEnergy(Direction side) {
@@ -126,6 +132,26 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
         behavior.onToggle(this, index);
     }
 
+    private CompoundTag sentView;
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+        return behavior instanceof VisualState view ? view.visualTag(this) : new CompoundTag();
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider lookup) {
+        if (behavior instanceof VisualState view) view.readVisualTag(this, tag);
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return behavior instanceof VisualState ? ClientboundBlockEntityDataPacket.create(this) : null;
+    }
+
+    @Override public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet,
+                                       HolderLookup.Provider lookup) {
+        // A mirror snapshot carries no inventory or energy NBT. Never load it as a saved machine.
+        handleUpdateTag(packet.getTag(), lookup);
+    }
+
     void tickServer() {
         world.beginTick();
         boolean wasFormed = structure.formed();
@@ -143,6 +169,13 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
         BlockState current = getBlockState();
         BlockState next = current.setValue(MachineBlock.LIT, state.working()).setValue(MachineBlock.RUNNING, powered);
         if (current != next) level.setBlock(pos(), next, Block.UPDATE_ALL);
+        if (behavior instanceof VisualState view) {
+            CompoundTag snapshot = view.visualTag(this);
+            if (!snapshot.equals(sentView)) {
+                sentView = snapshot;
+                level.sendBlockUpdated(pos(), next, next, Block.UPDATE_CLIENTS);
+            }
+        }
     }
 
     void invalidateStructure() {
@@ -190,6 +223,8 @@ public final class MachineEntity extends MachineEnergy implements MenuProvider, 
         super.loadAdditional(tag, lookup);
         if (behavior instanceof BulkStorage bulk) bulk.loadStorage(tag.getCompound("bulk"));
         loadEnergy(tag);
+        if (spec.auxiliary() == null && spec.casing().id().startsWith("transform_battery_"))
+            generateMain(Math.max(0L, tag.getLong("gt.aux_energy")));
         items.load(tag, lookup);
         tanks.load(tag, lookup);
         state.load(tag, lookup);

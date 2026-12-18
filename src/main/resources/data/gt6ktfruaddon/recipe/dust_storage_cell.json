@@ -1,23 +1,28 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:710 #31209",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
   "category": "misc",
   "pattern": [
     "PHP",
     "CMC",
-    "P P"
+    "PwP"
   ],
   "key": {
-    "P": {
-      "item": "gt6ce:plate_stainlesssteel"
-    },
     "C": {
-      "item": "gt6ce:circuit_basic"
+      "tag": "gt6ce:circuits_tier_1_plus"
     },
     "H": {
       "item": "minecraft:hopper"
     },
     "M": {
       "item": "gt6ce:casing_machine_stainlesssteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
     }
   },
   "result": {

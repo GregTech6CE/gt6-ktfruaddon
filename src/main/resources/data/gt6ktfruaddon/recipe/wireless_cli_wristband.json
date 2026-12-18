@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 CompactItem.java:57",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "PGP",
+    "WLW"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "G": {
+      "item": "gt6ktfruaddon:intelligent_core"
+    },
+    "L": {
+      "item": "gt6ce:foil_rubber"
+    },
+    "P": {
+      "item": "gt6ce:plate_aluminium"
+    },
+    "W": {
+      "item": "gt6ce:wire_fine_gold"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:wireless_cli_wristband",
+    "count": 1
+  }
+}

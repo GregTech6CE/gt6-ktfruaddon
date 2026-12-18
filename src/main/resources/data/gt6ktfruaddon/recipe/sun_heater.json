@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:450 #30007",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "hIw",
+    "PMP",
+    "CIN"
+  ],
+  "key": {
+    "C": {
+      "item": "gt6ce:wire_04_copper"
+    },
+    "I": {
+      "item": "gt6ktfruaddon:heat_pipe"
+    },
+    "M": {
+      "item": "gt6ce:tank_wall"
+    },
+    "N": {
+      "item": "gt6ce:wire_04_nichrome"
+    },
+    "P": {
+      "item": "gt6ce:compact_electric_pump_mv"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:sun_heater",
+    "count": 1
+  }
+}

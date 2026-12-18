@@ -1,0 +1,26 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:184 #10051",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " h ",
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "gt6ce:plate_dense_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:stick_long_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:stainless_gas_drum",
+    "count": 1
+  }
+}

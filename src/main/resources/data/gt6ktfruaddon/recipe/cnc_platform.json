@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:569 #31007",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "   ",
+    " P ",
+    "wMh"
+  ],
+  "key": {
+    "M": {
+      "item": "gt6ktfruaddon:aluminium_wall"
+    },
+    "P": {
+      "item": "gt6ce:plate_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:cnc_platform",
+    "count": 1
+  }
+}

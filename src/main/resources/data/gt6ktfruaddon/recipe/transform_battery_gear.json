@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:613 #31043",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "GAE",
+    "wMh",
+    "EAG"
+  ],
+  "key": {
+    "A": {
+      "item": "gt6ce:axle_iritanium_2"
+    },
+    "E": {
+      "item": "gt6ce:gear_gt_tungstensteel"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_small_tungstensteel"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_tungstensteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:transform_battery_gear",
+    "count": 1
+  }
+}

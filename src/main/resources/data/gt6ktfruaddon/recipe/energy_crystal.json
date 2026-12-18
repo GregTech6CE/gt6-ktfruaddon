@@ -1,0 +1,23 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:614 #31044",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "f  ",
+    " B ",
+    "   "
+  ],
+  "key": {
+    "B": {
+      "item": "gt6ce:block_gem_energiumred"
+    },
+    "f": {
+      "tag": "forge:tools/file"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:energy_crystal",
+    "count": 1
+  }
+}

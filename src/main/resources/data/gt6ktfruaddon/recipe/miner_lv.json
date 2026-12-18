@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:399 #27521",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "wSC",
+    "IGP",
+    "CPM"
+  ],
+  "key": {
+    "C": {
+      "tag": "gt6ce:circuits_tier_1_plus"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_steelgalvanized"
+    },
+    "I": {
+      "item": "gt6ce:ingot_quadruple_steelgalvanized"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_steelgalvanized"
+    },
+    "P": {
+      "item": "gt6ce:plate_quadruple_steelgalvanized"
+    },
+    "S": {
+      "item": "gt6ce:compact_sensor_lv"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:miner_lv",
+    "count": 1
+  }
+}

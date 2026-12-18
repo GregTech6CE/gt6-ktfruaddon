@@ -1,50 +1,81 @@
 package com.lombinaxmasson.gt6ktfruaddon.heat;
 
+import com.lombinaxmasson.gt6ktfruaddon.core.machine.PacketReceiver;
 import gregtech.api.addon.platform.AddonTools;
 import gregtech.api.addon.platform.MachineBehaviorContext;
 import gregtech.api.energy.EnergyType;
-import com.lombinaxmasson.gt6ktfruaddon.core.behavior.BehaviorBase;
-
+import gregtech.api.machine.MachineFace;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
 
-/**
- * Mantle heater. An RU packet whose energy is above 128 raises progress by
- * {@code sqrt(energy - 128)}. Past 16384 the stored heat climbs toward 5000000.
- * The source emits that heat from five blocks above the top; this buffer only stores it.
- * The drill column down to bedrock is not part of the fixed layout.
- */
-public final class MantleHeater extends BehaviorBase {
+/** RU drives the drill. The hot tip then supplies the HU buffer independently. */
+public final class MantleHeater extends Heater implements PacketReceiver {
     static final long HEAT_CAPACITY = 5_000_000;
+    static final long MAX_RATE = 256;
+
+    private static boolean onBedrock(MachineBehaviorContext context) {
+        if (!context.structure().formed()) return false;
+        var tip = context.pos().relative(context.facing().getOpposite(), 2)
+                .below(context.structure().repeats("drill_rod") + 2);
+        return context.level().isLoaded(tip) && context.level().getBlockState(tip).is(Blocks.BEDROCK);
+    }
+
+    @Override
+    public boolean acceptsEnergy(MachineBehaviorContext context, EnergyType type, MachineFace face, long size, long amount) {
+        return EnergyType.RU.equals(type) && context.state().getInt("progress") < 32767
+                && amount > 0 && Math.abs(size) > 128 / amount && onBedrock(context);
+    }
+
+    @Override
+    public long receive(MachineBehaviorContext context, EnergyType type, long voltage, long packets, boolean execute) {
+        if (!acceptsEnergy(context, type, null, voltage, packets)) return 0;
+        if (execute) {
+            long size = Math.abs(voltage);
+            long units = size > Long.MAX_VALUE / packets ? Long.MAX_VALUE : size * packets;
+            context.state().setInt("progress", progress(context.state().getInt("progress"), units));
+        }
+        return packets;
+    }
+
+    static int progress(int progress, long arrived) {
+        return arrived <= 128 ? progress : (int) Math.min(32767, progress + Math.sqrt(arrived - 128));
+    }
+
+    static long generated(int progress, long heat) {
+        if (progress <= 16384 || heat >= HEAT_CAPACITY) return 0;
+        return (long) (((progress - 16384) / 16F) * (1.1F - heat / (float) HEAT_CAPACITY));
+    }
 
     @Override
     public void tick(MachineBehaviorContext context) {
+        if (!onBedrock(context)) return;
         var state = context.state();
-        long arrived = context.energy().auxiliaryStored(EnergyType.RU);
-        if (arrived > 0) context.energy().consumeAuxiliary(EnergyType.RU, arrived);
-        if (!context.structure().formed()) {
-            context.panel().working(false);
-            return;
+        var energy = context.energy();
+        if (energy.mainCapacity() != HEAT_CAPACITY) {
+            energy.setMainCapacity(HEAT_CAPACITY);
+            energy.consumeMain(energy.mainStored());
+            energy.generateMain(Math.max(0, state.getLong("heat")));
+            state.setLong("heat", 0);
         }
+        // Older saves may contain one tick of RU waiting in the auxiliary buffer.
+        long arrived = energy.auxiliaryStored(EnergyType.RU);
         int progress = state.getInt("progress");
-        if (arrived > 128 && progress < 32767) {
-            progress = Math.min(32767, progress + (int) Math.sqrt(arrived - 128));
+        if (arrived > 0 && energy.consumeAuxiliary(EnergyType.RU, arrived)) {
+            progress = progress(progress, arrived);
             state.setInt("progress", progress);
         }
-        long heat = state.getLong("heat");
-        if (progress > 16384 && heat < HEAT_CAPACITY) {
-            long add = (long) (((progress - 16384) / 16.0) * (1.1 - heat / (double) HEAT_CAPACITY));
-            if (add > 0) state.setLong("heat", Math.min(HEAT_CAPACITY, heat + add));
-        }
-        context.panel().working(progress > 16384);
+        long rate = Math.min(energy.mainStored(), HEAT_CAPACITY / 10) * MAX_RATE / (HEAT_CAPACITY / 10);
+        output(context, rate, MAX_RATE * 20, 1);
+        energy.generateMain(generated(progress, energy.mainStored()));
     }
 
     @Override
     public boolean onUse(MachineBehaviorContext context, Player player, InteractionHand hand) {
         if (!AddonTools.isMagnifyingGlass(player.getItemInHand(hand))) return false;
         player.displayClientMessage(Component.translatable("gt6ktfruaddon.mantle.heat",
-                context.state().getLong("heat"), context.state().getInt("progress")), false);
+                context.energy().mainStored(), context.state().getInt("progress")), false);
         return true;
     }
 }

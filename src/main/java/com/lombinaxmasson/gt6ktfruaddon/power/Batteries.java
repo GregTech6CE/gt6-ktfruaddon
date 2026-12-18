@@ -23,9 +23,7 @@ import com.lombinaxmasson.gt6ktfruaddon.core.layout.Parts;
 
 /**
  * Card 14. Liquid batteries store RU from the fluid in a one-cell sink.
- * Transform batteries store EU, RU or LU. The registered input span is wider
- * than the main half-to-double window, so that input is the auxiliary buffer.
- * Bottom HU of 1 only satisfies the behavior machine.
+ * Transform batteries store their own energy type and supply internal transformers.
  */
 public final class Batteries implements Feature {
 
@@ -33,9 +31,9 @@ public final class Batteries implements Feature {
             .add("liquid_battery_stainless", () -> new LiquidBattery(512, 1024, 64, 0.1))
             .add("liquid_battery_titanium", () -> new LiquidBattery(2048, 4096, 128, 0.1))
             .add("liquid_battery_tungstensteel", () -> new LiquidBattery(8192, 16384, 256, 0.1))
-            .add("transform_battery_eu", () -> new TransformBattery("EU", 0.1, false))
-            .add("transform_battery_ru", () -> new TransformBattery("RU", 0.04, false))
-            .add("transform_battery_lu", () -> new TransformBattery("LU", 0.0002, true))
+            .add("transform_battery_eu", () -> new TransformBattery("EU", 0.1, 128, false))
+            .add("transform_battery_ru", () -> new TransformBattery("RU", 0.04, 256, false))
+            .add("transform_battery_lu", () -> new TransformBattery("LU", 0.0002, 1024, true))
             .build();
 
     @Override
@@ -44,9 +42,9 @@ public final class Batteries implements Feature {
         liquid(machines, "liquid_battery_stainless", "StainlessSteel", 1024, 512, 1024, 64);
         liquid(machines, "liquid_battery_titanium", "Titanium", 4096, 2048, 4096, 128);
         liquid(machines, "liquid_battery_tungstensteel", "Tungstensteel", 16384, 8192, 16384, 256);
-        machines.add(transform("transform_battery_eu", "Titanium", "EU", 16384, 128, false));
-        machines.add(transform("transform_battery_ru", "Tungstensteel", "RU", 65536, 256, false));
-        machines.add(transform("transform_battery_lu", "Titanium", "LU", 262144, 1024, true));
+        machines.add(transform("transform_battery_eu", "Titanium", "EU", 16384, false));
+        machines.add(transform("transform_battery_ru", "Tungstensteel", "RU", 65536, false));
+        machines.add(transform("transform_battery_lu", "Titanium", "LU", 262144, true));
         return List.copyOf(machines);
     }
 
@@ -99,12 +97,11 @@ public final class Batteries implements Feature {
     }
 
     private static MachineSpec transform(String id, String material, String energy,
-            long inputMax, long ampere, boolean light) {
+            long inputMax, boolean light) {
         var builder = MachineSpec.builder(MachineCasing.builder(id, material).machineType(id).build())
-                .energy(EnergyInput.builder(EnergyType.HU, 1).faces(MachineFace.BOTTOM).capacity(1).build())
-                .auxiliaryEnergy(EnergyInput.builder(EnergyType.of(energy), 64).range(64, inputMax)
-                        .faces(MachineFace.LEFT, MachineFace.RIGHT, MachineFace.BACK, MachineFace.TOP)
-                        .capacity(inputMax * ampere)
+                .energy(EnergyInput.builder(EnergyType.of(energy), 64).range(64, inputMax)
+                        .faces(MachineFace.exceptFront())
+                        .capacity(light ? TransformBattery.LIGHT_CAPACITY : 0)
                         .build())
                 .gui(Ktfru.PLACEHOLDER_GUI);
         if (!light) {

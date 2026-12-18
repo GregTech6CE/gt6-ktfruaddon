@@ -1,0 +1,42 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:208 #10150",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    " YT",
+    "RLM",
+    "dSO"
+  ],
+  "key": {
+    "L": {
+      "item": "gt6ce:lubricant_bottle"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_bronze"
+    },
+    "O": {
+      "item": "gt6ce:pipe_medium_bronze"
+    },
+    "R": {
+      "item": "gt6ktfruaddon:engine_crank_shaft1"
+    },
+    "S": {
+      "item": "gt6ce:screw_bronze"
+    },
+    "T": {
+      "item": "gt6ktfruaddon:engine_turbo1"
+    },
+    "Y": {
+      "item": "gt6ktfruaddon:engine_cylinder1"
+    },
+    "d": {
+      "tag": "forge:tools/screwdriver"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:turbo_diesel_bronze",
+    "count": 1
+  },
+  "_upstream_condition": "isGregtechTFRU"
+}

@@ -109,6 +109,7 @@ public final class QuantumMachines implements Feature {
                         .build())
                 .gui(Ktfru.PLACEHOLDER_GUI)
                 .progress(76, 26)
+                .toggle("gt6ktfruaddon.wireless_receiver.stopped", 150, 8, false)
                 .item(44, 26, QuantumRelay.SLOTS.itemRole(0))
                 .item(112, 26, QuantumRelay.SLOTS.itemRole(1))
                 .recipeMaps(RecipeMaps.QUANTUM_COMMUNICATION)

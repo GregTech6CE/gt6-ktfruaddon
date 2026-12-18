@@ -1,0 +1,38 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:477 #30028",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "wMh",
+    "PDP"
+  ],
+  "key": {
+    "D": {
+      "item": "gt6ce:tool_head_drill_tungsten"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_tungsten"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_tungsten"
+    },
+    "P": {
+      "item": "gt6ce:pipe_medium_tungsten"
+    },
+    "R": {
+      "item": "gt6ktfruaddon:mantle_drill_rod"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:mantle_heater",
+    "count": 1
+  }
+}

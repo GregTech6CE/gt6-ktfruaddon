@@ -1,0 +1,35 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:298 #21003",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PSP",
+    "wMh"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_tungstensteel"
+    },
+    "P": {
+      "item": "gt6ce:plate_quadruple_stainlesssteel"
+    },
+    "S": {
+      "item": "gt6ce:rotor_stainlesssteel"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:light_mixer_tungstensteel",
+    "count": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:612 #31042",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    "wMh",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "gt6ce:axle_iritanium_1"
+    },
+    "G": {
+      "item": "gt6ce:gear_gt_small_titaniumiridium"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_double_titaniumiridium"
+    },
+    "h": {
+      "tag": "forge:tools/hammer"
+    },
+    "w": {
+      "tag": "forge:tools/wrench"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:flywheel_cabin",
+    "count": 1
+  }
+}

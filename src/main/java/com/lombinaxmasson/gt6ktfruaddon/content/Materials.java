@@ -15,7 +15,7 @@ import com.lombinaxmasson.gt6ktfruaddon.Ktfru;
  * Chemical materials from kTFRUAddon materialPreInit at 6404ab69. Bittern is the
  * one extra liquid: it is an flList fluid the tiny distillation recipe outputs.
  * Temperatures follow the source: Celsius entries are stored as Celsius plus 273. Density is 1
- * because that list does not carry one. Only the three polymers below request plates and foil.
+ * because that list does not carry one. Three polymers request both plates and foil. Polycarbonate only needs a plate.
  */
 public final class Materials implements AddonMaterialContributor {
     @Override public String addonId() { return Ktfru.MODID; }
@@ -174,6 +174,8 @@ public final class Materials implements AddonMaterialContributor {
                 MaterialDeclaration.builder("FluorobenzoylChloride").displayName("4-Fluorobenzoyl Chloride").color(0xEBF5D2).chemicalFormula("C₇H₄ClFO").meltingPointKelvin(263).boilingPointKelvin(467).density(1F).liquid().build(),
                 MaterialDeclaration.builder("Difluorobenzophenone").displayName("4,4'-Difluorobenzophenone").color(0xF0EBDC).chemicalFormula("C₁₃H₈F₂O").meltingPointKelvin(380).boilingPointKelvin(648).density(1F).dust().build(),
                 MaterialDeclaration.builder("Hydroquinone").displayName("Hydroquinone").color(0xF0F0F0).chemicalFormula("C₆H₆O₂").meltingPointKelvin(445).boilingPointKelvin(560).density(1F).dust().build(),
+                // GregAPI MT.java:1306 (8199). Plastic.java uses dust and ResearchTrees.java uses plate.
+                MaterialDeclaration.builder("Polycarbonate").displayName("Hard Plastic").color(0xB4B4B4).meltingPointKelvin(423).dust().polymer().build(),
                 MaterialDeclaration.builder("PEEK").displayName("Polyether Ether Ketone").color(0xD2BEA0).chemicalFormula("(C₁₉H₁₂O₃)n").meltingPointKelvin(616).boilingPointKelvin(873).density(1F).dust().polymer().build(),
                 // flList.YttriumZirconiumOxide. The source register call sets no color or formula.
                 // Its fluid temperature is 2700 and is not a melting point, so those stay at the builder defaults.
@@ -281,6 +283,7 @@ public final class Materials implements AddonMaterialContributor {
             registrar.registerForm(polymer, "plate");
             registrar.registerForm(polymer, "foil");
         }
+        registrar.registerForm("Polycarbonate", "plate");
     }
 
     /**

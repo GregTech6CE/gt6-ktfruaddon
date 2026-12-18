@@ -1,0 +1,32 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:562 #31001",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "BMB",
+    "MBC"
+  ],
+  "key": {
+    "B": {
+      "item": "gt6ce:stick_long_aluminium"
+    },
+    "C": {
+      "item": "gt6ce:circuit_good"
+    },
+    "F": {
+      "item": "gt6ce:foil_silver"
+    },
+    "M": {
+      "item": "gt6ce:compact_electric_motor_mv"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:sun_heater_mirror",
+    "count": 1
+  }
+}

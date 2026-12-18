@@ -12,9 +12,11 @@ import generated
 import paths
 
 SCRIPTS = ("generate_items.py", "generate_layouts.py", "generate_structure_assets.py",
-           "port_block_textures.py", "extract_machine_recipes.py")
+           "port_block_textures.py", "extract_machine_recipes.py", "generate_crafting_recipes.py",
+           "generate_source_catalogs.py", "generate_research.py")
 JAVA = Path("src/main/java/com/lombinaxmasson/gt6ktfruaddon/generated")
-HEADERS = {"KtfruItems.java": SCRIPTS[0], "GeneratedLayouts.java": SCRIPTS[1], "SourceRecipes.java": SCRIPTS[4]}
+HEADERS = {"KtfruItems.java": SCRIPTS[0], "GeneratedLayouts.java": SCRIPTS[1], "SourceRecipes.java": SCRIPTS[4],
+           "OreMaterials.java": "generate_source_catalogs.py"}
 
 
 def check_headers():
@@ -53,7 +55,7 @@ def run_pipeline(root, env=None):
 
 
 def snapshot(root):
-    files = [*(root / "src").rglob("*"), root / "tools/own_items.json"]
+    files = [*(root / "src").rglob("*"), root / "tools/own_items.json", root / "tools/crafting_gaps.json"]
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in files if p.is_file()}
 

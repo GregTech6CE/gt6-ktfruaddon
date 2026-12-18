@@ -45,12 +45,12 @@ python tools/regenerate.py                 # 完整输入预检后，更新当�
 python tools/regenerate.py --check         # 始终查文件头；输入齐全时隔离重生成
 python tools/regenerate.py --check --full  # 必须完整重生成，缺输入即失败
 python tools/regenerate.py --headers-only # 明确只查来源头与映射结构
-python -m unittest discover -s tools -p test_generated.py
+python -m unittest discover -s tools -p "test_*.py"
 ```
 
 干净克隆后，按上表提供两个固定提交检出、原版 GT6 副本和运行包 jar，再执行生成命令。原版 GT6 副本没有已确认的可下载固定提交，因此 CI 不自行猜测或下载。`--check` 缺输入时明确打印缺哪些输入与 headers-only 模式；已有检出的提交不符、非法映射、生成失败、差异都视为失败。严格检查忽略 `ALLOW_INPUT_MISMATCH`；普通生成允许该调试开关，不能用它证明固定输入可复现。
 
-检查在系统临时目录复制源码与工具，通过环境变量引用只读上游，复制运行 jar；比较全部 `src/` 和 `tools/own_items.json` 的字节哈希，所以意外更改手写文件也会报错。它不会修改当前工作区，不比较构建报告。连续跑两遍验证幂等，再单独运行结构资源脚本确认不会回退模型。检查依赖当前仓库已有手写资源/声明，不声称能从空 `src/` 恢复整个项目。
+检查在系统临时目录复制源码与工具，通过环境变量引用只读上游，复制运行 jar；比较全部 `src/`、`tools/own_items.json` 和 `tools/crafting_gaps.json` 的字节哈希，所以意外更改手写文件也会报错。它不会修改当前工作区，不比较构建报告。连续跑两遍验证幂等，再单独运行结构资源脚本确认不会回退模型。检查依赖当前仓库已有手写资源/声明，不声称能从空 `src/` 恢复整个项目。
 
 CI 每次跑检查器测试和自动模式；通常缺原版 GT6 与上游检出，只检查文件头，日志明确表示这一限制。输入可得的执行环境使用相同自动命令会运行全量检查，也可用 `--full` 强制要求全量。
 
@@ -65,6 +65,13 @@ CI 每次跑检查器测试和自动模式；通常缺原版 GT6 与上游检出
 | 3 `generate_structure_assets.py` | 上一步的零件清单、贴图映射判定 | 结构/机器/零件语言键；没有真实贴图映射的机器 blockstate 和物品模型；清理明确列出的废弃模板 |
 | 4 `port_block_textures.py` | 两个上游的机器贴图和现有机器 blockstate | 有真实贴图映射的 blockstate、方块模型、机器物品模型及复制的机器/GUI 贴图；`build/texture-port.txt` |
 | 5 `extract_machine_recipes.py` | `own_items.json`、手写 `Materials.java`、`mappings.json`、原版 GT6 副本、运行 jar | `generated/SourceRecipes.java`、`build/source-recipe-report.txt` |
+| 6 `generate_crafting_recipes.py` | 上游注册语句和步骤 5 的输入 | 带 `_source` 的工作台 JSON、`tools/crafting_gaps.json`、`build/crafting-recipe-report.txt` |
+| 7 `generate_source_catalogs.py` | 上游碎矿监听器、宿主矿物材料组 | `generated/OreMaterials.java` |
+| 8 `generate_research.py` | 上游 `ResearchTrees.java` 和步骤 5 的输入 | `data/gt6ktfruaddon/research/projects.json` |
+
+配方必须能追溯到生效的上游注册。未解析的工作台输入保留在缺口清单，未解析的研究项用 `?` 标出并保留任务。扫描不到直接产出时不要自行配料。工作台数据里的 `_upstream_condition` 只记录上游条件，当前附属直接注册对应柴油机系列。
+
+步骤 4 还复制大小反射镜的 OBJ 和共用贴图。物品模型使用方块图集，动态镜面通过独立纹理渲染。
 
 结构资源脚本通过贴图脚本的只读 `owns()` 判定跳过真实贴图模型，不再先写占位再覆盖；探测不复制贴图或污染缺失报告。语言文件由不同脚本按键维护，不是整份文件的独占生成物。`content/Materials.java` 和 `assets/gt6ce/lang/` 由人工维护，`gen_materials.py` 已退役，包含 `--force` 的调用也只报错退出；历史实现保留在 Git 历史。
 

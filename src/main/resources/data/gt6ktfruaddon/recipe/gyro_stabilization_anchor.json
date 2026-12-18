@@ -1,0 +1,29 @@
+{
+  "_source": "kTFRUAddon 37c60c5 tileEntityInit0.java:714 #31206",
+  "type": "gt6ce:tool_shaped",
+  "allow_mirror": false,
+  "category": "misc",
+  "pattern": [
+    "WEW",
+    "TMT",
+    "WEW"
+  ],
+  "key": {
+    "E": {
+      "item": "gt6ce:compact_signal_emitter_hv"
+    },
+    "M": {
+      "item": "gt6ce:casing_machine_tungstensteel"
+    },
+    "T": {
+      "item": "gt6ce:wire_04_tungsten"
+    },
+    "W": {
+      "item": "gt6ce:plate_double_tungstensteel"
+    }
+  },
+  "result": {
+    "id": "gt6ktfruaddon:gyro_stabilization_anchor",
+    "count": 1
+  }
+}
